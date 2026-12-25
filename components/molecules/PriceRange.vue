@@ -17,19 +17,22 @@ watch(
   { immediate: true },
 )
 
-/** "10.000 TL" → 10000, "999,99" → 999 (kuruş atılır), boş kutu → undefined, "-5" ya da "1a2" → NaN */
+// Düz sayı ya da üçerli gruplar; sonda kuruş olabilir
+const PRICE = /^(\d+|\d{1,3}([.,]\d{3})+)([.,]\d{1,2})?$/
+
+/** "10.000 TL" → 10000, "999,99" → 999 (kuruş atılır), boş kutu → undefined, "-5" ya da "1..2" → NaN */
 function toNumber(text: string) {
   const plain = text.replace(/\s|TL|₺/gi, '')
   if (!plain) return undefined
-  if (!/^\d[\d.,]*$/.test(plain)) return Number.NaN
-  return Number(plain.replace(/[.,]\d{0,2}$/, '').replace(/\D/g, ''))
+  if (!PRICE.test(plain)) return Number.NaN
+  return Number(plain.replace(/[.,]\d{1,2}$/, '').replace(/\D/g, ''))
 }
 
 function apply() {
   const min = toNumber(minText.value)
   const max = toNumber(maxText.value)
   if (Number.isNaN(min) || Number.isNaN(max)) {
-    error.value = 'Fiyatı yalnız rakamla yaz.'
+    error.value = 'Fiyatı 10000 ya da 10.000 gibi yaz.'
     return
   }
   if (min !== undefined && max !== undefined && min > max) {
@@ -43,11 +46,13 @@ function apply() {
 
 <template>
   <form class="range" @submit.prevent="apply">
-    <h3>Fiyat (TL)</h3>
-    <div class="fields">
-      <BaseInput v-model="minText" label="En düşük fiyat" placeholder="En az" inputmode="numeric" />
-      <BaseInput v-model="maxText" label="En yüksek fiyat" placeholder="En çok" inputmode="numeric" />
-    </div>
+    <fieldset>
+      <legend>Fiyat (TL)</legend>
+      <div class="fields">
+        <BaseInput v-model="minText" label="En düşük fiyat" placeholder="En az" inputmode="numeric" />
+        <BaseInput v-model="maxText" label="En yüksek fiyat" placeholder="En çok" inputmode="numeric" />
+      </div>
+    </fieldset>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <BaseButton type="submit" variant="soft" block>Fiyatı uygula</BaseButton>
   </form>
@@ -59,8 +64,9 @@ function apply() {
   gap: 8px;
 }
 
-h3 {
-  font-size: inherit;
+legend {
+  margin-bottom: 8px;
+  padding: 0;
   font-weight: 600;
 }
 
