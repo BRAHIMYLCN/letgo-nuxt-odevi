@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ name: string }>()
+const props = withDefaults(defineProps<{ name: string; size?: number }>(), { size: 48 })
 
 const initials = computed(() =>
   props.name
@@ -11,19 +11,20 @@ const initials = computed(() =>
 </script>
 
 <template>
-  <span class="avatar" aria-hidden="true">{{ initials }}</span>
+  <span class="avatar" aria-hidden="true" :style="{ '--size': `${size}px` }">{{ initials }}</span>
 </template>
 
 <style scoped>
 .avatar {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--size);
+  height: var(--size);
   flex: none;
   border-radius: 50%;
   background: var(--primary-soft);
   color: var(--primary-dark);
+  font-size: calc(var(--size) / 3);
   font-weight: 700;
 }
 </style>

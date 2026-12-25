@@ -5,52 +5,38 @@ defineProps<{ category: Category }>()
 </script>
 
 <template>
-  <NuxtLink
-    :to="`/kategori/${category.slug}`"
-    class="tile"
-    :style="{ background: category.color }"
-  >
-    <span>
-      <strong>{{ category.name }}</strong>
-      <small>{{ category.productCount }} ilan</small>
+  <NuxtLink :to="`/kategori/${category.slug}`" class="tile">
+    <span class="photo" :style="{ background: category.color }">
+      <ProductImage :src="category.image" alt="" />
     </span>
-    <span class="photo"><ProductImage :src="category.image" alt="" /></span>
+    {{ category.name }}
   </NuxtLink>
 </template>
 
 <style scoped>
 .tile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
   gap: 8px;
-  min-height: 76px;
-  padding: 10px 10px 10px 14px;
-  border-radius: var(--radius);
-  font-size: 13px;
-  transition: transform 0.2s;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
 }
 
 .tile:hover {
-  transform: translateY(-2px);
-}
-
-.tile strong,
-.tile small {
-  display: block;
-}
-
-.tile strong {
-  font-weight: 600;
-  line-height: 1.3;
+  color: var(--primary-dark);
 }
 
 .photo {
-  width: 56px;
-  height: 56px;
-  flex: none;
+  height: 80px;
   overflow: hidden;
-  border-radius: 50%;
-  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.photo :deep(.image) {
+  transition: transform 0.2s;
+}
+
+.tile:hover .photo :deep(.image) {
+  transform: scale(1.05);
 }
 </style>

@@ -10,10 +10,13 @@ withDefaults(
     skeletons?: number
     /** İlk satırın resimleri hemen yüklensin */
     eager?: boolean
+    /** Öne çıkan ilanlar iki sütun kaplar */
+    highlight?: boolean
   }>(),
   { products: undefined, skeletons: 8 },
 )
 defineEmits<{ retry: [] }>()
+const { has, toggle } = useFavorites()
 </script>
 
 <template>
@@ -35,8 +38,17 @@ defineEmits<{ retry: [] }>()
   </slot>
 
   <ul v-else class="grid" :class="{ pending }" :aria-busy="pending">
-    <li v-for="(product, index) in products" :key="product.id">
-      <ProductCard :product="product" :eager="eager && index < 4" />
+    <li
+      v-for="(product, index) in products"
+      :key="product.id"
+      :class="{ wide: highlight && product.featured }"
+    >
+      <ProductCard
+        :product="product"
+        :eager="eager && index < 4"
+        :favorite="has(product.id)"
+        @toggle-favorite="toggle(product.id)"
+      />
     </li>
   </ul>
 </template>
@@ -44,9 +56,18 @@ defineEmits<{ retry: [] }>()
 <style scoped>
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--card-width, 210px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-width, 260px), 1fr));
+  grid-auto-flow: dense; /* geniş kartın yanında boşluk kalırsa sonraki ilan doldurur */
   gap: 14px;
   transition: opacity 0.15s;
+}
+
+.grid > li {
+  min-width: 0;
+}
+
+.wide {
+  grid-column: span 2;
 }
 
 .pending {
@@ -55,7 +76,8 @@ defineEmits<{ retry: [] }>()
 
 @media (max-width: 600px) {
   .grid {
-    grid-template-columns: 1fr 1fr;
+    --card-photo: 150px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 }

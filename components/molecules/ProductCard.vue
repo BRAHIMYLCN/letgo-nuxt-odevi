@@ -1,28 +1,60 @@
 <script setup lang="ts">
 import type { Product } from '~/types'
 
-const props = defineProps<{ product: Product; eager?: boolean }>()
+const props = defineProps<{
+  product: Product
+  eager?: boolean
+  /** Kalp dolu mu; listeyi bilen organism söyler */
+  favorite?: boolean
+}>()
+defineEmits<{ toggleFavorite: [] }>()
+
 const discount = computed(() => discountPercent(props.product.price, props.product.oldPrice))
+const isMember = computed(() => props.product.seller.kind !== 'bireysel')
+const tags = computed(() => [
+  ...(props.product.brandSlug === OTHER_BRAND ? [] : [props.product.brandName]),
+  props.product.subcategory.name,
+  CONDITION_LABELS[props.product.condition],
+])
 </script>
 
 <template>
-  <article class="card">
+  <article class="card" :class="{ member: isMember }">
     <div class="photo">
       <ProductImage :src="product.images[0] ?? ''" alt="" :eager="eager" />
-      <div class="badges">
-        <BaseBadge v-if="product.featured">Öne çıkan</BaseBadge>
+      <div class="flags">
+        <BaseBadge v-if="isMember" tone="plus">{{ SELLER_LABELS[product.seller.kind] }}</BaseBadge>
+        <BaseBadge v-if="product.featured" tone="featured">
+          <BaseIcon name="bolt" :size="12" filled /> Öne çıkan
+        </BaseBadge>
         <BaseBadge v-if="discount" tone="discount">%{{ discount }} indirim</BaseBadge>
       </div>
+      <FavoriteButton
+        class="heart"
+        :active="favorite"
+        :title="product.title"
+        @toggle="$emit('toggleFavorite')"
+      />
     </div>
+    <!-- Güvence yoksa da yeri kalır, yan yana kartların başlıkları aynı hizada durur -->
+    <p class="payment" :class="product.payment">
+      <template v-if="product.payment">
+        <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="14" />
+        {{ PAYMENT_LABELS[product.payment] }}
+      </template>
+    </p>
     <div class="info">
-      <PriceTag :price="product.price" :old-price="product.oldPrice" />
       <h3 class="name">
         <NuxtLink :to="`/urun/${product.slug}`">{{ product.title }}</NuxtLink>
       </h3>
-      <p class="meta">
-        <span>{{ product.city }}</span>
-        <span>{{ formatDate(product.createdAt) }}</span>
+      <p class="tags">
+        <BaseBadge v-for="tag in tags" :key="tag" tone="plain">{{ tag }}</BaseBadge>
       </p>
+      <p class="place">{{ product.district }}, {{ product.city }}</p>
+      <div class="bottom">
+        <PriceTag :price="product.price" :old-price="product.oldPrice" />
+        <BaseBadge v-if="product.installments" tone="info">{{ product.installments }} taksit</BaseBadge>
+      </div>
     </div>
   </article>
 </template>
@@ -37,14 +69,19 @@ const discount = computed(() => discountPercent(props.product.price, props.produ
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  transition:
-    box-shadow 0.2s,
-    transform 0.2s;
+  transition: box-shadow 0.2s;
+}
+
+/* Renk geçişli çerçeve: içi beyaz, yalnız 1px'lik kenardan alttaki renk görünür */
+.member {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--plus) border-box;
 }
 
 .card:hover {
   box-shadow: var(--shadow);
-  transform: translateY(-2px);
 }
 
 .card:focus-within {
@@ -52,35 +89,73 @@ const discount = computed(() => discountPercent(props.product.price, props.produ
 }
 
 .photo {
-  aspect-ratio: 4 / 3;
-  min-height: 0; /* kutu, resmin kendi oranına uzamasın */
+  position: relative;
+  height: var(--card-photo);
   background: var(--field);
 }
 
-.badges {
+.flags {
   position: absolute;
   top: 10px;
-  left: 10px;
-  display: flex;
-  flex-wrap: wrap;
+  left: 0;
+  display: grid;
+  justify-items: start;
   gap: 4px;
+}
+
+.flags > * {
+  border-radius: 0 999px 999px 0;
+}
+
+/* Kartı kaplayan linkin üstünde durur, yoksa tıklama ilana gider */
+.heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
+}
+
+.payment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  overflow: hidden;
+  padding-inline: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.payment svg {
+  flex: none;
+}
+
+.guvenli {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.kartla {
+  background: var(--info-soft);
+  color: var(--info);
 }
 
 .info {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   padding: 10px 12px 12px;
 }
 
 .name {
-  display: -webkit-box;
   overflow: hidden;
-  font-size: 13px;
-  font-weight: 400;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Kartın tamamı tıklanır, ekran okuyucu tek link görür */
@@ -90,12 +165,30 @@ const discount = computed(() => discountPercent(props.product.price, props.produ
   inset: 0;
 }
 
-.meta {
+/* Sığmayan etiket ikinci satıra düşer ve görünmez */
+.tags {
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
+  flex-wrap: wrap;
+  gap: 4px;
+  height: 23px;
+  overflow: hidden;
+}
+
+.place {
+  overflow: hidden;
   color: var(--muted);
   font-size: 12px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: auto;
 }
 </style>

@@ -4,16 +4,14 @@ const active = ref(0)
 const paused = ref(false)
 const count = computed(() => catalog.campaigns.length)
 
-const step = (by: number) => {
-  active.value = (active.value + by + count.value) % count.value
-}
-
 let timer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
   // Hareketi azalt ayarı açık olan kullanıcıda kendiliğinden dönmez
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   timer = setInterval(() => {
-    if (!paused.value && !document.hidden && count.value > 1) step(1)
+    if (!paused.value && !document.hidden && count.value > 1) {
+      active.value = (active.value + 1) % count.value
+    }
   }, 6000)
 })
 onBeforeUnmount(() => clearInterval(timer))
@@ -40,12 +38,6 @@ onBeforeUnmount(() => clearInterval(timer))
         :inert="index !== active"
       />
     </div>
-    <IconButton class="arrow previous" label="Önceki kampanya" @click="step(-1)">
-      <BaseIcon name="chevron-left" />
-    </IconButton>
-    <IconButton class="arrow next" label="Sonraki kampanya" @click="step(1)">
-      <BaseIcon name="chevron-right" />
-    </IconButton>
     <div class="dots">
       <button
         v-for="(campaign, index) in catalog.campaigns"
@@ -64,7 +56,7 @@ onBeforeUnmount(() => clearInterval(timer))
 .slider {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius);
 }
 
 .track {
@@ -74,25 +66,6 @@ onBeforeUnmount(() => clearInterval(timer))
 
 .track .slide {
   flex: 0 0 100%;
-}
-
-.slider .arrow {
-  position: absolute;
-  top: calc(50% - 20px);
-  background: rgb(0 0 0 / 35%);
-  color: #fff;
-}
-
-.slider .arrow:hover {
-  background: rgb(0 0 0 / 55%);
-}
-
-.previous {
-  left: 14px;
-}
-
-.next {
-  right: 14px;
 }
 
 .dots {
@@ -109,16 +82,22 @@ onBeforeUnmount(() => clearInterval(timer))
   height: 24px;
   padding: 0;
   border: 0;
-  background: radial-gradient(circle, rgb(255 255 255 / 60%) 4px, transparent 4.5px);
+  background: none;
 }
 
-.dots .active {
-  background: radial-gradient(circle, #fff 5.5px, transparent 6px);
+.dots button::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 65%);
+  transition: width 0.2s;
 }
 
-@media (max-width: 600px) {
-  .slider .arrow {
-    display: none;
-  }
+.dots .active::before {
+  width: 20px;
+  background: #fff;
 }
 </style>

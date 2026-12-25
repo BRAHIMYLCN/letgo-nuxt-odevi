@@ -1,5 +1,8 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ tone?: 'featured' | 'discount' | 'success' }>(), { tone: 'featured' })
+withDefaults(
+  defineProps<{ tone?: 'featured' | 'discount' | 'success' | 'plus' | 'info' | 'plain' }>(),
+  { tone: 'featured' },
+)
 </script>
 
 <template>
@@ -28,8 +31,24 @@ withDefaults(defineProps<{ tone?: 'featured' | 'discount' | 'success' }>(), { to
   color: #fff;
 }
 
+.plus {
+  background: var(--plus);
+  color: var(--plus-text);
+}
+
+.info {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.plain {
+  background: var(--field);
+  color: var(--muted);
+  font-weight: 500;
+}
+
 .success {
-  background: #e2f6ea;
+  background: var(--success-soft);
   color: var(--success);
 }
 </style>

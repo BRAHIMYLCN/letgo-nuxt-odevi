@@ -4,17 +4,33 @@ import type { ApiResponse, PaginatedResponse, Product } from '~/types'
 const catalog = useCatalogStore()
 const api = useApi()
 
+/**
+ * Her öne çıkan ilanın ardına iki sıradan ilan koyar.
+ * Öne çıkan kart iki sütun kapladığı için dörtlü ızgarada tam bir satır eder.
+ */
+const mix = (featured: Product[], others: Product[]) =>
+  featured.flatMap((product, i) => [product, ...others.slice(i * 2, i * 2 + 2)])
+
 const { data, status, error, refresh } = await useAsyncData(
   'ana-sayfa',
   async () => {
-    const [featured, discounted, latest] = await Promise.all([
+    const products = (query: Record<string, string | number>) =>
+      api<PaginatedResponse<Product>>('/products', { query })
+
+    const [featured, plus, discounted, latest] = await Promise.all([
       api<ApiResponse<Product[]>>('/products/featured'),
-      api<PaginatedResponse<Product>>('/products', {
-        query: { indirimli: true, sirala: 'indirim', adet: 12 },
-      }),
-      api<PaginatedResponse<Product>>('/products', { query: { adet: 12 } }),
+      products({ satici: 'plus', adet: 8 }),
+      products({ indirimli: 'true', sirala: 'indirim', adet: 12 }),
+      products({ sirala: 'yeni', adet: 36 }),
     ])
-    return { featured: featured.data, discounted: discounted.data, latest: latest.data }
+    const others = latest.data.filter((p) => !p.featured)
+    return {
+      plus: plus.data,
+      latest: others.slice(0, 12),
+      // Aynı ilan sayfada iki kez çıkmasın diye en yenilerden sonrakiler alınır
+      popular: mix(featured.data.slice(0, 6), others.slice(12)),
+      discounted: discounted.data,
+    }
   },
   { lazy: true },
 )
@@ -22,28 +38,23 @@ const { data, status, error, refresh } = await useAsyncData(
 const retry = () => Promise.all([refresh(), catalog.load()])
 
 const description = 'Telefondan arabaya, mobilyadan oyuncağa ikinci el ilanlar tek yerde.'
-useSeoMeta({
-  description,
-  ogTitle: `${SITE_NAME} · ${SITE_SLOGAN}`,
-  ogDescription: description,
-})
+usePageSeo({ description, image: catalog.campaigns[0]?.image })
 </script>
 
 <template>
   <div class="home">
     <h1 class="sr-only">{{ SITE_NAME }}: {{ SITE_SLOGAN }}</h1>
     <HeroSlider />
-
-    <section v-if="catalog.categories.length" aria-label="Kategoriler" class="tiles">
-      <CategoryTile v-for="category in catalog.categories" :key="category.slug" :category="category" />
-    </section>
+    <CategoryStrip />
+    <PlusStrip v-if="data" :products="data.plus" />
 
     <section>
-      <SectionTitle class="heading">Öne çıkan ilanlar</SectionTitle>
+      <SectionTitle class="heading">Popüler ikinci el ilanlar</SectionTitle>
       <ProductGrid
-        :products="data?.featured"
+        :products="data?.popular"
         :pending="status === 'pending'"
         :failed="Boolean(error)"
+        highlight
         @retry="retry()"
       />
     </section>
@@ -61,7 +72,6 @@ useSeoMeta({
 
 <style scoped>
 .home {
-  --card-width: 250px; /* masaüstünde dörtlü sıra */
   display: grid;
   gap: 28px;
 }
@@ -69,12 +79,6 @@ useSeoMeta({
 /* Izgara çocukları içeriği kadar genişleyip sayfayı taşırmasın */
 .home > * {
   min-width: 0;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
 }
 
 .home .heading {
@@ -85,17 +89,5 @@ useSeoMeta({
   display: flex;
   width: fit-content;
   margin: 20px auto 0;
-}
-
-@media (max-width: 900px) {
-  .tiles {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .tiles {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 </style>

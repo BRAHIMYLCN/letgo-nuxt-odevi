@@ -32,7 +32,7 @@ defineProps<{ campaign: Campaign; eager?: boolean }>()
   display: grid;
   justify-items: start;
   gap: 8px;
-  padding-left: 72px;
+  padding-left: 48px;
 }
 
 .text h2 {
