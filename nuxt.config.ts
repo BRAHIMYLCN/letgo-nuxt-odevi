@@ -18,6 +18,14 @@ export default defineNuxtConfig({
     },
   },
 
+  nitro: {
+    prerender: {
+      // "?sayfa=2" gibi adresler ayrı dosya olamaz. Hepsi aynı önbellek dosyasına
+      // yazmaya çalıştığı için Windows'ta generate EPERM hatası veriyordu.
+      ignore: [(path: string) => path.includes('?')],
+    },
+  },
+
   app: {
     head: {
       htmlAttrs: { lang: 'tr' },
