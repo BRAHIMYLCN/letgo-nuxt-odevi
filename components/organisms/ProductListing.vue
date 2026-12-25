@@ -18,6 +18,12 @@ defineEmits<{ retry: [] }>()
 const ui = useUiStore()
 onBeforeUnmount(() => (ui.filtersOpen = false))
 
+// Yeni sayfa baştan okunur; filtre değişince ise ekran yerinde kalır
+watch(
+  () => props.query.sayfa,
+  () => window.scrollTo({ top: 0 }),
+)
+
 /** Sayfanın kendi filtresi adrese yazılmaz; o zaten sayfanın yolunda. */
 function linkTo(patch: ProductQuery) {
   const next = { ...props.query, ...patch }
@@ -160,7 +166,7 @@ function removeChip({ field, value }: FilterChip) {
   font-size: 14px;
 }
 
-.filter-button {
+.toolbar .filter-button {
   display: none;
 }
 
@@ -173,7 +179,7 @@ function removeChip({ field, value }: FilterChip) {
     display: none;
   }
 
-  .filter-button {
+  .toolbar .filter-button {
     display: inline-flex;
     height: 40px;
   }

@@ -34,15 +34,16 @@ const withAll = (label: string, options: FacetOption[] = []) => [
     />
     <PriceRange :min="query.min" :max="query.max" @apply="emit('change', $event)" />
     <FilterGroup
-      v-if="shows('marka')"
+      v-if="shows('marka') && facets?.marka.length"
       title="Marka"
-      :options="facets?.marka ?? []"
+      :options="facets.marka"
       :model-value="query.marka ?? []"
       @update:model-value="emit('change', { marka: $event })"
     />
     <FilterGroup
+      v-if="facets?.durum.length"
       title="Ürün durumu"
-      :options="facets?.durum ?? []"
+      :options="facets.durum"
       :model-value="query.durum ?? []"
       @update:model-value="emit('change', { durum: $event.filter(isCondition) })"
     />
