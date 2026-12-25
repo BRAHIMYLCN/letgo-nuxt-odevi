@@ -18,7 +18,13 @@ const items = computed(() => {
 
 <template>
   <nav v-if="totalPages > 1" class="pagination" aria-label="Sayfalar">
-    <NuxtLink v-if="page > 1" :to="linkTo(page - 1)" aria-label="Önceki sayfa">
+    <!-- NuxtLink "?sayfa=" farkına bakmaz, okları da bulunulan sayfa sayar; aria-current bu yüzden kapatılır -->
+    <NuxtLink
+      v-if="page > 1"
+      :to="linkTo(Math.min(page - 1, totalPages))"
+      aria-label="Önceki sayfa"
+      :aria-current="undefined"
+    >
       <BaseIcon name="chevron-left" :size="18" />
     </NuxtLink>
     <template v-for="(item, index) in items" :key="index">
@@ -33,7 +39,12 @@ const items = computed(() => {
         {{ item }}
       </NuxtLink>
     </template>
-    <NuxtLink v-if="page < totalPages" :to="linkTo(page + 1)" aria-label="Sonraki sayfa">
+    <NuxtLink
+      v-if="page < totalPages"
+      :to="linkTo(page + 1)"
+      aria-label="Sonraki sayfa"
+      :aria-current="undefined"
+    >
       <BaseIcon name="chevron-right" :size="18" />
     </NuxtLink>
   </nav>
