@@ -46,12 +46,13 @@ const step = (by: number) => {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
+  min-height: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
-.arrow {
+.main .arrow {
   position: absolute;
   top: calc(50% - 20px);
   box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
@@ -71,8 +72,13 @@ const step = (by: number) => {
   margin-top: 10px;
 }
 
+.thumbs li {
+  flex: 0 1 80px;
+  min-width: 0;
+}
+
 .thumbs button {
-  width: 80px;
+  width: 100%;
   height: 64px;
   overflow: hidden;
   padding: 0;

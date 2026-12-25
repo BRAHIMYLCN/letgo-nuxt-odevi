@@ -22,12 +22,10 @@ const links = [
   { label: product.category.name, to: `/kategori/${product.category.slug}` },
 ]
 
-useSeoMeta({
-  title: product.title,
+usePageSeo({
+  title: `${product.title}, ${formatPrice(product.price)}`,
   description: product.description,
-  ogTitle: `${product.title}, ${formatPrice(product.price)}`,
-  ogDescription: product.description,
-  ogImage: product.images[0],
+  image: product.images[0],
 })
 </script>
 
@@ -36,17 +34,16 @@ useSeoMeta({
     <BreadcrumbNav :links="links" :current="product.title" />
 
     <div class="columns">
-      <ImageGallery :images="product.images" :title="product.title" />
+      <ImageGallery class="gallery" :images="product.images" :title="product.title" />
       <div class="side">
         <ProductSummary class="box" :product="product" />
         <SellerCard class="box" :seller="product.seller" />
       </div>
+      <section class="about box">
+        <SectionTitle>Açıklama</SectionTitle>
+        <p class="description">{{ product.description }}</p>
+      </section>
     </div>
-
-    <section class="box">
-      <SectionTitle>Açıklama</SectionTitle>
-      <p class="description">{{ product.description }}</p>
-    </section>
 
     <ReviewList class="box" :reviews="reviews" :rating="product.rating" />
     <ProductSlider title="Benzer ilanlar" :products="similar" />
@@ -65,14 +62,27 @@ useSeoMeta({
 
 .columns {
   display: grid;
+  grid-template-areas:
+    'gallery side'
+    'about side';
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   align-items: start;
-  gap: 24px;
+  gap: 14px 24px;
+}
+
+.gallery {
+  grid-area: gallery;
 }
 
 .side {
   display: grid;
+  grid-area: side;
   gap: 14px;
+}
+
+.about {
+  grid-area: about;
 }
 
 .box {
@@ -84,12 +94,14 @@ useSeoMeta({
 
 .description {
   margin-top: 8px;
-  max-width: 75ch;
 }
 
 @media (max-width: 900px) {
+  /* Dar ekranda fiyat ve satıcı açıklamadan önce gelir */
   .columns {
+    grid-template-areas: 'gallery' 'side' 'about';
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
 }
 </style>
