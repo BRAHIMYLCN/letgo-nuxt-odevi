@@ -16,17 +16,22 @@ const variantsOf = (group: string) =>
 
 const selected = reactive<Record<string, string>>({})
 
-watch(product, (next) => {
-  for (const key of Object.keys(selected)) delete selected[key]
-  if (next) {
-    for (const group of [...new Set(next.variants.map((v) => v.group))]) {
-      selected[group] = next.variants.find((v) => v.group === group && v.inStock)?.id ?? ''
+watch(
+  product,
+  (next) => {
+    for (const key of Object.keys(selected)) delete selected[key]
+    if (next) {
+      for (const group of [...new Set(next.variants.map((v) => v.group))]) {
+        selected[group] = next.variants.find((v) => v.group === group && v.inStock)?.id ?? ''
+      }
+      dialog.value?.showModal()
+    } else {
+      dialog.value?.close()
     }
-    dialog.value?.showModal()
-  } else {
-    dialog.value?.close()
-  }
-})
+  },
+  // İçerik v-if="product" ile DOM'a yerleştikten sonra açılır; tarayıcı ilk odağı doğru seçer
+  { flush: 'post' },
+)
 
 watch(
   () => route.fullPath,
@@ -36,18 +41,20 @@ watch(
 const selectedVariants = computed(() =>
   product.value ? product.value.variants.filter((v) => selected[v.group] === v.id) : [],
 )
+const hasValidSelection = computed(() =>
+  groups.value.every((group) => Boolean(selected[group])),
+)
 const extra = computed(() => selectedVariants.value.reduce((sum, v) => sum + v.priceDiff, 0))
 const price = computed(() => (product.value ? product.value.price + extra.value : 0))
 const oldPrice = computed(() =>
   product.value?.oldPrice ? product.value.oldPrice + extra.value : null,
 )
 const discount = computed(() => discountPercent(price.value, oldPrice.value))
-const lineKey = computed(() =>
-  product.value ? cartItemKey(product.value.id, selectedVariants.value) : '',
+const totalInCart = computed(() =>
+  product.value ? cart.quantityOfProduct(product.value.id) : 0,
 )
-const inCart = computed(() => (lineKey.value ? cart.find(lineKey.value) : undefined))
 const atLimit = computed(() =>
-  Boolean(product.value && inCart.value && inCart.value.quantity >= product.value.stock),
+  Boolean(product.value && totalInCart.value >= product.value.stock),
 )
 
 function close() {
@@ -55,7 +62,7 @@ function close() {
 }
 
 function addToCart() {
-  if (!product.value) return
+  if (!product.value || product.value.stock <= 0 || !hasValidSelection.value) return
   add(product.value, selectedVariants.value)
 }
 
@@ -117,12 +124,14 @@ function showCart() {
 
           <div class="actions">
             <template v-if="product.payment">
-              <BaseButton v-if="atLimit" variant="soft" block @click="showCart">
+              <BaseButton v-if="product.stock <= 0" block disabled>Stokta yok</BaseButton>
+              <BaseButton v-else-if="!hasValidSelection" block disabled>Seçenek tükendi</BaseButton>
+              <BaseButton v-else-if="atLimit" variant="soft" block @click="showCart">
                 <BaseIcon name="check" :size="18" /> Sepette · Sepeti gör
               </BaseButton>
               <BaseButton v-else block @click="addToCart">
                 <BaseIcon name="cart" :size="18" />
-                <span v-if="inCart">Sepete ekle ({{ inCart.quantity }}/{{ product.stock }})</span>
+                <span v-if="totalInCart">Sepete ekle ({{ totalInCart }}/{{ product.stock }})</span>
                 <span v-else>Sepete ekle</span>
               </BaseButton>
             </template>

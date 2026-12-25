@@ -25,6 +25,10 @@ export const useCartStore = defineStore('cart', () => {
 
   const find = (key: string) => items.value.find((item) => item.key === key)
 
+  /** Aynı ilanın farklı varyant satırları dahil sepetteki toplam adedi */
+  const quantityOfProduct = (productId: number) =>
+    items.value.reduce((sum, item) => (item.id === productId ? sum + item.quantity : sum), 0)
+
   /** Route middleware'i onNuxtReady'den önce çalışır; tarayıcı kaydını eşzamanlı okur. */
   function hydrateFromStorage() {
     if (loaded.value || !import.meta.client) return
@@ -49,10 +53,13 @@ export const useCartStore = defineStore('cart', () => {
     const key = cartItemKey(product.id, variants)
     const amount = Math.max(1, Math.trunc(quantity))
     const existing = find(key)
+    const usedByProduct = quantityOfProduct(product.id)
+    const remaining = product.stock - usedByProduct
+
+    if (remaining <= 0) return 'limit'
 
     if (existing) {
-      if (existing.quantity >= product.stock) return 'limit'
-      const nextQty = Math.min(product.stock, existing.quantity + amount)
+      const nextQty = existing.quantity + Math.min(remaining, amount)
       items.value = items.value.map((item) =>
         item.key === key
           ? {
@@ -81,7 +88,7 @@ export const useCartStore = defineStore('cart', () => {
       price: product.price,
       extra,
       variants,
-      quantity: Math.min(product.stock, amount),
+      quantity: Math.min(remaining, amount),
       stock: product.stock,
       freeShipping: product.freeShipping,
       payment: product.payment,
@@ -98,7 +105,13 @@ export const useCartStore = defineStore('cart', () => {
       remove(key)
       return
     }
-    const clamped = Math.min(existing.stock, nextQty)
+    const usedByOthers = quantityOfProduct(existing.id) - existing.quantity
+    const maxForLine = Math.max(0, existing.stock - usedByOthers)
+    if (maxForLine <= 0) {
+      remove(key)
+      return
+    }
+    const clamped = Math.min(maxForLine, nextQty)
     if (clamped === existing.quantity) return
     items.value = items.value.map((item) =>
       item.key === key ? { ...item, quantity: clamped } : item,
@@ -118,6 +131,7 @@ export const useCartStore = defineStore('cart', () => {
   /** API'den gelen güncel ilanlarla fiyat, seçenek ve stok bilgisini yeniler. */
   function applyFreshProducts(freshProducts: Product[]): CartSyncSummary {
     const byId = new Map(freshProducts.map((product) => [product.id, product]))
+    const allocatedByProduct = new Map<number, number>()
     let removed = 0
     let updated = 0
     const next: CartItem[] = []
@@ -125,6 +139,13 @@ export const useCartStore = defineStore('cart', () => {
     for (const item of items.value) {
       const fresh = byId.get(item.id)
       if (!fresh || !fresh.payment || fresh.stock <= 0) {
+        removed++
+        continue
+      }
+
+      const used = allocatedByProduct.get(item.id) ?? 0
+      const remaining = fresh.stock - used
+      if (remaining <= 0) {
         removed++
         continue
       }
@@ -138,7 +159,8 @@ export const useCartStore = defineStore('cart', () => {
       }
 
       const extra = matchedVariants.reduce((sum, variant) => sum + (variant?.priceDiff ?? 0), 0)
-      const quantity = Math.min(item.quantity, fresh.stock)
+      const quantity = Math.min(item.quantity, remaining)
+      allocatedByProduct.set(item.id, used + quantity)
       const image = fresh.images[0] ?? item.image
       const changed =
         item.price !== fresh.price ||
@@ -183,6 +205,7 @@ export const useCartStore = defineStore('cart', () => {
     total,
     isEmpty,
     find,
+    quantityOfProduct,
     hydrateFromStorage,
     add,
     setQuantity,

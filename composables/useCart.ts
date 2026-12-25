@@ -29,9 +29,11 @@ export function useCart() {
       remove(key)
       return
     }
-    if (quantity > item.stock) {
-      toast.show(`Stokta en fazla ${item.stock} adet var`, 'info')
-      store.setQuantity(key, item.stock)
+    const usedByOthers = store.quantityOfProduct(item.id) - item.quantity
+    const maxForLine = Math.max(0, item.stock - usedByOthers)
+    if (quantity > maxForLine) {
+      toast.show(`Stokta bu ilan için en fazla ${item.stock} adet var`, 'info')
+      store.setQuantity(key, maxForLine)
       return
     }
     store.setQuantity(key, quantity)

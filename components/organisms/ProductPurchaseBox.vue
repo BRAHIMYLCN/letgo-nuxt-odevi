@@ -16,11 +16,8 @@ const extra = computed(() => props.selectedVariants.reduce((sum, v) => sum + v.p
 const price = computed(() => props.product.price + extra.value)
 const oldPrice = computed(() => props.product.oldPrice && props.product.oldPrice + extra.value)
 
-const lineKey = computed(() => cartItemKey(props.product.id, props.selectedVariants))
-const inCartItem = computed(() => cart.find(lineKey.value))
-const atStockLimit = computed(() =>
-  Boolean(inCartItem.value && inCartItem.value.quantity >= props.product.stock),
-)
+const totalInCart = computed(() => cart.quantityOfProduct(props.product.id))
+const atStockLimit = computed(() => totalInCart.value >= props.product.stock)
 
 function addToCart() {
   add(props.product, props.selectedVariants)
@@ -36,7 +33,9 @@ async function shareListing() {
     }
     await navigator.clipboard.writeText(url)
     toast.show('İlan bağlantısı kopyalandı', 'info')
-  } catch {
+  } catch (err) {
+    // Kullanıcı paylaşım penceresini kendi kapattıysa hata gösterilmez
+    if (err instanceof DOMException && err.name === 'AbortError') return
     toast.show('Bağlantı paylaşılamadı', 'info')
   }
 }
@@ -69,10 +68,10 @@ async function shareListing() {
         <template v-else>
           <BaseButton block @click="addToCart">
             <BaseIcon name="cart" :size="18" />
-            <span v-if="inCartItem">Sepete ekle ({{ inCartItem.quantity }}/{{ product.stock }})</span>
+            <span v-if="totalInCart">Sepete ekle ({{ totalInCart }}/{{ product.stock }})</span>
             <span v-else>Hemen Al · Sepete ekle</span>
           </BaseButton>
-          <BaseButton v-if="inCartItem" variant="soft" block @click="openMiniCart">
+          <BaseButton v-if="totalInCart" variant="soft" block @click="openMiniCart">
             Sepeti gör
           </BaseButton>
         </template>
