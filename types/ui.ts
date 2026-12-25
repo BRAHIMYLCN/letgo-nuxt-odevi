@@ -21,6 +21,12 @@ export type IconName =
   | 'filter'
   | 'chevron-left'
   | 'chevron-right'
+  | 'chevron-down'
+  | 'grid'
+  | 'heart'
+  | 'share'
+  | 'bolt'
+  | 'card'
   | 'pin'
   | 'truck'
   | 'shield'
@@ -40,8 +46,8 @@ export interface FilterChip {
 
 /** usePageSeo'nun aldığı sayfa bilgisi */
 export interface PageSeo {
-  /** Arama sayfasında başlık kelimeyle değişir, o yüzden ref de olabilir */
-  title: MaybeRefOrGetter<string>
+  /** Arama sayfasında başlık kelimeyle değişir, o yüzden ref de olabilir. Ana sayfada verilmez. */
+  title?: MaybeRefOrGetter<string>
   description: string
   /** Sitedeki yol: /images/... */
   image?: string

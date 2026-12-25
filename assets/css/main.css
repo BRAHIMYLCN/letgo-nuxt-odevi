@@ -10,12 +10,20 @@
   --line: #ebebeb;
   --field: #f4f4f4;
   --surface: #fff;
-  --page: #fafafa;
+  --page: #fff;
   --success: #14804a;
-  --radius: 14px;
+  --success-soft: #e2f6ea;
+  --info: #0a5c96;
+  --info-soft: #e4f3fd;
+  /* Plus ve kurumsal satıcıların rozeti, kart çerçevesi ve ana sayfa şeridi */
+  --plus: linear-gradient(90deg, #c9f1fb, #dcd6ff, #ffd9ea);
+  --plus-text: #27318f;
+  --radius: 10px;
   --radius-small: 8px;
   --shadow: 0 10px 26px rgb(0 0 0 / 12%);
-  --container: 1180px;
+  --container: 1332px;
+  /* İlan kartının fotoğrafı; geniş kart da aynı boyda kalır */
+  --card-photo: 210px;
 }
 
 *,
