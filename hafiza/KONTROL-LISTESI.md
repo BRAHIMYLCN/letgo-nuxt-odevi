@@ -4,7 +4,8 @@ Kaynak: ödev belgesi (PDF) ve hocanın mesajı; çelişirse mesaj geçerli (vid
 ## Sayfalar
 - [x] Ana sayfa, kategori, arama, ürün (galeri, varyant, yorum, benzer), marka, kampanya
 - [x] 404 ve genel hata
-- [ ] Sepet, ödeme (adres → kargo → ödeme), sipariş onayı
+- [x] Sepet (`/sepet`, mini sepet, stok kontrolü)
+- [ ] Ödeme (adres → kargo → ödeme), sipariş onayı
 - [ ] Giriş, kayıt, şifre sıfırlama
 - [x] Favoriler
 - [ ] Profil, siparişler (liste ve detay), adresler, yorumlarım
@@ -12,18 +13,18 @@ Kaynak: ödev belgesi (PDF) ve hocanın mesajı; çelişirse mesaj geçerli (vid
 - [ ] Hedef sitedeki diğer sayfalar: satıcı profili, ilan verme, sohbet
 
 ## Pencereler
-- [x] Mobil menü, mobil filtre paneli, bildirim (toast)
-- [ ] Mini sepet, adres ekle/düzenle, giriş penceresi, hızlı önizleme
+- [x] Mobil menü, mobil filtre paneli, mini sepet, bildirim (toast)
+- [ ] Adres ekle/düzenle, giriş penceresi, hızlı önizleme
 
 ## Mimari ve Nuxt
-- [x] Molecule 20/12, organism 14/8, Express ucu 19/12, dinamik rota 4/4, bütün tipler `types/` altında
+- [x] Molecule 23/12, organism 16/8, Express ucu 19/12, dinamik rota 4/4, bütün tipler `types/` altında
 - [x] Sayfa geçişi, `useSeoMeta`, konsol temiz, `build` ve `generate` hatasız
 - [x] Mobil, tablet ve masaüstü düzeni (kırılımlar 600 ve 900 px)
 - [ ] Atom 14/15 · layout 1/4 (auth, checkout, account eksik)
-- [ ] Store 3/5 (auth, cart eksik)
-- [ ] Composable: useAuth, useCart, useFormValidation
+- [ ] Store 4/5 (auth eksik)
+- [ ] Composable: useAuth, useFormValidation (`useCart` eklendi)
 - [ ] Middleware 0/3: auth, guest, cart-not-empty
-- [ ] `routeRules`: SSR 6 var, SSG 0/4, CSR 1/2
+- [ ] `routeRules`: SSR 6 var, SSG 0/4, CSR 2/2
 - [ ] 4 formda doğrulama: giriş, kayıt, adres, ödeme
 
 ## Veri

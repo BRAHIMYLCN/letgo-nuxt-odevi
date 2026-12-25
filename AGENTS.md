@@ -39,4 +39,4 @@ Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 
 
 Hocanın istekleri `hafiza/KONTROL-LISTESI.md`, letgo'nun bugünkü görünümü `hafiza/HEDEF-SITE.md`.
 Kararlar `hafiza/KARARLAR.md`, tuzaklar `hafiza/CIKARIMLAR.md`; gerekince aranır.
-Devralan ajan `hafiza/DEVIR.md`'den başlar (2026-12-25). Güncel durum beyinde: `beyin_not.py oku web-odevi Durum`.
+Sepet tamamlandı; sırada ödeme adımları var (2026-12-25). Güncel durum beyinde: `beyin_not.py oku web-odevi Durum`.
