@@ -24,7 +24,7 @@ Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 
 - Dosya adı = bileşen adı. Bileşen ve değişken adları İngilizce; rotalar, filtre adları ve yorumlar Türkçe.
 - Filtre, sıralama ve sayfa numarası adres çubuğunda durur (`utils/productQuery.ts`), store'da değil.
 - Her liste yükleniyor, hata ve boş durumunu gösterir. Ek veri (yorum, benzer ilan) gelmezse sayfanın gerisi açık kalır.
-- Renk ve ölçü için `main.css` değişkenleri. Kırılımlar: 600px, 900px.
+- Renk ve ölçü için `main.css` değişkenleri. Kırılımlar: 600px, 900px, 1200px.
 - Tarih ve fiyat `utils/format.ts` ile yazılır (saat dilimi sabit, hidrasyon farkı olmaz).
 - Küçük ve anlamlı commit; push onay ister. Yapay zekâ kullanımı `AI-LOG.md`'ye yazılır.
 - `git config core.longpaths true` (Windows'ta uzun yol için).
@@ -39,4 +39,4 @@ Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 
 
 Hocanın istekleri `hafiza/KONTROL-LISTESI.md`, letgo'nun bugünkü görünümü `hafiza/HEDEF-SITE.md`.
 Kararlar `hafiza/KARARLAR.md`, tuzaklar `hafiza/CIKARIMLAR.md`; gerekince aranır.
-Sepet tamamlandı; sırada ödeme adımları var (2026-12-25). Güncel durum beyinde: `beyin_not.py oku web-odevi Durum`.
+Aşama 1 (ödeme, banner API, 17 atom, tam SSR/CSR routeRules) tamamlandı; sırada Aşama 2 (6 SSG bilgi sayfası ve footer) var (2026-12-25). Güncel durum beyinde: `beyin_not.py oku web-odevi Durum`.

@@ -5,7 +5,7 @@ Kaynak: ödev belgesi (PDF) ve hocanın mesajı; çelişirse mesaj geçerli (vid
 - [x] Ana sayfa, kategori, arama, ürün (galeri, varyant, yorum, benzer), marka, kampanya
 - [x] 404 ve genel hata
 - [x] Sepet (`/sepet`, mini sepet, stok kontrolü)
-- [ ] Ödeme (adres → kargo → ödeme), sipariş onayı
+- [x] Ödeme (adres → kargo → ödeme), sipariş onayı (`/odeme/adres`, `/odeme/kargo`, `/odeme/kart`, `/odeme/onay/[id]`)
 - [ ] Giriş, kayıt, şifre sıfırlama
 - [x] Favoriler
 - [ ] Profil, siparişler (liste ve detay), adresler, yorumlarım
@@ -13,23 +13,22 @@ Kaynak: ödev belgesi (PDF) ve hocanın mesajı; çelişirse mesaj geçerli (vid
 - [ ] Hedef sitedeki diğer sayfalar: satıcı profili, ilan verme, sohbet
 
 ## Pencereler
-- [x] Mobil menü, mobil filtre paneli, mini sepet, bildirim (toast)
-- [ ] Adres ekle/düzenle, giriş penceresi, hızlı önizleme
+- [x] Mobil menü, mobil filtre paneli, mini sepet, adres ekle/düzenle modalı, bildirim (toast)
+- [ ] Giriş penceresi, hızlı önizleme
 
 ## Mimari ve Nuxt
-- [x] Molecule 23/12, organism 16/8, Express ucu 19/12, dinamik rota 4/4, bütün tipler `types/` altında
+- [x] Atom 17/15, molecule 23/12, organism 18/8, Express ucu 20/12, dinamik rota 5/4, bütün tipler `types/` altında
 - [x] Sayfa geçişi, `useSeoMeta`, konsol temiz, `build` ve `generate` hatasız
-- [x] Mobil, tablet ve masaüstü düzeni (kırılımlar 600 ve 900 px)
-- [ ] Atom 14/15 · layout 1/4 (auth, checkout, account eksik)
-- [ ] Store 4/5 (auth eksik)
-- [ ] Composable: useAuth, useFormValidation (`useCart` eklendi)
-- [ ] Middleware 0/3: auth, guest, cart-not-empty
-- [ ] `routeRules`: SSR 6 var, SSG 0/4, CSR 2/2
-- [ ] 4 formda doğrulama: giriş, kayıt, adres, ödeme
+- [x] Mobil, tablet ve masaüstü düzeni (kırılımlar 600, 900 ve 1200 px)
+- [ ] Layout 2/4 (`default`, `checkout` var; `auth`, `account` eksik)
+- [ ] Store 5/5 (`auth` eklenecek)
+- [ ] Composable: `useCart`, `useFormValidation` eklendi (`useAuth` eksik)
+- [ ] Middleware 1/3: `cart-not-empty` var (`auth`, `guest` eksik)
+- [ ] `routeRules`: SSR 6/6 açık tanımlı, SSG 0/4, CSR 3/2
+- [ ] 4 formda doğrulama: adres ve ödeme hazır (giriş, kayıt eksik)
 
 ## Veri
-- [x] 100 ilan, 10 kategori, 30 marka; filtre, sıralama, sayfalama, arama önerisi; CORS ve tutarlı hata kodları
-- [ ] Banner ucu (şimdi slider kampanya verisini kullanıyor)
+- [x] 100 ilan, 10 kategori, 30 marka, 4 banner (`GET /api/banners`); filtre, sıralama, sayfalama, arama önerisi; CORS ve tutarlı hata kodları
 - [ ] Firebase Auth ve Firestore: users, carts, favorites, addresses, orders, reviews
 - [ ] Firestore güvenlik kuralları, `*.client.ts` eklentisi, `.env.example`
 - [ ] Test kullanıcısı ve örnek sipariş
