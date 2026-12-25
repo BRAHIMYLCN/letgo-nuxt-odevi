@@ -4,11 +4,11 @@
 | Yer | letgo | Bizde |
 | --- | --- | --- |
 | Renk, yazı tipi, genel kart düzeni | Kırmızı-pembe vurgu, yuvarlak köşeler | ✓ |
-| Üst çubuk | Yuvarlak arama (büyüteç solda), beyaz konum hapı, açık pembe "Giriş", kırmızı "Sat" | ✗ arama köşeli, büyüteç ve konum sağda; düğmeler yok |
-| Kategori satırı | "Tüm Kategoriler" açılır düğmesi, düz metin linkler | ✗ gri kutulu linkler |
+| Üst çubuk | Yuvarlak arama (büyüteç solda), beyaz konum hapı, açık pembe "Giriş", kırmızı "Sat" | Kısmen; arama ve konum benzedi, "Giriş" ve "Sat" yok |
+| Kategori satırı | "Tüm Kategoriler" açılır düğmesi, düz metin linkler | ✓ |
 | Mobil üst | Menü, logo, konum, sepet simgesi, altta arama | Kısmen; sepet yok |
-| Ana sayfa | Slider, yatay kayan "Trend Kategoriler", degrade zeminli Plus şeridi, ilan ızgarası (öne çıkan kart iki kolon) | Kısmen; trend yerine renkli kutular, Plus şeridi yok |
-| İlan kartı | Rozet, favori kalbi, güvence şeridi, başlık, etiketler, ilçe-il, fiyat, taksit | ✗ kalp, şerit, taksit, ilçe yok; sıra fiyat → başlık |
+| Ana sayfa | Slider, yatay kayan "Trend Kategoriler", degrade zeminli Plus şeridi, ilan ızgarası (öne çıkan kart iki kolon) | ✓ |
+| İlan kartı | Rozet, favori kalbi, güvence şeridi, başlık, etiketler, ilçe-il, fiyat, taksit | ✓ |
 | Kategori | Solda ayrı kutular: sayılı alt kategoriler, il + ilçe, anahtar düğmeli filtreler, fiyat. Üstte ilan sayısı, "Arama Kaydet", sıralama | ✗ filtreler tek kutuda, onay kutulu |
 | Ürün | Solda galeri (paylaş, kalp), altında fiyat, başlık, konum, tarih, iki kolonlu özellikler, açıklama. Sağda satıcı kutusu: Sohbet, Teklif Yap, Hemen Al, Satıcı Profili | ✗ fiyat ve özellik sağda; satıcı kutusunda eylem yok |
 | Sepet | "Hemen Al" (kurumsal satıcı) ve `/sepet` | Henüz yok |

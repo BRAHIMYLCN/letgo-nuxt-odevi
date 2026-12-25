@@ -22,3 +22,5 @@ Biçim: - <konu>: <ne oldu> → <ne yapmalı>
 - `pageTransition` açıkken sayfa açılırken hata çıkarsa Nuxt başlattığı geçişi bitirmez; eski başlık, `noindex` ve kaydırma askıda kalır → `error.vue` kapanırken geçiş bitirilir (`~transitionFinish`). Nuxt sürümü yükselince hata sayfasından dönüşü yeniden dene.
 - Açık çekmece geri tuşuyla kapanmaz → `route.fullPath` izlenip kapatılır (`MobileMenu.vue`); mini sepet ve filtre panelinde de aynısı gerekir.
 - `npm run dev` açılırken terminalde kırmızı `Failed to resolve import "#app-manifest"` satırı çıkabilir (üç açılıştan birinde görüldü; nedeni kesin değil, büyük olasılıkla açık kalan eski sekmenin erken isteği). Sayfa çalışır, `build` temizdir → sekmeyi kapatıp yeniden başlat; `appManifest` ayarını kapatma, `routeRules` tarayıcıda onu kullanır.
+- Yeni bileşen dosyası ile onu kullanan dosya birlikte yazılınca geliştirme sunucusu "Hydration node mismatch" ya da `_resolveComponent` hatası verebilir → sunucuyu yeniden başlat, sürerse gerçek hatadır.
+- Wikimedia Commons araması art arda istekte 429 veriyor → kategori listesi (`generator=categorymembers`) kullan, `retry-after` kadar bekle, aynı anda iki betik çalıştırma.

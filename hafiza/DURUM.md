@@ -1,29 +1,28 @@
 # Durum — letgo (son güncelleme: 2026-12-25)
 ## Neredeyiz
-Gezinme tarafı bitti: ana sayfa, arama, kategori, marka, kampanya, ürün ve hata ekranı çalışıyor. Mobil, tablet ve masaüstünde taşma yok; `typecheck`, `build` ve `generate` hatasız. Dal `feat/arayuz`; `main` ilk aşamada duruyor, push yok.
+**İş durduruldu, başka bir ajan devralacak. Önce `hafiza/DEVIR.md`'yi oku.**
+Gezinme tarafı ve favoriler çalışıyor; üst çubuk, kategori satırı, ilan kartı ve ana sayfa bugünkü letgo'ya yaklaştırıldı. Dal `feat/arayuz`; `main` ilk aşamada, push yok. Teslim çok yakın: önce zorunlu eksikler, ince tasarım sona.
 
 | Asgari | Var | Gereken |
 | --- | --- | --- |
-| Sayfa | 6 | 15 (zorunlu listede 24) |
+| Sayfa | 7 | 15 (zorunlu listede 24) |
 | Layout | 1 | 4 |
-| Atom / molecule / organism | 14 / 17 / 10 | 15 / 12 / 8 |
-| Store | 2 | 5 |
-| Composable | 4 | 6 (useAuth, useCart, useFormValidation, useToast eksik) |
+| Atom / molecule / organism | 14 / 20 / 14 | 15 / 12 / 8 |
+| Store | 3 | 5 (cart, auth eksik) |
+| Composable | 6 | 6 (belgede adı geçen useAuth, useCart, useFormValidation eksik) |
 | Middleware | 0 | 3 |
-| Express ucu | 17 | 12 |
+| Express ucu | 19 | 12 |
 | Firestore koleksiyonu | 0 | 4 |
-| SSR / SSG / CSR | 6 / 0 / 0 | 6 / 4 / 2 |
-Ayrıntılı liste: `hafiza/KONTROL-LISTESI.md`. letgo ile farklar: `hafiza/HEDEF-SITE.md`.
+| SSR / SSG / CSR | 6 / 0 / 1 | 6 / 4 / 2 |
+Ayrıntılı liste: `hafiza/KONTROL-LISTESI.md`. Ödev belgesinin tamamı: `hafiza/ODEV-METNI.txt`.
 ## Son yapılan
-- 2026-12-25 Codex ve Antigravity ayrı ayrı inceledi; doğrulanan bütün hatalar düzeltildi (ayrıntı AI-LOG 10 ve 11)
-- 2026-12-25 Hata sayfasından dönünce eski başlığın kalması ve sayfanın başa kaymaması düzeltildi
-- 2026-12-25 letgo'nun bugünkü sitesine bakıldı; sepeti olduğu görüldü, belgelerdeki yanlış düzeltildi
+- 2026-12-25 Site adı letgo oldu, resim kuralı hocanın mesajına göre düzeltildi (`e5d4216`)
+- 2026-12-25 Favoriler, bildirim kutusu, yeni üst çubuk, ilan kartı, kategori şeridi, Plus satırı
+- 2026-12-25 Codex ve Antigravity ilk incelemesi; doğrulanan hatalar düzeltildi (AI-LOG 10 ve 11)
 ## Sıradaki
-1. Tasarımı bugünkü letgo'ya yaklaştırma: üst çubuk, kategori satırı, ilan kartı, filtre kutuları, ürün sayfası (onay bekliyor). Aynı aşamada: 1200 kırılımı, `BaseToggle` atomu, `CategoryGrid` organism'i, paylaşım görseli
-2. Sepet: store, mini sepet, sepet sayfası, "Sepete ekle"
-3. Statik bilgi sayfaları (SSG) ve `routeRules`; sonra Firebase ile giriş, hesap, ödeme
+1. Sepet: `stock` alanı, store, mini sepet, `/sepet`, "Sepete ekle"; aynı işte mobil üst çubuktaki kalp kayması
+2. Ödeme adımları, bilgi sayfaları (SSG), sonra Firebase ile giriş ve hesap
+3. Fotoğraflar, filtre paneli, ürün ve satıcı sayfası; en sonda denetim ve belgeler
 ## Açık sorular
-- `.env.example` oluşturma onayı
-- Hocaya sorulacak: hedef site onayı, Firebase'li projeyi nasıl açacağı
-- Ürün fotoğrafları: serbest lisanslı indirme ya da yapay zekâ üretimi (87 ilan şimdi çizimli)
-- Teslim tarihi, bireysel mi grup mu
+- Yolo: Firebase projesi ve değerleri, `.env.example` onayı, GitHub'a push onayı
+- Hocaya: hedef site onayı, Firebase'li projeyi nasıl açacağı, kesin teslim tarihi

@@ -39,8 +39,8 @@ API adresi `NUXT_PUBLIC_API_BASE`, API portu `API_PORT` ortam değişkeniyle de�
 | `components/organisms` | Sayfa bölümleri: header, filtre paneli, liste. Store ve composable kullanabilir |
 | `layouts` | Sayfa yerleşimi, veri içermez |
 | `pages` | Veriyi `useAsyncData` ile çeker, organism'lere dağıtır |
-| `stores` | Pinia: `catalog` (kategori, kampanya, şehir), `ui` (açık menü ve filtre) |
-| `composables` | `useApi`, `useProducts`, `useDebounce`, `usePageSeo` |
+| `stores` | Pinia: `catalog` (kategori, kampanya, şehir), `favorites` (beğenilenler), `ui` (açık pencereler ve bildirimler) |
+| `composables` | `useApi`, `useProducts`, `useDebounce`, `usePageSeo`, `useFavorites`, `useToast` |
 | `types` | Bütün TypeScript tipleri |
 | `utils` | Fiyat ve tarih yazımı, etiketler, adres çubuğu sorgusu |
 | `server-api` | Express sunucusu ve JSON verisi |
@@ -56,8 +56,9 @@ Bağımlılık tek yönlüdür: atom → molecule → organism → page.
 | Marka | `/marka/[slug]` | SSR | Kategori ile aynı |
 | Kampanya | `/kampanya/[slug]` | SSR | Kampanya ilanları değişir |
 | Ürün | `/urun/[slug]` | SSR | Paylaşım başlığı ve görseli sunucudan gelmeli |
+| Favorilerim | `/favoriler` | CSR | Liste tarayıcıda durur, sunucu bilmez |
 
-404 ve genel hata ekranı `error.vue` dosyasındadır. Bilgi sayfaları SSG, hesap ve sepet sayfaları CSR olacak; `routeRules` o sayfalarla birlikte eklenecek.
+404 ve genel hata ekranı `error.vue` dosyasındadır. Bilgi sayfaları SSG, hesap ve sepet sayfaları CSR olacak.
 
 ## API
 Başarılı yanıt `data` alanında, hata tek biçimde döner: 400 geçersiz istek, 404 bulunamadı, 500 sunucu hatası.
@@ -82,7 +83,7 @@ Başarılı yanıt `data` alanında, hata tek biçimde döner: 400 geçersiz ist
 Veri: 100 ilan, 10 kategori, 30 marka, 12 satıcı, 200 yorum. Hepsi örnektir, siteden bot ile çekilmemiştir.
 
 ## Bilinen eksikler
-- Sepet, ödeme, sipariş, giriş, hesap, favori ve bilgi sayfaları henüz yok. Çalışmayan düğme koymamak için "Sepete ekle" ve "Giriş yap" da eklenmedi.
+- Sepet, ödeme, sipariş, giriş, hesap ve bilgi sayfaları henüz yok. Çalışmayan düğme koymamak için "Sepete ekle" ve "Giriş yap" da eklenmedi.
 - Firebase bağlı değil.
 - İlanların çoğunda (100'ün 87'si) fotoğraf yerine ürün tipine uygun çizim var.
 - Otomatik test yok.

@@ -53,3 +53,7 @@ Biçim: YYYY-MM-DD · karar · neden · reddedilen alternatif (ve neden)
 - 2026-12-25 · Kart kalbe basılınca olay yayar, store'u organism kullanır · molecule'de store yasak · kartın store'u bilmesi
 - 2026-12-25 · Favoriler tarayıcıda durur, sayfa açıldıktan sonra okunur, `/favoriler` `ssr: false` · sunucu listeyi bilmez, ilk çizimde fark olmasın · çerezde tutmak
 - 2026-12-25 · Bildirim kutusu `<dialog>` değil, layout'ta `role="status"` · ekran okuyucu okur, odak çalınmaz · pencere açmak
+- 2026-12-25 · Bütün iş bitince Codex ve Antigravity projeyi birer tur denetler, bulgular koddan doğrulanıp düzeltilir; öğrenci istedi · yapan ile denetleyen ayrı olsun · yalnız kendi kontrolümüz
+- 2026-12-25 · Footer'da içi boş sütun çizilmez, sayfası yapılınca eklenir · çalışmayan link yasak · letgo'daki bütün sütunları boş linkle koymak
+- 2026-12-25 · Güvence ve hizmet adları kendi sözlerimizle yazılır · letgo'nun metinleri kopyalanmaz · aynı adları kullanmak
+- 2026-12-25 · İş durduruldu, kalan plan `hafiza/DEVIR.md`'de; sepet ve Firebase bölümleri öneridir, onaylı karar değildir · öğrenci başka ajanın devralmasını istedi · planı yalnız konuşmada bırakmak
