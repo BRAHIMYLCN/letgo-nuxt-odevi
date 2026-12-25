@@ -5,17 +5,23 @@ const slug = String(useRoute().params.slug)
 const api = useApi()
 const path = `/products/${slug}`
 
-const { data, error } = await useAsyncData(`urun:${slug}`, async () => {
-  const [detail, reviews, similar] = await Promise.all([
-    api<ApiResponse<ProductDetail>>(path),
-    api<ApiResponse<Review[]>>(`${path}/reviews`),
-    api<ApiResponse<Product[]>>(`${path}/similar`),
-  ])
-  return { product: detail.data, reviews: reviews.data, similar: similar.data }
-})
-if (!data.value) throw pageError(error.value?.statusCode)
+// Üçü aynı anda istenir. Yalnız ilanın kendisi zorunlu; yorumlar ya da
+// benzer ilanlar gelmezse sayfa yine açılır.
+const detailRequest = useAsyncData(`urun:${slug}`, () => api<ApiResponse<ProductDetail>>(path))
+const reviewRequest = useAsyncData(`yorumlar:${slug}`, () =>
+  api<ApiResponse<Review[]>>(`${path}/reviews`),
+)
+const similarRequest = useAsyncData(`benzer:${slug}`, () =>
+  api<ApiResponse<Product[]>>(`${path}/similar`),
+)
+await Promise.all([detailRequest, reviewRequest, similarRequest])
 
-const { product, reviews, similar } = data.value
+const { data: detail, error } = detailRequest
+if (!detail.value) throw pageError(error.value?.statusCode)
+
+const product = detail.value.data
+const { data: reviews, refresh: retryReviews } = reviewRequest
+const { data: similar } = similarRequest
 
 const links = [
   { label: 'Ana sayfa', to: '/' },
@@ -45,8 +51,11 @@ usePageSeo({
       </section>
     </div>
 
-    <ReviewList class="box" :reviews="reviews" :rating="product.rating" />
-    <ProductSlider title="Benzer ilanlar" :products="similar" />
+    <ReviewList v-if="reviews" class="box" :reviews="reviews.data" :rating="product.rating" />
+    <StatusMessage v-else title="Yorumlar yüklenemedi" icon="alert">
+      <BaseButton @click="retryReviews()">Tekrar dene</BaseButton>
+    </StatusMessage>
+    <ProductSlider v-if="similar" title="Benzer ilanlar" :products="similar.data" />
   </div>
 </template>
 
