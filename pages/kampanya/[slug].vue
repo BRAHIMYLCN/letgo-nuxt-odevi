@@ -5,11 +5,11 @@ const slug = String(useRoute().params.slug)
 const catalog = useCatalogStore()
 
 const campaign = catalog.findCampaign(slug)
-if (!campaign) throw pageError(catalog.loaded ? 404 : 503)
+if (!campaign) throw pageError(catalog.campaigns.length ? 404 : 503)
 
 const locked = Object.keys(campaign.filter) as (keyof ProductFilters)[]
-const { query, request } = useProducts(campaign.filter)
-const { data, status, error, refresh } = await request
+const { query, request, retry } = useProducts(campaign.filter)
+const { data, status, error } = await request
 
 usePageSeo({ title: campaign.title, description: campaign.subtitle, image: campaign.image })
 </script>
@@ -27,7 +27,7 @@ usePageSeo({ title: campaign.title, description: campaign.subtitle, image: campa
       :pending="status === 'pending'"
       :failed="Boolean(error)"
       :locked="locked"
-      @retry="refresh()"
+      @retry="retry()"
     />
   </div>
 </template>

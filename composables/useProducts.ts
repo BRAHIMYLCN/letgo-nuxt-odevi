@@ -7,6 +7,7 @@ import type { ApiResponse, Facets, PaginatedResponse, Product, ProductFilters, P
 export function useProducts(base: ProductFilters = {}) {
   const route = useRoute()
   const api = useApi()
+  const catalog = useCatalogStore()
   const query = computed<ProductQuery>(() => ({ ...parseProductQuery(route.query), ...base }))
 
   const request = useAsyncData(
@@ -22,5 +23,8 @@ export function useProducts(base: ProductFilters = {}) {
     { watch: [query], lazy: true },
   )
 
-  return { query, request }
+  /** Listeyi ve açılışta gelmemiş kategori, şehir listelerini yeniden ister. */
+  const retry = () => Promise.all([request.refresh(), catalog.load()])
+
+  return { query, request, retry }
 }

@@ -19,6 +19,8 @@ const { data, status, error, refresh } = await useAsyncData(
   { lazy: true },
 )
 
+const retry = () => Promise.all([refresh(), catalog.load()])
+
 const description = 'Telefondan arabaya, mobilyadan oyuncağa ikinci el ilanlar tek yerde.'
 useSeoMeta({
   description,
@@ -42,7 +44,7 @@ useSeoMeta({
         :products="data?.featured"
         :pending="status === 'pending'"
         :failed="Boolean(error)"
-        @retry="refresh()"
+        @retry="retry()"
       />
     </section>
 

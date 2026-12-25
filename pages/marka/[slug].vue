@@ -4,8 +4,8 @@ import type { ApiResponse, Brand } from '~/types'
 const slug = String(useRoute().params.slug)
 const api = useApi()
 
-const { query, request } = useProducts({ marka: [slug] })
-const [{ data: brand, error: brandError }, { data, status, error, refresh }] = await Promise.all([
+const { query, request, retry } = useProducts({ marka: [slug] })
+const [{ data: brand, error: brandError }, { data, status, error }] = await Promise.all([
   useAsyncData(`marka:${slug}`, () => api<ApiResponse<Brand>>(`/brands/${slug}`)),
   request,
 ])
@@ -27,7 +27,7 @@ usePageSeo({ title, description })
       :pending="status === 'pending'"
       :failed="Boolean(error)"
       :locked="['marka']"
-      @retry="refresh()"
+      @retry="retry()"
     />
   </div>
 </template>

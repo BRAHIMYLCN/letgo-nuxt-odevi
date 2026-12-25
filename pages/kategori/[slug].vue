@@ -3,10 +3,10 @@ const slug = String(useRoute().params.slug)
 const catalog = useCatalogStore()
 
 const category = catalog.findCategory(slug)
-if (!category) throw pageError(catalog.loaded ? 404 : 503)
+if (!category) throw pageError(catalog.categories.length ? 404 : 503)
 
-const { query, request } = useProducts({ kategori: category.slug })
-const { data, status, error, refresh } = await request
+const { query, request, retry } = useProducts({ kategori: category.slug })
+const { data, status, error } = await request
 
 const title = `${category.name} ilanları`
 const description = `İkinci el ${category.name.toLocaleLowerCase('tr')} ilanları: şehir, fiyat, marka ve duruma göre filtrele.`
@@ -23,7 +23,7 @@ usePageSeo({ title, description, image: category.image })
       :pending="status === 'pending'"
       :failed="Boolean(error)"
       :locked="['kategori']"
-      @retry="refresh()"
+      @retry="retry()"
     />
   </div>
 </template>
