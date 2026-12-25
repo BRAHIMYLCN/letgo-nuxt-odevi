@@ -1,0 +1,129 @@
+import type { Request } from 'express'
+import type {
+  PaginatedResponse,
+  Product,
+  ProductCondition,
+  ProductFilters,
+  ProductQuery,
+  SortOption,
+} from '../types'
+import { brands, categories } from './db'
+import { invalid } from './errors'
+import { normalize } from './text'
+
+const SORTS: readonly SortOption[] = ['yeni', 'fiyat-artan', 'fiyat-azalan', 'indirim']
+const CONDITIONS: readonly ProductCondition[] = ['sifir', 'yeni-gibi', 'iyi', 'orta']
+const MAX_PAGE_SIZE = 48
+
+const isSort = (v: string): v is SortOption => SORTS.some((s) => s === v)
+const isCondition = (v: string): v is ProductCondition => CONDITIONS.some((c) => c === v)
+
+/** "?marka=apple,samsung" ve "?marka=apple&marka=samsung" aynı sonucu verir. */
+function list(value: unknown): string[] {
+  const parts = Array.isArray(value) ? value : [value]
+  return parts
+    .filter((v): v is string => typeof v === 'string')
+    .flatMap((v) => v.split(','))
+    .map((v) => v.trim())
+    .filter(Boolean)
+}
+
+function number(value: unknown, name: string, min: number): number | undefined {
+  const [text] = list(value)
+  if (text === undefined) return undefined
+  const n = Number(text)
+  if (!Number.isFinite(n) || n < min) throw invalid(`"${name}" en az ${min} olan bir sayı olmalı.`)
+  return n
+}
+
+/** Adres çubuğundan gelen metinleri doğrular ve tipli sorguya çevirir. */
+export function parseQuery(query: Request['query']): ProductQuery {
+  const sort = list(query.sirala)[0] ?? 'yeni'
+  if (!isSort(sort)) throw invalid(`"sirala" şunlardan biri olmalı: ${SORTS.join(', ')}.`)
+
+  const conditions = list(query.durum)
+  if (!conditions.every(isCondition)) {
+    throw invalid(`"durum" şunlardan seçilmeli: ${CONDITIONS.join(', ')}.`)
+  }
+
+  const min = number(query.min, 'min', 0)
+  const max = number(query.max, 'max', 0)
+  if (min !== undefined && max !== undefined && min > max) {
+    throw invalid('En düşük fiyat, en yüksek fiyattan büyük olamaz.')
+  }
+
+  return {
+    q: list(query.q).join(' ') || undefined,
+    kategori: list(query.kategori)[0],
+    marka: list(query.marka),
+    sehir: list(query.sehir)[0],
+    durum: conditions,
+    min,
+    max,
+    indirimli: list(query.indirimli)[0] === 'true',
+    ucretsizKargo: list(query.ucretsizKargo)[0] === 'true',
+    sirala: sort,
+    sayfa: Math.floor(number(query.sayfa, 'sayfa', 1) ?? 1),
+    adet: Math.min(Math.floor(number(query.adet, 'adet', 1) ?? 24), MAX_PAGE_SIZE),
+  }
+}
+
+const brandNames = new Map(brands.map((b) => [b.slug, b.name]))
+const categoryNames = new Map(categories.map((c) => [c.slug, c.name]))
+
+function searchWords(p: Product): string[] {
+  return normalize(
+    [p.title, brandNames.get(p.brandSlug), categoryNames.get(p.categorySlug)].join(' '),
+  ).split(/[^a-z0-9]+/)
+}
+
+/**
+ * Aranan her kelime, ilandaki bir kelimenin başıyla eşleşmeli.
+ * İçinde geçmesi yetseydi "ışık" araması "b-isik-let" ilanlarını da getirirdi.
+ */
+export function matchesSearch(p: Product, q: string): boolean {
+  const words = searchWords(p)
+  return normalize(q)
+    .split(/[^a-z0-9]+/)
+    .every((part) => words.some((w) => w.startsWith(part)))
+}
+
+export function filterProducts(items: Product[], f: ProductFilters & { q?: string }): Product[] {
+  return items.filter(
+    (p) =>
+      (!f.kategori || p.categorySlug === f.kategori) &&
+      (!f.marka?.length || f.marka.includes(p.brandSlug)) &&
+      (!f.sehir || p.city === f.sehir) &&
+      (!f.durum?.length || f.durum.includes(p.condition)) &&
+      (f.min === undefined || p.price >= f.min) &&
+      (f.max === undefined || p.price <= f.max) &&
+      (!f.indirimli || p.oldPrice !== null) &&
+      (!f.ucretsizKargo || p.freeShipping) &&
+      (!f.q || matchesSearch(p, f.q)),
+  )
+}
+
+const discount = (p: Product) => (p.oldPrice ? (p.oldPrice - p.price) / p.oldPrice : 0)
+
+const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
+  yeni: (a, b) => b.createdAt.localeCompare(a.createdAt),
+  'fiyat-artan': (a, b) => a.price - b.price,
+  'fiyat-azalan': (a, b) => b.price - a.price,
+  indirim: (a, b) => discount(b) - discount(a),
+}
+
+/** Filtrele → sırala → sayfala. Liste dönen bütün uçlar bunu kullanır. */
+export function runQuery(items: Product[], query: ProductQuery): PaginatedResponse<Product> {
+  const page = query.sayfa ?? 1
+  const pageSize = query.adet ?? 24
+  const found = filterProducts(items, query).sort(sorters[query.sirala ?? 'yeni'])
+  return {
+    data: found.slice((page - 1) * pageSize, page * pageSize),
+    pagination: {
+      page,
+      pageSize,
+      total: found.length,
+      totalPages: Math.ceil(found.length / pageSize),
+    },
+  }
+}
