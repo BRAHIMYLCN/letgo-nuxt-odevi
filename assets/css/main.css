@@ -93,6 +93,17 @@ html:has(dialog[open]) {
   padding-inline: 16px;
 }
 
+/* Sayfa geçişi (nuxt.config.ts → pageTransition) */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.15s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
 /* Yalnız ekran okuyucular için */
 .sr-only {
   position: absolute;
