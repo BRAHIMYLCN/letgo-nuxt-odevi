@@ -1,4 +1,4 @@
-# Durum — elden (son güncelleme: 2026-12-25)
+# Durum — letgo (son güncelleme: 2026-12-25)
 ## Neredeyiz
 Gezinme tarafı bitti: ana sayfa, arama, kategori, marka, kampanya, ürün ve hata ekranı çalışıyor. Mobil, tablet ve masaüstünde taşma yok; `typecheck`, `build` ve `generate` hatasız. Dal `feat/arayuz`; `main` ilk aşamada duruyor, push yok.
 
@@ -24,7 +24,6 @@ Ayrıntılı liste: `hafiza/KONTROL-LISTESI.md`. letgo ile farklar: `hafiza/HEDE
 3. Statik bilgi sayfaları (SSG) ve `routeRules`; sonra Firebase ile giriş, hesap, ödeme
 ## Açık sorular
 - `.env.example` oluşturma onayı
-- Site adı "elden" geçici
 - Hocaya sorulacak: hedef site onayı, Firebase'li projeyi nasıl açacağı
 - Ürün fotoğrafları: serbest lisanslı indirme ya da yapay zekâ üretimi (87 ilan şimdi çizimli)
 - Teslim tarihi, bireysel mi grup mu

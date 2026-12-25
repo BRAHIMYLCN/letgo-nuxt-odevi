@@ -1,8 +1,8 @@
-# elden
+# letgo — Nuxt 3 ile yeniden yapım
 
 letgo'nun (ikinci el ilan sitesi) ön yüzünün Nuxt 3 ile yeniden yapımı. Web Programlama dönem ödevi.
 
-**Neden letgo?** Kategori, arama, filtre, ürün ve satıcı sayfaları ödevin istediği yapıya uyuyor. Daha önce aynı sitenin tasarımı üzerinde çalışılmıştı; o tasarım temel alındı, kod baştan yazıldı. Marka adı, logo, metinler ve slider bize ait; "elden" geçici bir addır (`utils/site.ts`).
+**Neden letgo?** Kategori, arama, filtre, ürün ve satıcı sayfaları ödevin istediği yapıya uyuyor. Daha önce aynı sitenin tasarımı üzerinde çalışılmıştı; o tasarım temel alındı, kod baştan yazıldı. Bu bir ders ödevidir, letgo ile bağı yoktur: logo dosyası, metinler ve kod siteden alınmadı. Site adı `utils/site.ts` içinde tek satırdır; internette yayınlanırsa değiştirilir.
 
 **Sepet:** letgo'da kurumsal satıcıların ilanlarında "Hemen Al" düğmesi, mobil üst çubukta da sepet simgesi var. Bizim sepet ve ödeme akışımız bunu örnek alacak (henüz yok).
 

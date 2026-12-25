@@ -1,6 +1,6 @@
-# elden — ikinci el ilan sitesi (Web Programlama dönem ödevi)
+# letgo — ikinci el ilan sitesi (Web Programlama dönem ödevi)
 
-letgo'nun ön yüzünün Nuxt 3 ile yeniden yapımı. Logo, metin ve slider görselleri kopyalanmaz; marka adı bizimdir (`utils/site.ts`).
+letgo'nun ön yüzünün Nuxt 3 ile yeniden yapımı. Logo dosyası ve metinler kopyalanmaz; site adı `utils/site.ts` içindedir ve yayınlanırsa değiştirilir. Fotoğraflar serbest lisanslıdır, kaynakları `docs/FOTOGRAFLAR.md`.
 
 ## Komutlar
 - `npm install` → `npm run api` (3001) ve ayrı terminalde `npm run dev` (3000)
@@ -32,7 +32,7 @@ Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 
 ## Yapılmaması gerekenler
 - Options API, açık `any`, `json-server` gibi hazır API aracı.
 - Atomda store ya da API; molecule'de store; layout'ta veri; alt katmandan üst katmanı çağırmak.
-- Siteden bot ya da scraping ile veri çekmek; logo, metin ve ürün fotoğrafı kopyalamak.
+- Siteden bot ya da scraping ile veri çekmek; logo, metin ve kod kopyalamak.
 - Gizli anahtarı koda, repoya ya da yapay zekâ ajanına vermek.
 - Filtreyi store'da tutmak, çalışmayan link ya da düğme koymak.
 - `AI-LOG.md`'deki "Öğrencinin düzeltmesi" satırını öğrenci yerine doldurmak.

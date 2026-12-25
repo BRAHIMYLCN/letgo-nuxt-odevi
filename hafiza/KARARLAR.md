@@ -41,3 +41,15 @@ Biçim: YYYY-MM-DD · karar · neden · reddedilen alternatif (ve neden)
 - 2026-12-25 · Katalog yalnız boş kalan listeyi yeniden ister, "Tekrar dene" bunu da çağırır · bir liste gelmeyince ötekiler etkilenmesin · her liste için ayrı durum alanı
 - 2026-12-25 · Üçüncü kırılım (1200) tasarım aşamasında eklenir; yukarıdaki "iki kırılım yeterli" kararının yerine geçer · iki bağımsız inceleme de eksik saydı, geniş ekranda letgo'ya da daha çok benzer · iki kırılımda kalmak
 - 2026-12-25 · Hata ekranı kapanırken Nuxt'ın yarım kalan sayfa geçişi `error.vue` içinde bitirilir · başlık ve kaydırma aynı bitişi bekliyor, tek yerden ikisi de düzelir · yalnız başlığı boşaltmak (denendi, yarım çözdü), sayfa geçişini kaldırmak (ödevde isteniyor), dönüşte sayfayı baştan yüklemek
+- 2026-12-25 · İlan fotoğrafları serbest lisanslı kaynaktan (Wikimedia Commons, gerekirse Openverse) indirilir; öğrenci onayladı · hoca resim yasağını kaldırdı, sitedekileri ya da benzerlerini istiyor; Commons'ta marka ve modele uygun fotoğraf, lisans ve yazar bilgisi var, anahtar istemiyor · letgo'dan kaydetmek (gerçek kişilerin fotoğrafı), Unsplash/Pexels (anahtar ister), çizimle devam etmek
+- 2026-12-25 · Site adı "letgo", kendi yazı tipimizle; internette yayınlanırsa başka ada çevrilir; öğrenci onayladı · benzerlik puanı, hoca da gevşetti · "elden" adı
+- 2026-12-25 · Önce zorunlu eksikler (sepet, ödeme, bilgi, giriş, hesap), ince tasarım sona · teslim çok yakın, alt sınırlar puanı belirliyor · önce tasarımı bitirmek
+- 2026-12-25 · Rapor kaynağın içine konur · hoca pakette yalnız üç dosya istiyor: kaynak, video, GitHub adresi · ayrı dördüncü dosya
+- 2026-12-25 · Satıcı özeti ve marka adı ilana API açılırken eklenir · kart gösteriyor, ilan başına istek atılmasın · JSON'a kopyalamak
+- 2026-12-25 · "Son 7 gün" filtreleri en yeni ilanın tarihine göre sayar · örnek veri sabit tarihli, bugüne göre sayılsa hep boş çıkar · bugünün tarihi
+- 2026-12-25 · Satıcı türü ve ödeme filtresi çoklu seçim · iki tür birlikte seçilince liste boş çıkmasın · tek seçim
+- 2026-12-25 · Varsayılan sıralama "Önerilen" · letgo'nun "Akıllı Sıralama"sına denk · "En yeni"
+- 2026-12-25 · Kategori satırı üst çubuktan ayrı organism · yalnız üst satır yapışık kalsın · JavaScript ile gizlemek
+- 2026-12-25 · Kart kalbe basılınca olay yayar, store'u organism kullanır · molecule'de store yasak · kartın store'u bilmesi
+- 2026-12-25 · Favoriler tarayıcıda durur, sayfa açıldıktan sonra okunur, `/favoriler` `ssr: false` · sunucu listeyi bilmez, ilk çizimde fark olmasın · çerezde tutmak
+- 2026-12-25 · Bildirim kutusu `<dialog>` değil, layout'ta `role="status"` · ekran okuyucu okur, odak çalınmaz · pencere açmak

@@ -6,7 +6,7 @@ export function usePageSeo({ title, description, image }: PageSeo) {
   useSeoMeta({
     title,
     description,
-    ogTitle: title,
+    ogTitle: title ?? `${SITE_NAME} · ${SITE_SLOGAN}`,
     ogDescription: description,
     // Paylaşım görseli tam adres ister
     ogImage: image && new URL(image, origin).href,
