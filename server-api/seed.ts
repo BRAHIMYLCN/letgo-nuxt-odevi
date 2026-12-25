@@ -250,8 +250,8 @@ const reviews: Review[] = products
   })
 
 const campaigns: Campaign[] = [
-  { slug: 'telefon-firsatlari', title: 'Telefonunu yenile', subtitle: 'İndirimli telefon ve aksesuarlar tek yerde', image: 'iphone-16-pro-max.webp', colors: ['#ff3f55', '#ff8a5c'], filter: { kategori: 'telefon', indirimli: true } },
-  { slug: 'kargo-bizden', title: 'Kargo bizden', subtitle: 'Ücretsiz kargolu ilanlar kapına gelsin', image: 'hamur-makinesi.webp', colors: ['#0f9d8a', '#58cfa9'], filter: { ucretsizKargo: true } },
+  { slug: 'telefon-firsatlari', title: 'Telefonunu yenile', subtitle: 'İndirimli telefon ve aksesuarlar tek yerde', image: 'iphone-16-pro-max.webp', colors: ['#e0293f', '#ff8a5c'], filter: { kategori: 'telefon', indirimli: true } },
+  { slug: 'kargo-bizden', title: 'Kargo bizden', subtitle: 'Ücretsiz kargolu ilanlar kapına gelsin', image: 'hamur-makinesi.webp', colors: ['#0b7d6e', '#58cfa9'], filter: { ucretsizKargo: true } },
   { slug: 'evini-yenile', title: 'Evini baştan yarat', subtitle: 'Koltuktan kahve makinesine ikinci el ev eşyası', image: 'salon-2.webp', colors: ['#c0532f', '#f0a45d'], filter: { kategori: 'ev-yasam' } },
   { slug: 'oyun-zamani', title: 'Oyun zamanı', subtitle: 'Konsol, monitör ve oyuncu bilgisayarları', image: 'asus-rog-1.webp', colors: ['#4b2bbf', '#a064f5'], filter: { kategori: 'elektronik' } },
 ].map((c) => ({ ...c, image: `/images/urunler/${c.image}` }) as Campaign)
