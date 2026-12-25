@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { ApiResponse } from '~/types'
 
-/** Yapışık üst satır: logo, arama, konum, favoriler, sepet. */
+/** Yapışık üst satır: logo, arama, konum, favoriler, sepet, giriş, sat. */
 const catalog = useCatalogStore()
 const favorites = useFavoritesStore()
 const cart = useCartStore()
+const auth = useAuthStore()
 const ui = useUiStore()
 const route = useRoute()
 const api = useApi()
@@ -97,6 +98,25 @@ const city = computed({
           {{ cart.totalItems }}<span class="sr-only"> ürün</span>
         </span>
       </BaseButton>
+      <BaseButton
+        v-if="auth.isAuthenticated"
+        to="/hesabim"
+        variant="soft"
+        class="account"
+        :aria-label="`Hesabım, ${auth.shortName}`"
+      >
+        <BaseIcon name="user" :size="18" />
+        <span class="text">{{ auth.shortName }}</span>
+      </BaseButton>
+      <BaseButton
+        v-else
+        variant="soft"
+        class="account"
+        @click="ui.loginOpen = true"
+      >
+        <BaseIcon name="user" :size="18" />
+        <span class="text">Giriş</span>
+      </BaseButton>
       <BaseButton to="/ilan-ver" variant="primary" class="sell">
         <BaseIcon name="plus" :size="18" />
         <span>Sat</span>
@@ -117,7 +137,7 @@ const city = computed({
 .top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 72px;
 }
 
@@ -133,7 +153,7 @@ const city = computed({
 .city {
   position: relative;
   flex: none;
-  width: 196px;
+  width: 180px;
 }
 
 .city > svg {
@@ -152,13 +172,14 @@ const city = computed({
 
 .top .favorites,
 .top .cart,
+.top .account,
 .top .sell {
   height: 44px;
-  padding-inline: 14px;
+  padding-inline: 13px;
 }
 
 .top .sell {
-  padding-inline: 18px;
+  padding-inline: 16px;
 }
 
 .count {
@@ -174,7 +195,7 @@ const city = computed({
 
 @media (max-width: 1200px) {
   .city {
-    width: 156px;
+    width: 152px;
   }
 
   .favorites .text,
@@ -184,7 +205,7 @@ const city = computed({
 
   .top .favorites,
   .top .cart {
-    padding-inline: 12px;
+    padding-inline: 11px;
   }
 }
 
@@ -211,13 +232,24 @@ const city = computed({
   }
 }
 
+@media (max-width: 680px) {
+  .account .text {
+    display: none;
+  }
+
+  .top .account {
+    padding-inline: 11px;
+  }
+}
+
 @media (max-width: 600px) {
-  /* Dar ekranda favoriler ve Sat mobil menüye taşınır; üstte menü, logo, konum ve sepet kalır */
+  /* Dar ekranda favoriler, giriş ve Sat mobil menüye taşınır; üstte menü, logo, konum ve sepet kalır */
   .top {
     gap: 6px;
   }
 
   .top .favorites,
+  .top .account,
   .top .sell {
     display: none;
   }

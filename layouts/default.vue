@@ -8,6 +8,7 @@
     <MobileMenu />
     <MiniCart />
     <QuickViewModal />
+    <LoginModal />
     <ToastList />
   </div>
 </template>

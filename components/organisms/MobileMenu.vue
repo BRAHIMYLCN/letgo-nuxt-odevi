@@ -2,6 +2,7 @@
 const catalog = useCatalogStore()
 const favorites = useFavoritesStore()
 const cart = useCartStore()
+const auth = useAuthStore()
 const ui = useUiStore()
 const route = useRoute()
 
@@ -17,6 +18,9 @@ const groups = computed(() =>
     {
       title: 'Kısayollar',
       links: [
+        auth.isAuthenticated
+          ? { label: `Hesabım (${auth.shortName})`, to: '/hesabim', count: 0 }
+          : { label: 'Giriş Yap / Kayıt Ol', to: '/giris', count: 0 },
         { label: 'İlan Ver (Sat)', to: '/ilan-ver', count: 0 },
         { label: 'Favorilerim', to: '/favoriler', count: favorites.ids.length },
         { label: 'Sepetim', to: '/sepet', count: cart.totalItems },
