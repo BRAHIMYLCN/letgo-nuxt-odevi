@@ -4,7 +4,9 @@ import type { Toast } from '~/types'
 export const useUiStore = defineStore('ui', () => {
   const menuOpen = ref(false)
   const filtersOpen = ref(false)
+  const cartOpen = ref(false)
+  const loginOpen = ref(false)
   const toasts = ref<Toast[]>([])
 
-  return { menuOpen, filtersOpen, toasts }
+  return { menuOpen, filtersOpen, cartOpen, loginOpen, toasts }
 })

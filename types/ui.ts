@@ -31,6 +31,16 @@ export type IconName =
   | 'truck'
   | 'shield'
   | 'alert'
+  | 'cart'
+  | 'user'
+  | 'plus'
+  | 'minus'
+  | 'trash'
+  | 'check'
+  | 'box'
+  | 'edit'
+  | 'eye'
+  | 'logout'
 
 export interface LinkItem {
   label: string
