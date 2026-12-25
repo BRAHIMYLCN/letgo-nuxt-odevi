@@ -1,3 +1,5 @@
+import type { ProductFilters } from './catalog'
+
 export type ToastKind = 'success' | 'error' | 'info'
 
 export interface Toast {
@@ -26,4 +28,11 @@ export type IconName =
 export interface LinkItem {
   label: string
   to: string
+}
+
+/** Listenin üstündeki, kaldırılabilen seçili filtre */
+export interface FilterChip {
+  field: keyof ProductFilters
+  value: string
+  label: string
 }
