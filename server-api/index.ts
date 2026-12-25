@@ -150,6 +150,11 @@ app.get('/api/cities', (_req, res: Response<ApiResponse<string[]>>) => {
 app.use(unknownRoute)
 app.use(errorHandler)
 
-app.listen(PORT, () => {
+app.listen(PORT, (error?: Error) => {
+  if (error) {
+    console.error(`API başlatılamadı (port ${PORT}):`, error.message)
+    process.exitCode = 1
+    return
+  }
   console.log(`API hazır: http://localhost:${PORT}/api (${products.length} ilan)`)
 })

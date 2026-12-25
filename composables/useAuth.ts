@@ -49,17 +49,21 @@ export function useAuth() {
     if (auth.user?.uid === expectedUid && auth.syncReady && !auth.syncError) {
       return Promise.resolve(true)
     }
+    if (!auth.hydrating && auth.syncError) {
+      return Promise.resolve(false)
+    }
     return new Promise((resolve) => {
       let timer: ReturnType<typeof setTimeout> | null = null
+      let stop: (() => void) | null = null
       let settled = false
       const finish = (ok: boolean) => {
         if (settled) return
         settled = true
         if (timer) clearTimeout(timer)
-        stop()
+        stop?.()
         resolve(ok)
       }
-      const stop = watch(
+      stop = watch(
         [() => auth.user?.uid, () => auth.syncReady, () => auth.hydrating, () => auth.syncError],
         ([uid, syncReady, hydrating, syncError]) => {
           if (uid === expectedUid && syncReady && !syncError) {
@@ -70,8 +74,17 @@ export function useAuth() {
         },
         { immediate: true },
       )
+      if (settled) {
+        stop()
+        return
+      }
       timer = setTimeout(() => finish(false), 10000)
     })
+  }
+
+  async function retrySync(): Promise<boolean> {
+    if (!auth.configured || auth.isDemo) return true
+    return $firebase.retrySync()
   }
 
   async function login(email: string, password: string): Promise<{ ok: boolean; error?: string }> {
@@ -264,5 +277,6 @@ export function useAuth() {
     updateProfile,
     loginAsDemoUser,
     logout,
+    retrySync,
   }
 }

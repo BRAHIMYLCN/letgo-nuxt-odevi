@@ -106,7 +106,13 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
   if (!hasConfig) {
     authStore.configured = false
-    const services: FirebaseServices = { configured: false, app: null, auth: null, db: null }
+    const services: FirebaseServices = {
+      configured: false,
+      app: null,
+      auth: null,
+      db: null,
+      retrySync: async () => true,
+    }
     nuxtApp.provide('firebase', services)
 
     await runWhenSafe(() => {
@@ -138,15 +144,12 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   const db = getFirestore(app)
   authStore.configured = true
 
-  // Servisler ilk hidrasyondan önce sağlanır; CSR'da $firebase.db hemen hazırdır
-  const services: FirebaseServices = { configured: true, app, auth: fbAuth, db }
-  nuxtApp.provide('firebase', services)
-
   let previousAddressIds = new Set<string>()
   let previousOrderIds = new Set<string>()
   let sessionEpoch = 0
   let lastUid = ''
   let applyingRemoteState = false
+  let activeHydration: Promise<void> | null = null
 
   // Hidrasyon sırasında gelen kullanıcı değişiklikleri kaybolmasın diye işaretlenir
   let dirtyCart = false
@@ -160,8 +163,35 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   let addressWriteQueue: Promise<void> = Promise.resolve()
   let orderWriteQueue: Promise<void> = Promise.resolve()
 
+  function runHydration(uid: string, email: string, displayName: string): Promise<void> {
+    const task = hydrateRemoteForUser(uid, email, displayName)
+    activeHydration = task
+    void task.finally(() => {
+      if (activeHydration === task) activeHydration = null
+    })
+    return task
+  }
+
+  async function retrySync(): Promise<boolean> {
+    const current = fbAuth.currentUser
+    if (!current) return false
+    if (activeHydration) {
+      await activeHydration
+      return authStore.syncReady && !authStore.syncError
+    }
+    lastUid = current.uid
+    await runHydration(current.uid, current.email ?? '', current.displayName ?? '')
+    return authStore.syncReady && !authStore.syncError
+  }
+
+  // Servisler ilk hidrasyondan önce sağlanır; CSR'da $firebase.db hemen hazırdır
+  const services: FirebaseServices = { configured: true, app, auth: fbAuth, db, retrySync }
+  nuxtApp.provide('firebase', services)
+
   function clearActiveSession() {
     sessionEpoch++
+    activeHydration = null
+    authStore.hydrating = false
     authStore.syncReady = false
     authStore.syncError = ''
     authStore.user = null
@@ -370,41 +400,31 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         }
       }
 
-      // Sepet: yalnız misafir sepetini uzakla birleştir; aynı UID yenilemesinde uzak esas alınır
-      let cartToSave: CartItem[] | null = null
-      runLocalApply(() => {
-        if (cartOwner === GUEST_OWNER && cartStore.items.length) {
-          const mergedCart = mergeCarts(remoteCart, cartStore.items)
-          cartStore.items = mergedCart
-          cartToSave = mergedCart
-        } else {
-          cartStore.items = remoteCart
-        }
-      })
-      if (cartToSave) {
-        await saveUserCart(db, uid, cartToSave)
+      // Sepet: önce buluta yaz, sonra yereli güncelle; böylece başarısız denemede adet katlanmaz
+      const hasGuestCart = cartOwner === GUEST_OWNER && cartStore.items.length > 0
+      const nextCart = hasGuestCart ? mergeCarts(remoteCart, cartStore.items) : remoteCart
+      if (hasGuestCart) {
+        await saveUserCart(db, uid, nextCart)
         if (!isSessionCurrent(epoch, uid)) return
       }
+      runLocalApply(() => {
+        cartStore.items = nextCart
+      })
       writeStorageOwner(OWNER_KEYS.cart, uid)
 
-      // Favoriler: aynı sahip kuralı
-      let favsToSave: number[] | null = null
-      runLocalApply(() => {
-        if (favOwner === GUEST_OWNER && favStore.ids.length) {
-          const mergedFavs = [...new Set([...favStore.ids, ...remoteFavs])]
-          favStore.ids = mergedFavs
-          favsToSave = mergedFavs
-        } else {
-          favStore.ids = remoteFavs
-        }
-      })
-      if (favsToSave) {
-        await saveUserFavorites(db, uid, favsToSave)
+      // Favoriler: aynı güvenli sıra
+      const hasGuestFavs = favOwner === GUEST_OWNER && favStore.ids.length > 0
+      const nextFavs = hasGuestFavs ? [...new Set([...favStore.ids, ...remoteFavs])] : remoteFavs
+      if (hasGuestFavs) {
+        await saveUserFavorites(db, uid, nextFavs)
         if (!isSessionCurrent(epoch, uid)) return
       }
+      runLocalApply(() => {
+        favStore.ids = nextFavs
+      })
       writeStorageOwner(OWNER_KEYS.favorites, uid)
 
-      // Adresler ve siparişler: yalnız misafir (userId boş) kayıtları taşı; geçerli adres seçimini koru
+      // Adresler ve siparişler: yalnız misafir (userId boş) kayıtları taşı; önce buluta yaz, sonra uygula
       const guestAddresses = checkoutOwner === GUEST_OWNER ? checkoutStore.addresses : []
       const guestOrders = checkoutOwner === GUEST_OWNER ? checkoutStore.orders : []
       const { merged: mergedAddresses, added: addedAddresses } = mergeByIdWithOwnership(
@@ -418,6 +438,25 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         uid,
       )
 
+      const syncedAddresses = new Set(remoteAddresses.map((a) => a.id))
+      const syncedOrders = new Set(remoteOrders.map((o) => o.id))
+
+      for (const addr of addedAddresses) {
+        await saveUserAddress(db, addr)
+        if (!isSessionCurrent(epoch, uid)) return
+        syncedAddresses.add(addr.id)
+      }
+      for (const order of addedOrders) {
+        const ownedOrder: Order = {
+          ...order,
+          userId: uid,
+          address: { ...order.address, userId: uid },
+        }
+        await saveUserOrder(db, ownedOrder)
+        if (!isSessionCurrent(epoch, uid)) return
+        syncedOrders.add(ownedOrder.id)
+      }
+
       runLocalApply(() => {
         const prevSelected = checkoutStore.selectedAddressId
         checkoutStore.addresses = mergedAddresses
@@ -430,24 +469,8 @@ export default defineNuxtPlugin(async (nuxtApp) => {
             : ''
       })
 
-      previousAddressIds = new Set(remoteAddresses.map((a) => a.id))
-      previousOrderIds = new Set(remoteOrders.map((o) => o.id))
-
-      for (const addr of addedAddresses) {
-        await saveUserAddress(db, addr)
-        if (!isSessionCurrent(epoch, uid)) return
-        previousAddressIds.add(addr.id)
-      }
-      for (const order of addedOrders) {
-        const ownedOrder: Order = {
-          ...order,
-          userId: uid,
-          address: { ...order.address, userId: uid },
-        }
-        await saveUserOrder(db, ownedOrder)
-        if (!isSessionCurrent(epoch, uid)) return
-        previousOrderIds.add(ownedOrder.id)
-      }
+      previousAddressIds = syncedAddresses
+      previousOrderIds = syncedOrders
       writeStorageOwner(OWNER_KEYS.checkout, uid)
 
       await reviewsStore.loadForUser(uid)
@@ -491,7 +514,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     }
   }
 
-  // Uzak değişiklik izleyicileri: yalnız auth.syncReady === true iken Firestore'a yazar
+  // Uzak değişiklik izleyicileri: flush: 'sync' ile runLocalApply sırasında yanlışlıkla dirty işaretlenmez
   watch(
     () => cartStore.items,
     (items) => {
@@ -502,7 +525,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       }
       queueCartSync(authStore.user.uid, items)
     },
-    { deep: true },
+    { deep: true, flush: 'sync' },
   )
 
   watch(
@@ -515,7 +538,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       }
       queueFavSync(authStore.user.uid, ids)
     },
-    { deep: true },
+    { deep: true, flush: 'sync' },
   )
 
   watch(
@@ -528,7 +551,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       }
       queueAddressSync(authStore.user.uid, addresses, sessionEpoch)
     },
-    { deep: true },
+    { deep: true, flush: 'sync' },
   )
 
   watch(
@@ -541,7 +564,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       }
       queueOrderSync(authStore.user.uid, orders, sessionEpoch)
     },
-    { deep: true },
+    { deep: true, flush: 'sync' },
   )
 
   await runWhenSafe(async () => {
@@ -557,7 +580,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
           if (fbUser.uid !== lastUid) {
             if (lastUid) clearActiveSession()
             lastUid = fbUser.uid
-            await hydrateRemoteForUser(fbUser.uid, fbUser.email ?? '', fbUser.displayName ?? '')
+            await runHydration(fbUser.uid, fbUser.email ?? '', fbUser.displayName ?? '')
           }
         } else if (lastUid || authStore.user) {
           lastUid = ''

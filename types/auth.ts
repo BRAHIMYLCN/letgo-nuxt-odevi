@@ -33,4 +33,5 @@ export interface FirebaseServices {
   app: FirebaseApp | null
   auth: Auth | null
   db: Firestore | null
+  retrySync: () => Promise<boolean>
 }

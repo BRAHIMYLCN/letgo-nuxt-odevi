@@ -66,7 +66,7 @@ function createId(prefix: string): string {
 
 /**
  * Adres, kargo seçimi ve sipariş geçmişini yönetir.
- * Şu an yerel depolama kullanır; Firebase aşamasında aynı arayüz Firestore'a bağlanır.
+ * Girişli kullanıcıda Firebase istemci eklentisi aracılığıyla Firestore ile eşitlenir.
  */
 export const useCheckoutStore = defineStore('checkout', () => {
   const addresses = ref<Address[]>([])
@@ -174,10 +174,18 @@ export const useCheckoutStore = defineStore('checkout', () => {
       : [...addresses.value]
 
     const exists = editId ? base.some((address) => address.id === editId) : false
-    addresses.value = exists
+    const updated = exists
       ? base.map((address) => (address.id === editId ? normalized : address))
       : [normalized, ...base]
 
+    // Varsayılan adresin işareti kaldırıldıysa başka bir adresi varsayılan yap
+    if (updated.length && !updated.some((address) => address.isDefault)) {
+      const fallbackIdx = updated.findIndex((address) => address.id !== normalized.id)
+      const targetIdx = fallbackIdx >= 0 ? fallbackIdx : 0
+      updated[targetIdx] = { ...updated[targetIdx]!, isDefault: true }
+    }
+
+    addresses.value = updated
     selectedAddressId.value = normalized.id
     return normalized
   }
