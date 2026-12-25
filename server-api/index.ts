@@ -6,6 +6,7 @@ import type {
   Brand,
   Campaign,
   Category,
+  Facets,
   PaginatedResponse,
   Product,
   ProductDetail,
@@ -14,7 +15,7 @@ import type {
 } from '../types'
 import { brands, campaigns, categories, cities, products, reviews, sellers } from './db'
 import { errorHandler, invalid, notFound, unknownRoute } from './errors'
-import { matchesSearch, parseQuery, runQuery } from './query'
+import { buildFacets, matchesSearch, parseQuery, runQuery } from './query'
 
 const PORT = Number(process.env.API_PORT ?? 3001)
 
@@ -47,6 +48,10 @@ app.get('/api/products', (req, res: Response<PaginatedResponse<Product>>) => {
 
 app.get('/api/products/featured', (_req, res: Response<ApiResponse<Product[]>>) => {
   res.json({ data: products.filter((p) => p.featured) })
+})
+
+app.get('/api/products/facets', (req, res: Response<ApiResponse<Facets>>) => {
+  res.json({ data: buildFacets(products, parseQuery(req.query)) })
 })
 
 app.get('/api/products/:slug', (req, res: Response<ApiResponse<ProductDetail>>) => {

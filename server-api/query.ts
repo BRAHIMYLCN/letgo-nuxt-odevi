@@ -1,5 +1,7 @@
 import type { Request } from 'express'
 import type {
+  FacetOption,
+  Facets,
   PaginatedResponse,
   Product,
   ProductCondition,
@@ -7,7 +9,8 @@ import type {
   ProductQuery,
   SortOption,
 } from '../types'
-import { brands, categories } from './db'
+import { CONDITION_LABELS } from '../utils/labels'
+import { brands, categories, cities } from './db'
 import { invalid } from './errors'
 import { normalize } from './text'
 
@@ -124,5 +127,34 @@ export function runQuery(items: Product[], query: ProductQuery): PaginatedRespon
       total: found.length,
       totalPages: Math.ceil(found.length / pageSize),
     },
+  }
+}
+
+/**
+ * Filtre panelindeki seçenekler ve sayıları. Her alan, kendi seçimi yok sayılarak sayılır:
+ * "Apple" seçiliyken de "Samsung (5)" görünür, böylece ikisi birlikte seçilebilir.
+ */
+export function buildFacets(items: Product[], query: ProductQuery): Facets {
+  const count = (
+    field: keyof Facets,
+    valueOf: (p: Product) => string,
+    options: [value: string, label: string][],
+  ): FacetOption[] => {
+    const selected: string[] = [query[field] ?? []].flat()
+    const rest = filterProducts(items, { ...query, [field]: undefined })
+    return options
+      .map(([value, label]) => ({
+        value,
+        label,
+        count: rest.filter((p) => valueOf(p) === value).length,
+      }))
+      .filter((o) => o.count > 0 || selected.includes(o.value))
+  }
+
+  return {
+    kategori: count('kategori', (p) => p.categorySlug, [...categoryNames]),
+    marka: count('marka', (p) => p.brandSlug, [...brandNames]),
+    sehir: count('sehir', (p) => p.city, cities.map((c) => [c, c])),
+    durum: count('durum', (p) => p.condition, Object.entries(CONDITION_LABELS)),
   }
 }

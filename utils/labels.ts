@@ -1,4 +1,4 @@
-import type { ProductCondition, SelectOption, SortOption } from '~/types'
+import type { ProductCondition, SelectOption, SortOption } from '../types'
 
 export const CONDITION_LABELS: Record<ProductCondition, string> = {
   sifir: 'Sıfır',
@@ -14,8 +14,12 @@ const SORT_LABELS: Record<SortOption, string> = {
   indirim: 'İndirim oranı',
 }
 
-const toOptions = (labels: Record<string, string>): SelectOption[] =>
-  Object.entries(labels).map(([value, label]) => ({ value, label }))
+export const SORT_OPTIONS: SelectOption[] = Object.entries(SORT_LABELS).map(([value, label]) => ({
+  value,
+  label,
+}))
 
-export const CONDITION_OPTIONS = toOptions(CONDITION_LABELS)
-export const SORT_OPTIONS = toOptions(SORT_LABELS)
+export const isCondition = (value: string): value is ProductCondition =>
+  Object.hasOwn(CONDITION_LABELS, value)
+
+export const isSort = (value: string): value is SortOption => Object.hasOwn(SORT_LABELS, value)

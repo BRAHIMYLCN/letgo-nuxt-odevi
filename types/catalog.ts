@@ -103,3 +103,13 @@ export interface ProductQuery extends ProductFilters {
   sayfa?: number
   adet?: number
 }
+
+/** Filtre panelindeki bir seçenek: "Apple (7)" */
+export interface FacetOption {
+  value: string
+  label: string
+  count: number
+}
+
+/** Alan adları filtre adlarıyla aynıdır. */
+export type Facets = Record<'kategori' | 'marka' | 'sehir' | 'durum', FacetOption[]>
