@@ -1,22 +1,30 @@
 import type { Request } from 'express'
 import type {
+  FacetOption,
+  Facets,
   PaginatedResponse,
   Product,
-  ProductCondition,
   ProductFilters,
   ProductQuery,
   SortOption,
 } from '../types'
-import { brands, categories } from './db'
+import {
+  CONDITION_LABELS,
+  DEFAULT_SORT,
+  isCondition,
+  isPayment,
+  isSellerKind,
+  isSort,
+  PAYMENT_LABELS,
+  SELLER_LABELS,
+  SORT_OPTIONS,
+} from '../utils/labels'
+import { brands, categories, cities, products } from './db'
 import { invalid } from './errors'
 import { normalize } from './text'
 
-const SORTS: readonly SortOption[] = ['yeni', 'fiyat-artan', 'fiyat-azalan', 'indirim']
-const CONDITIONS: readonly ProductCondition[] = ['sifir', 'yeni-gibi', 'iyi', 'orta']
 const MAX_PAGE_SIZE = 48
-
-const isSort = (v: string): v is SortOption => SORTS.some((s) => s === v)
-const isCondition = (v: string): v is ProductCondition => CONDITIONS.some((c) => c === v)
+const DAY = 86_400_000
 
 /** "?marka=apple,samsung" ve "?marka=apple&marka=samsung" aynı sonucu verir. */
 function list(value: unknown): string[] {
@@ -28,22 +36,46 @@ function list(value: unknown): string[] {
     .filter(Boolean)
 }
 
+/** Tek değerli alanlar; virgül burada ayraç değil, yazının parçasıdır. */
+const text = (value: unknown) =>
+  [value].flat().find((v) => typeof v === 'string')?.trim() || undefined
+
 function number(value: unknown, name: string, min: number): number | undefined {
-  const [text] = list(value)
-  if (text === undefined) return undefined
-  const n = Number(text)
-  if (!Number.isFinite(n) || n < min) throw invalid(`"${name}" en az ${min} olan bir sayı olmalı.`)
+  const written = text(value)
+  if (written === undefined) return undefined
+  const n = Number(written)
+  if (!Number.isInteger(n) || n < min) throw invalid(`"${name}" en az ${min} olan bir tam sayı olmalı.`)
   return n
+}
+
+/** Satıcı puanı küsuratlı olabilir (4.5). */
+function rating(value: unknown): number | undefined {
+  const written = text(value)
+  if (written === undefined) return undefined
+  const n = Number(written)
+  if (!(n >= 0 && n <= 5)) throw invalid('"puan" 0 ile 5 arasında olmalı.')
+  return n
+}
+
+/** Çoklu seçim: her değer izin verilenlerden biri olmalı. */
+function choices<T extends string>(
+  value: unknown,
+  name: string,
+  isAllowed: (v: string) => v is T,
+  allowed: Record<T, string>,
+): T[] {
+  const chosen = list(value)
+  if (!chosen.every(isAllowed)) {
+    throw invalid(`"${name}" şunlardan seçilmeli: ${Object.keys(allowed).join(', ')}.`)
+  }
+  return chosen
 }
 
 /** Adres çubuğundan gelen metinleri doğrular ve tipli sorguya çevirir. */
 export function parseQuery(query: Request['query']): ProductQuery {
-  const sort = list(query.sirala)[0] ?? 'yeni'
-  if (!isSort(sort)) throw invalid(`"sirala" şunlardan biri olmalı: ${SORTS.join(', ')}.`)
-
-  const conditions = list(query.durum)
-  if (!conditions.every(isCondition)) {
-    throw invalid(`"durum" şunlardan seçilmeli: ${CONDITIONS.join(', ')}.`)
+  const sort = list(query.sirala)[0] ?? DEFAULT_SORT
+  if (!isSort(sort)) {
+    throw invalid(`"sirala" şunlardan biri olmalı: ${SORT_OPTIONS.map((o) => o.value).join(', ')}.`)
   }
 
   const min = number(query.min, 'min', 0)
@@ -53,18 +85,24 @@ export function parseQuery(query: Request['query']): ProductQuery {
   }
 
   return {
-    q: list(query.q).join(' ') || undefined,
+    q: text(query.q),
     kategori: list(query.kategori)[0],
+    altKategori: list(query.altKategori)[0],
     marka: list(query.marka),
     sehir: list(query.sehir)[0],
-    durum: conditions,
+    ilce: list(query.ilce)[0],
+    durum: choices(query.durum, 'durum', isCondition, CONDITION_LABELS),
     min,
     max,
     indirimli: list(query.indirimli)[0] === 'true',
     ucretsizKargo: list(query.ucretsizKargo)[0] === 'true',
+    satici: choices(query.satici, 'satici', isSellerKind, SELLER_LABELS),
+    odeme: choices(query.odeme, 'odeme', isPayment, PAYMENT_LABELS),
+    gun: number(query.gun, 'gun', 1),
+    puan: rating(query.puan),
     sirala: sort,
-    sayfa: Math.floor(number(query.sayfa, 'sayfa', 1) ?? 1),
-    adet: Math.min(Math.floor(number(query.adet, 'adet', 1) ?? 24), MAX_PAGE_SIZE),
+    sayfa: number(query.sayfa, 'sayfa', 1) ?? 1,
+    adet: Math.min(number(query.adet, 'adet', 1) ?? 24, MAX_PAGE_SIZE),
   }
 }
 
@@ -73,7 +111,12 @@ const categoryNames = new Map(categories.map((c) => [c.slug, c.name]))
 
 function searchWords(p: Product): string[] {
   return normalize(
-    [p.title, brandNames.get(p.brandSlug), categoryNames.get(p.categorySlug)].join(' '),
+    [
+      p.title,
+      brandNames.get(p.brandSlug),
+      categoryNames.get(p.categorySlug),
+      p.subcategory.name,
+    ].join(' '),
   ).split(/[^a-z0-9]+/)
 }
 
@@ -87,25 +130,40 @@ export function matchesSearch(p: Product, q: string): boolean {
   return parts.length > 0 && parts.every((part) => words.some((w) => w.startsWith(part)))
 }
 
+// Örnek veri sabit tarihli olduğu için "bugün", en yeni ilanın tarihidir.
+// Gerçek saat kullanılsaydı birkaç hafta sonra "son 7 gün" filtresi hep boş dönerdi.
+const today = Math.max(...products.map((p) => Date.parse(p.createdAt)))
+const isWithinDays = (p: Product, days: number) => today - Date.parse(p.createdAt) <= days * DAY
+
 export function filterProducts(items: Product[], f: ProductFilters & { q?: string }): Product[] {
   return items.filter(
     (p) =>
       (!f.kategori || p.categorySlug === f.kategori) &&
+      (!f.altKategori || p.subcategory.slug === f.altKategori) &&
       (!f.marka?.length || f.marka.includes(p.brandSlug)) &&
       (!f.sehir || p.city === f.sehir) &&
+      (!f.ilce || p.district === f.ilce) &&
       (!f.durum?.length || f.durum.includes(p.condition)) &&
       (f.min === undefined || p.price >= f.min) &&
       (f.max === undefined || p.price <= f.max) &&
       (!f.indirimli || p.oldPrice !== null) &&
       (!f.ucretsizKargo || p.freeShipping) &&
+      (!f.satici?.length || f.satici.includes(p.seller.kind)) &&
+      (!f.odeme?.length || (p.payment !== null && f.odeme.includes(p.payment))) &&
+      (f.gun === undefined || isWithinDays(p, f.gun)) &&
+      (f.puan === undefined || p.seller.rating >= f.puan) &&
       (!f.q || matchesSearch(p, f.q)),
   )
 }
 
 const discount = (p: Product) => (p.oldPrice ? (p.oldPrice - p.price) / p.oldPrice : 0)
 
+const byNewest = (a: Product, b: Product) => b.createdAt.localeCompare(a.createdAt)
+
 const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
-  yeni: (a, b) => b.createdAt.localeCompare(a.createdAt),
+  // Öne çıkan ilanlar başta, gerisi yeniden eskiye
+  onerilen: (a, b) => Number(b.featured) - Number(a.featured) || byNewest(a, b),
+  yeni: byNewest,
   'fiyat-artan': (a, b) => a.price - b.price,
   'fiyat-azalan': (a, b) => b.price - a.price,
   indirim: (a, b) => discount(b) - discount(a),
@@ -115,7 +173,7 @@ const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
 export function runQuery(items: Product[], query: ProductQuery): PaginatedResponse<Product> {
   const page = query.sayfa ?? 1
   const pageSize = query.adet ?? 24
-  const found = filterProducts(items, query).sort(sorters[query.sirala ?? 'yeni'])
+  const found = filterProducts(items, query).sort(sorters[query.sirala ?? DEFAULT_SORT])
   return {
     data: found.slice((page - 1) * pageSize, page * pageSize),
     pagination: {
@@ -124,5 +182,50 @@ export function runQuery(items: Product[], query: ProductQuery): PaginatedRespon
       total: found.length,
       totalPages: Math.ceil(found.length / pageSize),
     },
+  }
+}
+
+/**
+ * Filtre panelindeki seçenekler ve sayıları. Her alan, kendi seçimi yok sayılarak sayılır:
+ * "Apple" seçiliyken de "Samsung (5)" görünür, böylece ikisi birlikte seçilebilir.
+ * Alt kategoriler kategori, ilçeler şehir seçilince gelir.
+ */
+export function buildFacets(items: Product[], query: ProductQuery): Facets {
+  const count = (
+    field: keyof Facets,
+    valueOf: (p: Product) => string,
+    options: [value: string, label: string][],
+  ): FacetOption[] => {
+    const selected: string[] = [query[field] ?? []].flat()
+    const rest = filterProducts(items, { ...query, [field]: undefined })
+    return options
+      .map(([value, label]) => ({
+        value,
+        label,
+        count: rest.filter((p) => valueOf(p) === value).length,
+      }))
+      .filter((o) => o.count > 0 || selected.includes(o.value))
+  }
+
+  const category = categories.find((c) => c.slug === query.kategori)
+  const districts = query.sehir
+    ? [...new Set(products.filter((p) => p.city === query.sehir).map((p) => p.district))]
+    : []
+
+  return {
+    kategori: count('kategori', (p) => p.categorySlug, [...categoryNames]),
+    altKategori: count(
+      'altKategori',
+      (p) => p.subcategory.slug,
+      category?.subcategories.map((s) => [s.slug, s.name]) ?? [],
+    ),
+    marka: count('marka', (p) => p.brandSlug, [...brandNames]),
+    sehir: count('sehir', (p) => p.city, cities.map((c) => [c, c])),
+    ilce: count(
+      'ilce',
+      (p) => p.district,
+      districts.sort((a, b) => a.localeCompare(b, 'tr')).map((d) => [d, d]),
+    ),
+    durum: count('durum', (p) => p.condition, Object.entries(CONDITION_LABELS)),
   }
 }

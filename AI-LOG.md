@@ -27,3 +27,92 @@ Her kayıtta araç, istek, çıkan sonucun değerlendirmesi ve düzeltmeler yaz�
 - **İstek:** Filtre, sıralama ve sayfalama yapan, tutarlı hata dönen Express sunucusu.
 - **Değerlendirme:** Denemede "ışık" araması bisiklet ilanlarını getirdi (b-ısık-let). Arama, kelime başından eşleşecek şekilde değiştirildi.
 - **Öğrencinin düzeltmesi:** —
+
+## 5 · 2026-12-25 · Bileşenler ve yerleşim
+- **Araç:** Claude Code (Opus 5.6)
+- **İstek:** Eski tasarımı Atomic Design katmanlarıyla yeniden kur; header, footer ve mobil menü.
+- **Değerlendirme:** Atomların stilini üst bileşenden ezen kurallar sıraya göre çalışıp çalışmıyordu. Seçiciler güçlendirildi, bütün sayfalar üç ekran genişliğinde kontrol edildi.
+- **Öğrencinin düzeltmesi:** —
+
+## 6 · 2026-12-25 · Filtreli liste ve arama
+- **Araç:** Claude Code (Opus 5.6)
+- **İstek:** Kategori, arama, marka ve kampanya sayfaları aynı filtreli listeyi kullansın.
+- **Değerlendirme:** Sayfa numarasına basınca ekran altta kalıyordu; olmayan sayfa numarasında "uygun ilan yok" yazıyordu, oysa ilan vardı. İkisi de düzeltildi.
+- **Öğrencinin düzeltmesi:** —
+
+## 7 · 2026-12-25 · Ürün sayfası
+- **Araç:** Claude Code (Opus 5.6)
+- **İstek:** Galeri, varyant, yorumlar ve benzer ürünler.
+- **Değerlendirme:** Mobilde galeri birkaç piksel taşıyordu ve açıklama fiyattan önce geliyordu. Sıra galeri, fiyat, açıklama olarak değiştirildi.
+- **Öğrencinin düzeltmesi:** —
+
+## 8 · 2026-12-25 · Üretim denemesi
+- **Araç:** Claude Code (Opus 5.6)
+- **İstek:** `build` ve `generate` hatasız çalışsın; API kapalıyken site çökmesin.
+- **Değerlendirme:** `generate`, `/ara?sayfa=2` adresinde dosya yazma hatası verdi. Sorgulu adresler ayrı dosya olamadığı için üretimden çıkarıldı. API kapalıyken footer'da altı boş başlıklar kalıyordu, düzeltildi.
+- **Öğrencinin düzeltmesi:** —
+
+## 9 · 2026-12-25 · Bağımsız denetim
+- **Araç:** Claude Code (kodu yazan Opus 5.6, denetleyen ayrı bir Sonnet ajanı)
+- **İstek:** Kodu yazmayan bir ajan katman kurallarını, tipleri, mantık hatalarını, SSR'ı ve linkleri denetlesin.
+- **Değerlendirme:** Dört hata bulundu ve düzeltildi: fiyat kutusu `999,99` yazınca 99.999 anlıyordu, bozuk adres API'de 500 veriyordu, arama sayfasında paylaşım etiketleri yoktu, olmayan sayfada "Önceki" oku yine boş sayfaya gidiyordu. Tekrar denerken okların ekran okuyucuda "bulunulan sayfa" diye okunduğu görüldü, o da düzeltildi.
+- **Öğrencinin düzeltmesi:** —
+
+## 10 · 2026-12-25 · Codex'e inceletme
+- **Araç:** Codex (kod inceleme), Claude Code (Opus 5.6, doğrulama ve düzeltme)
+- **İstek:** Projeyi başka bir yapay zekâ bağımsız incelesin: hatalar, ödev isteklerine uyum, letgo'ya benzerlik.
+- **Değerlendirme:** Her iddia kodda ya da çalışan sitede denendi. Doğru çıkanlar düzeltildi: adreste iki kez yazılan marka filtresi, 0 TL üst sınırı, yalnız virgülden oluşan arama, ilandan önce yazılmış görünen 82 yorum, fiyat kutusunda eksi sayı, yorum gelmeyince kapanan ürün sayfası, `types/` dışında kalan dört tip. Kabul edilmeyenler: statik sürümde filtrenin çalışmadığı (denendi, çalışıyor), üçüncü kırılımın eksik olduğu, `NuxtLink`'in atomda kullanılamayacağı.
+- **Öğrencinin düzeltmesi:** —
+## 11 · 2026-12-25 · Antigravity'ye inceletme
+- **Araç:** Antigravity (Gemini, kod inceleme), Claude Code (Opus 5.6, doğrulama ve düzeltme)
+- **İstek:** Codex'in cevabını görmeden projeyi aynı sorularla ikinci bir yapay zekâ incelesin.
+- **Değerlendirme:** Sekiz bulgunun altısı çalışan sitede ya da kodda doğrulandı ve düzeltildi: `/urun/featured` adresinin 500 vermesi, API'nin `sayfa=1.9` gibi değerleri sessizce kabul etmesi, fiyat kutusunun `1..2` yazınca tahmin yürütmesi, geri tuşunda açık kalan mobil menü, boş aramanın hiçbir şey yapmaması, eksik listeleri yeniden istemeyen "Tekrar dene". Hızlı marka değişiminde sonuçların karıştığı iddiası denendi, doğru çıkmadı. Yüzde sıfır rozeti bugünkü veride görülmüyor, yine de önlendi. Denemeler sırasında iki aracın da görmediği bir hata bulundu: hata sayfasından dönünce sekme başlığı ve `noindex` etiketi ana sayfada kalıyordu. İlk düzeltme yarım çıktı: bu kez bir önceki sayfanın başlığı kalıyor, sayfa başa kaymıyordu. Kök neden Nuxt'ın yarıda bıraktığı sayfa geçişiydi; `error.vue` kapanırken bitiriliyor, 25 dönüş denemesinin hepsi doğru sonuç verdi.
+- **Öğrencinin düzeltmesi:** —
+
+## 12 · 2026-12-25 · Sepet ve 600px üst çubuk düzeltmesi
+- **Araç:** Antigravity (Gemini)
+- **İstek:** Masaüstü `ödev` klasöründe git geçmişini tamamlayıp sitenin açıldığını dene, ardından devir notundaki sepet aşamasını kur (`stock`, `stores/cart.ts`, `useCart`, `cart.client.ts`, `QuantitySelector`, `CartItem`, `FormField`, `MiniCart`, `CheckoutSummary`, `/sepet`, ürün sayfası "Sepete ekle" ve 600px üst çubuk düzeltmesi).
+- **Değerlendirme:** Katman kurallarını korumak için `CartItem` yalnızca atomları kullanıp adet seçiciyi slot ile aldı; araç gibi siteden ödeme alınmayan ilanlarda sepet düğmesi yerine `#satici` bağlantılı bilgi kutusu eklendi. Tarayıcı denemesinde 375px genişlikte üst çubuk tek satırda kaldı ancak konum kutusundaki "Tüm Türkiye" yazısı iki satıra sarkıyordu; `BaseSelect` ve `AppHeader` dar ekran ölçüleri düzeltilip yeniden doğrulandı, `typecheck`, `build` ve `generate` (296 rota) hatasız geçti.
+- **Öğrencinin düzeltmesi:** —
+
+## 13 · 2026-12-25 · Aşama 1: Banner API, yeni atomlar ve ödeme akışı
+- **Araç:** Antigravity (Gemini); yol haritası için Claude (Opus) ve Codex'ten bağımsız görüş alındı
+- **İstek:** 5 aşamalı melez planın ilk aşaması olarak `GET /api/banners`, 3 yeni atom (`BaseToggle`, `BaseSpinner`, `BaseRadio`), açık 6 SSR + CSR `routeRules`, `useFormValidation`, ortak `AddressModal`, `layouts/checkout.vue`, `cart-not-empty` middleware ve 4 adımlı ödeme akışını (`/odeme/adres`, `/odeme/kargo`, `/odeme/kart`, `/odeme/onay/[id]`) kur.
+- **Değerlendirme:** Claude ve Codex'in bağımsız yakaladığı iki tuzak başından çözüldü: `cart-not-empty` middleware'i `onNuxtReady`'yi beklemeden `localStorage`'ı eşzamanlı okuyarak yenileme yarışını önledi, onay sayfası ise middleware dışında tutuldu. Kart numarası ve CVC saklanmadan yalnızca `cardLast4` siparişe yazıldı. Doğrulama kuralları sınır değer testlerinden (`VALIDATION_TESTS_OK`), adres/kargo/yenileme akışı tarayıcıdan (1200/768/375px taşmasız), `typecheck`, `build` ve `generate` (299 rota) sıfır hatayla geçti. *(Tarayıcı ajanı güvenlik politikası nedeniyle simüle kart gönderimini otomatik yapmadı; kart gönderimi öğrenci tarafından canlı kontrol edilir.)*
+- **Öğrencinin düzeltmesi:** —
+
+## 14 · 2026-12-25 · Aşama 2: 6 SSG bilgi sayfası ve 5 sütunlu footer
+- **Araç:** Antigravity (Gemini)
+- **İstek:** `/hakkimizda`, `/sss`, `/iletisim`, `/gizlilik`, `/iade`, `/kullanim-kosullari` sayfalarını özgün metinlerle ve `prerender: true` ile yaz, `FaqItem` molecule'ünü ekle, `AppFooter` ve `MobileMenu`'yu bu bağlantılarla tamamla.
+- **Değerlendirme:** `npm run build` çıktısında 6 sayfanın tamamının `.output/public/<rota>/index.html` olarak statik üretildiği doğrulandı; `npm run preview` üretim sunucusunda 6 sayfa, SSS akordeonu, iletişim form doğrulaması ve yeni 5 sütunlu footer `1440/1200/768/375px` genişliklerde 0 konsol/ağ hatasıyla geçti, `generate` 311 rotayı hatasız üretti.
+- **Öğrencinin düzeltmesi:** —
+
+## 15 · 2026-12-25 · Aşama 3: Gerçek fotoğraflar ve güncel letgo görünüm paketi
+- **Araç:** Antigravity (Gemini)
+- **İstek:** 87 SVG ürün ve 4 kategori görselini serbest lisanslı gerçek WebP fotoğraflarla değiştirip `docs/FOTOGRAFLAR.md`'ye kaydet; `QuickViewModal`, `/satici/[id]`, kırmızı `+ Sat` (`/ilan-ver`), letgo düzeninde ürün sayfası (`ProductSummary` + `ProductPurchaseBox`) ve ayrı kutulu `BaseToggle` filtre panelini ekle.
+- **Değerlendirme:** Wikimedia Commons ve Openverse adayları etiketli tablolarla gözle seçilip yüz/plaka içermeyen 87 gerçek fotoğraf WebP yapıldı (100/100 ilan ve 10/10 kategori gerçek fotoğraf). Önceki ekran görüntüsünde yakalanan `ProductCard` içindeki `.info` sınıf çakışması (taksit rozetini genişletiyordu) `.card-body` ile düzeltildi; `ProductListing`'de `DEFAULT_SORT`, tam `CLEARED` ve bağlı il/ilçe + kategori/alt kategori temizliği tamamlandı. `typecheck`, `build`, `generate` (336 rota) ve 1440/1200/768/375px tarayıcı testleri 0 hatayla geçti.
+- **Öğrencinin düzeltmesi:** —
+
+## 16 · 2026-12-25 · Aşama 3 bağımsız denetimi (Claude + Codex)
+- **Araç:** Claude (Opus, salt okunur) ve Codex (`gpt-6.3-astra` high, salt okunur + ana sayfa ekran görüntüsü); doğrulama ve düzeltme Antigravity (Gemini)
+- **İstek:** Aşama 3'teki 23 dosyayı birbirinin cevabını görmeden Claude ve Codex'e denetlet, doğrulanan gerçek hataları düzelt.
+- **Değerlendirme:** İki bağımsız denetim yüksek isabetli gerçek hatalar yakaladı ve tamamı düzeltilip hedefli doğrulandı: `ProductListing` mobil filtre çekmecesinin her seçimde kapanması (`route.fullPath` → `route.path`), stok sınırının varyant değiştirerek aşılabilmesi (`stores/cart.ts` `quantityOfProduct` + `useCart` + `ProductPurchaseBox` + `QuickViewModal` toplam stok denetimi), `/ilan-ver` önizleme kartının klavyeyle odaklanması (`inert`), Türkçe fiyat ayrıştırma (`1.250,50` ve `-100`), `localStorage` hatasının yutulması ve `seed.ts` ödeme/taksit kurallarıyla uyum, `QuickViewModal`'da `stock <= 0` / `hasValidSelection` ve `flush: 'post'` ilk odak düzeltmesi, `ProductPurchaseBox` paylaşım iptali (`AbortError`), `FilterPanel`'de `sehir` kilitliyken `ilce`'nin gizlenmesi, `/satici/[id]`'de sayfa dışına taşan sorguda yanlış boş mesajı ve yukarı kaydırma, `docs/FOTOGRAFLAR.md`'de yarıda kesilmiş yazar adı ve ilk 13 ilanın (19 dosya) + 5 benzer model görselinin açıkça belgelenmesi.
+- **Öğrencinin düzeltmesi:** —
+
+## 17 · 2026-12-25 · Aşama 4: Firebase Auth/Firestore, yeni layout'lar, hesap sayfaları ve yorumlar
+- **Araç:** Antigravity (Gemini)
+- **İstek:** `firebase` (`auth` + `firestore/lite`) kur, boş yer tutuculu `.env.example` ve `firestore.rules` oluştur; `.env` boşken çökmeyen eklenti, `auth`/`guest` middleware, `layouts/auth.vue`, `layouts/account.vue`, `AccountSidebar`, `LoginModal`, üst çubuk pembe `Giriş`, `/giris`, `/kayit`, `/sifre-sifirla`, `/hesabim/**`, misafir uyumlu `/favoriler`, ürün yorumu yazma/birleştirme ve demo test kullanıcısı + örnek sipariş ekle.
+- **Değerlendirme:** İlk tarayıcı denemesinde girişli SSR ürün sayfasında hidrasyon uyuşmazlığı yakalandı; `onNuxtReady` içine alınca bu kez CSR korumalı `/giris` ve `/hesabim` sayfaları `waitForReady()` ↔ `onNuxtReady()` kilitlenmesine girdi. Kök neden `nuxtApp.payload.serverRendered` ayrımıyla çözüldü: SSR sayfalarında oturum `onNuxtReady` sonrası okunuyor, CSR sayfalarında hemen çalışıyor. Tüm asgari gereksinimler (28 sayfa, 4 layout, 17 atom, 24 molecule, 22 organism, 7 store, 9 composable, 3 middleware, 20 API ucu, 6 Firestore koleksiyonu) karşılandı; `typecheck`, `build`, `generate` (343 rota) ve tüm tarayıcı testleri 0 konsol/hidrasyon ve 0 ağ hatasıyla geçti.
+- **Öğrencinin düzeltmesi:** —
+
+## 18 · 2026-12-25 · Aşama 4 bağımsız denetimi (Claude + Codex)
+- **Araç:** Claude (Opus, salt okunur) ve Codex (`gpt-6.3-astra` high, salt okunur + `/hesabim` ekran görüntüsü); doğrulama ve düzeltme Antigravity (Gemini)
+- **İstek:** Aşama 4'teki 34 dosyayı birbirinin cevabını görmeden Claude ve Codex'e denetlet, kaynaktan doğrulanan gerçek hataları düzelt.
+- **Değerlendirme:** İki bağımsız denetim gerçek Firebase oturum ve eşitleme akışında kritik yarış/izolasyon hataları yakaladı ve tamamı düzeltildi: `plugins/firebase.client.ts` ve `composables/useAuth.ts` içinde ilk hidrasyon bitmeden `ready` açılması (`waitForUserHydration` + ilk `onAuthStateChanged` tamamlama kilidi), sayfa yenilemede sepetin ikiye katlanması (`sepet_sahibi`/`favoriler_sahibi`/`odeme_sahibi` sahip takibi + aynı UID'de uzak veriyi esas alma), A→B hesap değişiminde ve eşitleme sırası çıkışta veri karışması (`sessionEpoch` + oturum temizliği), `register()` ↔ `onAuthStateChanged` `displayName` ezme yarışı (`registering` kilidi), `mergeCarts` stok üst sınırı (`Math.min` + `refreshCart({ force: true })`), misafir adres/sipariş taşıma, `AddressModal`/`odeme/kart` `userId` aktarımı, sıralı yazma kuyrukları ve yalnız başarı sonrası kimlik kaydı + hata bildirimi, `stores/favorites.ts` `hydrateFromStorage()` koruması, `firestore.rules` tam alan/tip/uzunluk/değişmez alan ve `rating is int` doğrulamaları, örnek sipariş düğmesinin yalnız `auth.isDemo` ile sınırlandırılması, `stores/reviews.ts`/`ReviewList`/`hesabim/yorumlar` yükleniyor/hata/tekrar dene + eşzamanlı ekleme/silme koruması, `LoginModal` kapanış/açılışta şifre ve görünürlük sıfırlaması, `hesabim/index.vue` misafir form temizliği, `AppHeader` 680px kırılımının kaldırılıp `aria-label="Giriş yap"` eklenmesi ve `BaseSelect` çift ok (`::picker-icon`) + dikey ortalama düzeltmesi. Final `typecheck`, API `tsc`, `build`, `generate` (343 rota) ve hedefli tarayıcı testleri 0 hatayla geçti.
+- **Öğrencinin düzeltmesi:** —
+
+## 19 · 2026-12-25 · Aşama 5: Teslim belgeleri, temizlik, main birleştirmesi ve temiz kurulum provası
+- **Araç:** Antigravity (Gemini)
+- **İstek:** `README.md`'yi tüm sayfalar, `routeRules`, 20 API ucu ve Firebase kurulumuyla güncelle; en çok 2 sayfalık kısa raporu (`docs/RAPOR.md`) ve 7,5 dk video çekim akışını (`docs/VIDEO-AKISI.md`) yaz; öğrenci onayıyla iç devir notlarını (`hafiza/`) ve `AGENTS.md`'deki yerel beyin satırını temizle; `feat/arayuz` dalını `main`'e squash olmadan birleştir; boş klasörde `npm install` + `api` + `typecheck` + `build` + `generate` provasını yap ve `ibrahimhalil_yolacan_220101095` UBS teslim taslağını hazırla.
+- **Değerlendirme:** Tüm belgeler güncel disk envanteriyle (28 sayfa, 4 layout, 17 atom, 24 molecule, 22 organism, 7 store, 9 composable, 3 middleware, 20 API ucu, 6 Firestore koleksiyonu) uyumlu biçimde yazıldı. İç devir dosyaları ve yerel satır temizlenip `main` dalına birleştirildi. `git archive` ile üretilen `.env`/`.nuxt`/`node_modules` içermeyen temiz arşivden ayrı bir klasörde `npm install`, `npm run typecheck`, `server-api` `tsc`, `npm run api`, `npm run build` ve `npm run generate` (343 rota) sıfır hatayla geçti.
+- **Öğrencinin düzeltmesi:** —

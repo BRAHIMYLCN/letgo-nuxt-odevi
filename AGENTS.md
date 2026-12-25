@@ -1,6 +1,6 @@
-# elden — ikinci el ilan sitesi (Web Programlama dönem ödevi)
+# letgo — ikinci el ilan sitesi (Web Programlama dönem ödevi)
 
-letgo'nun ön yüzünün Nuxt 3 ile yeniden yapımı. Logo, metin ve slider görselleri kopyalanmaz; marka adı bizimdir (`utils/site.ts`).
+letgo'nun ön yüzünün Nuxt 3 ile yeniden yapımı. Logo dosyası ve metinler kopyalanmaz; site adı `utils/site.ts` içindedir ve yayınlanırsa değiştirilir. Fotoğraflar serbest lisanslıdır, kaynakları `docs/FOTOGRAFLAR.md`.
 
 ## Komutlar
 - `npm install` → `npm run api` (3001) ve ayrı terminalde `npm run dev` (3000)
@@ -8,7 +8,7 @@ letgo'nun ön yüzünün Nuxt 3 ile yeniden yapımı. Logo, metin ve slider gör
 - `npm run generate` sırasında API açık olmalı
 
 ## Yığın
-Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 + JSON dosyaları, Firebase (sonraki aşama), düz CSS (scoped + `assets/css/main.css` değişkenleri).
+Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 + JSON dosyaları, Firebase Auth + Cloud Firestore (lite), düz CSS (scoped + `assets/css/main.css` değişkenleri).
 
 ## Katman kuralları (bağımlılık yalnız yukarı doğru)
 | Katman | Yer | Kural |
@@ -20,15 +20,21 @@ Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 
 | Page | `pages` | Veriyi `useAsyncData` ile çeker, organism'lere dağıtır |
 
 ## Kurallar
-- Options API ve açık `any` yasak. Ortak tipler `types/` içinde.
+- Bütün tipler `types/` içinde.
 - Dosya adı = bileşen adı. Bileşen ve değişken adları İngilizce; rotalar, filtre adları ve yorumlar Türkçe.
 - Filtre, sıralama ve sayfa numarası adres çubuğunda durur (`utils/productQuery.ts`), store'da değil.
-- Her liste yükleniyor, hata ve boş durumunu gösterir. Çalışmayan link ya da düğme konmaz.
-- Renk ve ölçü için `main.css` değişkenleri. Kırılımlar: 600px, 900px.
+- Her liste yükleniyor, hata ve boş durumunu gösterir. Ek veri (yorum, benzer ilan) gelmezse sayfanın gerisi açık kalır.
+- Renk ve ölçü için `main.css` değişkenleri. Kırılımlar: 600px, 900px, 1200px.
 - Tarih ve fiyat `utils/format.ts` ile yazılır (saat dilimi sabit, hidrasyon farkı olmaz).
-- Siteden bot ya da scraping ile veri çekilmez. `json-server` gibi hazır araç kullanılmaz.
-- Gizli anahtar koda, repoya ve yapay zekâ ajanına verilmez.
 - Küçük ve anlamlı commit; push onay ister. Yapay zekâ kullanımı `AI-LOG.md`'ye yazılır.
 - `git config core.longpaths true` (Windows'ta uzun yol için).
 
-Kararlar `hafiza/KARARLAR.md`, tuzaklar `hafiza/CIKARIMLAR.md`; gerekince aranır.
+## Yapılmaması gerekenler
+- Options API, açık `any`, `json-server` gibi hazır API aracı.
+- Atomda store ya da API; molecule'de store; layout'ta veri; alt katmandan üst katmanı çağırmak.
+- Siteden bot ya da scraping ile veri çekmek; logo, metin ve kod kopyalamak.
+- Gizli anahtarı koda, repoya ya da yapay zekâ ajanına vermek.
+- Filtreyi store'da tutmak, çalışmayan link ya da düğme koymak.
+- `AI-LOG.md`'deki "Öğrencinin düzeltmesi" satırını öğrenci yerine doldurmak.
+
+Mimari, sayfa listesi, API uçları ve Firebase kurulumu `README.md` içindedir. Kısa rapor `docs/RAPOR.md`, sunum akışı `docs/VIDEO-AKISI.md`, görsel lisansları `docs/FOTOGRAFLAR.md` dosyalarındadır.

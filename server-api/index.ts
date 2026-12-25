@@ -3,18 +3,20 @@ import express from 'express'
 import type { Response } from 'express'
 import type {
   ApiResponse,
+  Banner,
   Brand,
   Campaign,
   Category,
+  Facets,
   PaginatedResponse,
   Product,
   ProductDetail,
   Review,
   Seller,
 } from '../types'
-import { brands, campaigns, categories, cities, products, reviews, sellers } from './db'
+import { banners, brands, campaigns, categories, cities, products, reviews, sellers } from './db'
 import { errorHandler, invalid, notFound, unknownRoute } from './errors'
-import { matchesSearch, parseQuery, runQuery } from './query'
+import { buildFacets, matchesSearch, parseQuery, runQuery } from './query'
 
 const PORT = Number(process.env.API_PORT ?? 3001)
 
@@ -49,6 +51,17 @@ app.get('/api/products/featured', (_req, res: Response<ApiResponse<Product[]>>) 
   res.json({ data: products.filter((p) => p.featured) })
 })
 
+app.get('/api/products/facets', (req, res: Response<ApiResponse<Facets>>) => {
+  res.json({ data: buildFacets(products, parseQuery(req.query)) })
+})
+
+// Favoriler sayfası için; ilanlar istenen sırayla döner, kaldırılmış olan atlanır
+app.get('/api/products/by-ids', (req, res: Response<ApiResponse<Product[]>>) => {
+  const ids = String(req.query.ids ?? '').split(',').slice(0, 100)
+  const found = ids.map((id) => products.find((p) => String(p.id) === id))
+  res.json({ data: found.filter((p) => p !== undefined) })
+})
+
 app.get('/api/products/:slug', (req, res: Response<ApiResponse<ProductDetail>>) => {
   const product = productBySlug(req.params.slug)
   const own = productReviews(product.id)
@@ -58,7 +71,7 @@ app.get('/api/products/:slug', (req, res: Response<ApiResponse<ProductDetail>>) 
       ...product,
       category: findOr404(categories, (c) => c.slug === product.categorySlug, 'Kategori'),
       brand: findOr404(brands, (b) => b.slug === product.brandSlug, 'Marka'),
-      seller: findOr404(sellers, (s) => s.id === product.sellerId, 'Satıcı'),
+      seller: findOr404(sellers, (s) => s.id === product.seller.id, 'Satıcı'),
       rating: own.length ? Math.round((total / own.length) * 10) / 10 : 0,
       reviewCount: own.length,
     },
@@ -117,8 +130,17 @@ app.get('/api/campaigns/:slug', (req, res: Response<ApiResponse<Campaign>>) => {
   res.json({ data: findOr404(campaigns, (c) => c.slug === req.params.slug, 'Kampanya') })
 })
 
+app.get('/api/banners', (_req, res: Response<ApiResponse<Banner[]>>) => {
+  res.json({ data: banners })
+})
+
 app.get('/api/sellers/:id', (req, res: Response<ApiResponse<Seller>>) => {
   res.json({ data: findOr404(sellers, (s) => s.id === req.params.id, 'Satıcı') })
+})
+
+app.get('/api/sellers/:id/products', (req, res: Response<PaginatedResponse<Product>>) => {
+  const seller = findOr404(sellers, (s) => s.id === req.params.id, 'Satıcı')
+  res.json(runQuery(products.filter((p) => p.seller.id === seller.id), parseQuery(req.query)))
 })
 
 app.get('/api/cities', (_req, res: Response<ApiResponse<string[]>>) => {

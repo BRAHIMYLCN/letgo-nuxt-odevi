@@ -2,6 +2,18 @@
 
 export type ProductCondition = 'sifir' | 'yeni-gibi' | 'iyi' | 'orta'
 
+/** Satıcının üyelik türü; "bireysel" rozetsiz görünür. */
+export type SellerKind = 'bireysel' | 'plus' | 'kurumsal'
+
+/** Kargoda para güvencede bekler ya da elden teslimde kart geçer. */
+export type PaymentKind = 'guvenli' | 'kartla'
+
+export interface Subcategory {
+  slug: string
+  name: string
+  productCount: number
+}
+
 export interface Category {
   slug: string
   name: string
@@ -9,6 +21,7 @@ export interface Category {
   color: string
   image: string
   productCount: number
+  subcategories: Subcategory[]
 }
 
 export interface Brand {
@@ -20,10 +33,14 @@ export interface Brand {
 export interface Seller {
   id: string
   name: string
+  kind: SellerKind
   memberSince: number
   rating: number
   verified: boolean
 }
+
+/** İlan kartında görünen kadarı */
+export type SellerSummary = Pick<Seller, 'id' | 'name' | 'kind' | 'rating'>
 
 export interface ProductVariant {
   id: string
@@ -41,16 +58,25 @@ export interface Product {
   title: string
   description: string
   categorySlug: string
+  subcategory: Pick<Subcategory, 'slug' | 'name'>
   brandSlug: string
+  brandName: string
   price: number
   /** Doluysa ürün indirimdedir */
   oldPrice: number | null
+  /** Kalan stok adedi; sıfır ilanlarda birden fazla olabilir */
+  stock: number
   condition: ProductCondition
   city: string
+  district: string
   images: string[]
   variants: ProductVariant[]
-  sellerId: string
+  seller: SellerSummary
   freeShipping: boolean
+  /** Boşsa ödeme alıcıyla satıcı arasındadır */
+  payment: PaymentKind | null
+  /** Kaç taksit yapılabildiği; 0 = taksit yok */
+  installments: number
   featured: boolean
   createdAt: string
 }
@@ -84,17 +110,37 @@ export interface Campaign {
   filter: ProductFilters
 }
 
-export type SortOption = 'yeni' | 'fiyat-artan' | 'fiyat-azalan' | 'indirim'
+/** Ana sayfa üst slider banner'ı (/api/banners) */
+export interface Banner {
+  id: string
+  title: string
+  subtitle: string
+  ctaLabel: string
+  to: string
+  image: string
+  /** Zemin geçişinin iki ucu */
+  colors: [string, string]
+}
+
+export type SortOption = 'onerilen' | 'yeni' | 'fiyat-artan' | 'fiyat-azalan' | 'indirim'
 
 export interface ProductFilters {
   kategori?: string
+  altKategori?: string
   marka?: string[]
   sehir?: string
+  ilce?: string
   durum?: ProductCondition[]
   min?: number
   max?: number
   indirimli?: boolean
   ucretsizKargo?: boolean
+  satici?: SellerKind[]
+  odeme?: PaymentKind[]
+  /** Son kaç günde eklendiği */
+  gun?: number
+  /** En düşük satıcı puanı */
+  puan?: number
 }
 
 export interface ProductQuery extends ProductFilters {
@@ -103,3 +149,16 @@ export interface ProductQuery extends ProductFilters {
   sayfa?: number
   adet?: number
 }
+
+/** Filtre panelindeki bir seçenek: "Apple (7)" */
+export interface FacetOption {
+  value: string
+  label: string
+  count: number
+}
+
+/** Alan adları filtre adlarıyla aynıdır. */
+export type Facets = Record<
+  'kategori' | 'altKategori' | 'marka' | 'sehir' | 'ilce' | 'durum',
+  FacetOption[]
+>

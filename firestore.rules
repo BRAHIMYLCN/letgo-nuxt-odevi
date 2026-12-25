@@ -1,0 +1,139 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function validText(value, minLen, maxLen) {
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
+    }
+
+    function validAddressData(data, uid) {
+      return data.keys().hasAll(['id', 'userId', 'title', 'fullName', 'phone', 'city', 'district', 'detail', 'postalCode', 'isDefault'])
+        && data.keys().hasOnly(['id', 'userId', 'title', 'fullName', 'phone', 'city', 'district', 'detail', 'postalCode', 'isDefault'])
+        && data.userId == uid
+        && validText(data.id, 1, 80)
+        && validText(data.title, 2, 60)
+        && validText(data.fullName, 2, 100)
+        && validText(data.phone, 7, 24)
+        && validText(data.city, 2, 60)
+        && validText(data.district, 2, 60)
+        && validText(data.detail, 10, 300)
+        && data.postalCode is string && data.postalCode.size() <= 10
+        && data.isDefault is bool;
+    }
+
+    // Kullanıcı profili: yalnız sahibi okuyup yazabilir; uid, createdAt ve isDemo değişmez
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasAll(['uid', 'email', 'displayName', 'phone', 'city', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'displayName', 'phone', 'city', 'createdAt'])
+        && request.resource.data.uid == uid
+        && validText(request.resource.data.email, 3, 120)
+        && validText(request.resource.data.displayName, 1, 100)
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 24
+        && request.resource.data.city is string && request.resource.data.city.size() <= 60
+        && validText(request.resource.data.createdAt, 10, 40);
+      allow update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'displayName', 'phone', 'city', 'createdAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'phone', 'city'])
+        && validText(request.resource.data.displayName, 1, 100)
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 24
+        && request.resource.data.city is string && request.resource.data.city.size() <= 60;
+      allow delete: if false;
+    }
+
+    // Sepet: yalnız sahibi okuyup yazabilir
+    match /carts/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['userId', 'items', 'updatedAt'])
+        && request.resource.data.userId == uid
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 100
+        && validText(request.resource.data.updatedAt, 10, 40);
+      allow delete: if isOwner(uid);
+    }
+
+    // Favoriler: yalnız sahibi okuyup yazabilir
+    match /favorites/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['userId', 'ids', 'updatedAt'])
+        && request.resource.data.userId == uid
+        && request.resource.data.ids is list
+        && request.resource.data.ids.size() <= 500
+        && validText(request.resource.data.updatedAt, 10, 40);
+      allow delete: if isOwner(uid);
+    }
+
+    // Adresler: userId ve belge kimliği doğrulanır
+    match /addresses/{addressId} {
+      allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.id == addressId
+        && validAddressData(request.resource.data, request.auth.uid);
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.id == addressId
+        && validAddressData(request.resource.data, request.auth.uid);
+    }
+
+    // Siparişler: yalnız sahibi okuyabilir ve oluşturabilir; sonradan değiştirilemez/silinemez
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll(['id', 'userId', 'createdAt', 'status', 'items', 'address', 'shippingOption', 'subtotal', 'shippingCost', 'total', 'cardLast4', 'cardHolder'])
+        && request.resource.data.keys().hasOnly(['id', 'userId', 'createdAt', 'status', 'items', 'address', 'shippingOption', 'subtotal', 'shippingCost', 'total', 'cardLast4', 'cardHolder'])
+        && request.resource.data.id == orderId
+        && request.resource.data.userId == request.auth.uid
+        && validText(request.resource.data.createdAt, 10, 40)
+        && request.resource.data.status == 'hazirlaniyor'
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 100
+        && request.resource.data.address is map
+        && request.resource.data.address.userId == request.auth.uid
+        && request.resource.data.shippingOption is map
+        && request.resource.data.subtotal is number && request.resource.data.subtotal >= 0
+        && request.resource.data.shippingCost is number && request.resource.data.shippingCost >= 0
+        && request.resource.data.total is number && request.resource.data.total >= 0
+        && validText(request.resource.data.cardLast4, 4, 4)
+        && validText(request.resource.data.cardHolder, 2, 100);
+      allow update, delete: if false;
+    }
+
+    // Yorumlar: herkes okuyabilir; yalnız sahibi 1–5 tam sayı puan ve geçerli metinle yönetebilir
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasAll(['id', 'userId', 'productId', 'productSlug', 'productTitle', 'author', 'rating', 'comment', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['id', 'userId', 'productId', 'productSlug', 'productTitle', 'author', 'rating', 'comment', 'createdAt'])
+        && request.resource.data.id == reviewId
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.productId is int && request.resource.data.productId > 0
+        && validText(request.resource.data.productSlug, 1, 160)
+        && validText(request.resource.data.productTitle, 1, 200)
+        && validText(request.resource.data.author, 1, 100)
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && validText(request.resource.data.comment, 10, 2000)
+        && validText(request.resource.data.createdAt, 10, 40);
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'comment'])
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && validText(request.resource.data.comment, 10, 2000);
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+  }
+}

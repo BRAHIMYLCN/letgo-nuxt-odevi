@@ -5,11 +5,17 @@
     "title": "Mercedes-Benz G63 AMG",
     "description": "Garaj arabası, bütün bakımları yetkili serviste yapıldı. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "suv",
+      "name": "SUV"
+    },
     "brandSlug": "mercedes-benz",
     "price": 30000000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İstanbul",
+    "district": "Beşiktaş",
     "images": [
       "/images/urunler/g63-1.webp",
       "/images/urunler/g63-2.webp"
@@ -17,6 +23,8 @@
     "variants": [],
     "sellerId": "s8",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": true,
     "createdAt": "2026-12-10T01:00:00.000Z"
   },
@@ -26,17 +34,25 @@
     "title": "Volkswagen Golf 1.5 TSI 2022",
     "description": "48.000 km, değişen parçası yok, iki lokal boyası var. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "hatchback",
+      "name": "Hatchback"
+    },
     "brandSlug": "volkswagen",
     "price": 1620000,
     "oldPrice": 1690000,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Yenimahalle",
     "images": [
-      "/images/urunler/hatchback-mavi.svg"
+      "/images/urunler/vw-golf.webp"
     ],
     "variants": [],
     "sellerId": "s3",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-24T14:00:00.000Z"
   },
@@ -46,17 +62,25 @@
     "title": "Volkswagen Passat 1.6 TDI 2018",
     "description": "Aile aracıdır, triger seti yeni değişti. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "sedan",
+      "name": "Sedan"
+    },
     "brandSlug": "volkswagen",
     "price": 1385000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Bursa",
+    "district": "Osmangazi",
     "images": [
-      "/images/urunler/sedan-gri.svg"
+      "/images/urunler/vw-passat.webp"
     ],
     "variants": [],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-21T05:00:00.000Z"
   },
@@ -66,17 +90,25 @@
     "title": "Renault Clio Touch 2021",
     "description": "Şehir içinde kullanıldı, kış lastikleriyle verilecek. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "hatchback",
+      "name": "Hatchback"
+    },
     "brandSlug": "renault",
     "price": 985000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "İzmir",
+    "district": "Bornova",
     "images": [
-      "/images/urunler/hatchback-kirmizi.svg"
+      "/images/urunler/renault-clio.webp"
     ],
     "variants": [],
     "sellerId": "s5",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-05T18:00:00.000Z"
   },
@@ -86,17 +118,25 @@
     "title": "Renault Megane Sedan 2019",
     "description": "Otomatik vites, sigara içilmedi. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "sedan",
+      "name": "Sedan"
+    },
     "brandSlug": "renault",
     "price": 1090000,
     "oldPrice": 1150000,
+    "stock": 1,
     "condition": "iyi",
     "city": "Konya",
+    "district": "Meram",
     "images": [
-      "/images/urunler/sedan-beyaz.svg"
+      "/images/urunler/renault-megane.webp"
     ],
     "variants": [],
     "sellerId": "s12",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-20T07:00:00.000Z"
   },
@@ -106,17 +146,25 @@
     "title": "Togg T10X Uzun Menzil",
     "description": "Sekiz aylık, garantisi devam ediyor, ev tipi şarj ünitesi dahil. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "suv",
+      "name": "SUV"
+    },
     "brandSlug": "togg",
     "price": 1890000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Ankara",
+    "district": "Çankaya",
     "images": [
-      "/images/urunler/suv-mavi.svg"
+      "/images/urunler/togg-t10x.webp"
     ],
     "variants": [],
     "sellerId": "s7",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-16T22:00:00.000Z"
   },
@@ -126,17 +174,25 @@
     "title": "Toyota Corolla Hybrid 2023",
     "description": "Şehir içinde 4 litre yakıyor, servis bakımlı. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "sedan",
+      "name": "Sedan"
+    },
     "brandSlug": "toyota",
     "price": 1575000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Antalya",
+    "district": "Konyaaltı",
     "images": [
-      "/images/urunler/sedan-lacivert.svg"
+      "/images/urunler/toyota-corolla.webp"
     ],
     "variants": [],
     "sellerId": "s2",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-01T18:00:00.000Z"
   },
@@ -146,17 +202,25 @@
     "title": "Toyota C-HR 2020",
     "description": "Geri görüş kamerası ve ısıtmalı koltuk var. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "suv",
+      "name": "SUV"
+    },
     "brandSlug": "toyota",
     "price": 1460000,
     "oldPrice": 1520000,
+    "stock": 1,
     "condition": "iyi",
     "city": "Eskişehir",
+    "district": "Odunpazarı",
     "images": [
-      "/images/urunler/suv-kirmizi.svg"
+      "/images/urunler/toyota-chr.webp"
     ],
     "variants": [],
     "sellerId": "s9",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-16T07:00:00.000Z"
   },
@@ -166,17 +230,25 @@
     "title": "Mercedes-Benz C200 2017",
     "description": "Hasar kaydı 12.000 TL, ekspertiz raporu hazır. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "sedan",
+      "name": "Sedan"
+    },
     "brandSlug": "mercedes-benz",
     "price": 2240000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "İstanbul",
+    "district": "Beşiktaş",
     "images": [
-      "/images/urunler/sedan-siyah.svg"
+      "/images/urunler/mercedes-c200.webp"
     ],
     "variants": [],
     "sellerId": "s4",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-12T22:00:00.000Z"
   },
@@ -186,31 +258,45 @@
     "title": "Renault 12 Toros 1996",
     "description": "Motoru sağlam, kaportasında yaşına göre izler var. Kullanım izleri vardır, fotoğraflardan görebilirsiniz.",
     "categorySlug": "araba",
+    "subcategory": {
+      "slug": "klasik-arac",
+      "name": "Klasik Araç"
+    },
     "brandSlug": "renault",
     "price": 215000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "orta",
     "city": "Kayseri",
+    "district": "Melikgazi",
     "images": [
-      "/images/urunler/sedan-kirmizi.svg"
+      "/images/urunler/renault-toros.webp"
     ],
     "variants": [],
     "sellerId": "s11",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-27T11:00:00.000Z"
   },
   {
-    "id": 11,
-    "slug": "iphone-16-pro-max-11",
+    "id": 101,
+    "slug": "iphone-16-pro-max-101",
     "title": "iPhone 16 Pro Max",
     "description": "Pil sağlığı yüzde 98, kutusu ve faturası duruyor. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "cep-telefonu",
+      "name": "Cep Telefonu"
+    },
     "brandSlug": "apple",
     "price": 78500,
     "oldPrice": 84000,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İstanbul",
+    "district": "Şişli",
     "images": [
       "/images/urunler/iphone-16-pro-max.webp"
     ],
@@ -239,20 +325,28 @@
     ],
     "sellerId": "s6",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": true,
     "createdAt": "2026-12-24T02:00:00.000Z"
   },
   {
-    "id": 12,
-    "slug": "samsung-galaxy-s25-fe-12",
+    "id": 102,
+    "slug": "samsung-galaxy-s25-fe-102",
     "title": "Samsung Galaxy S25 FE",
     "description": "Faturası mevcut, hiçbir sıkıntısı yok. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "cep-telefonu",
+      "name": "Cep Telefonu"
+    },
     "brandSlug": "samsung",
     "price": 30500,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Yalova",
+    "district": "Merkez",
     "images": [
       "/images/urunler/s25-fe-1.webp",
       "/images/urunler/s25-fe-2.webp",
@@ -305,22 +399,30 @@
     ],
     "sellerId": "s1",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": true,
     "createdAt": "2026-12-08T15:00:00.000Z"
   },
   {
-    "id": 13,
-    "slug": "iphone-13-13",
+    "id": 103,
+    "slug": "iphone-13-103",
     "title": "iPhone 13",
     "description": "Pil sağlığı yüzde 86, ekranında çizik yok. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "cep-telefonu",
+      "name": "Cep Telefonu"
+    },
     "brandSlug": "apple",
     "price": 27900,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Keçiören",
     "images": [
-      "/images/urunler/telefon-mavi.svg"
+      "/images/urunler/iphone-13.webp"
     ],
     "variants": [
       {
@@ -347,42 +449,58 @@
     ],
     "sellerId": "s8",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-23T04:00:00.000Z"
   },
   {
-    "id": 14,
-    "slug": "iphone-11-14",
+    "id": 104,
+    "slug": "iphone-11-104",
     "title": "iPhone 11",
     "description": "Arka camında ince bir çizik var, her şeyi çalışıyor. Kullanım izleri vardır, fotoğraflardan görebilirsiniz.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "cep-telefonu",
+      "name": "Cep Telefonu"
+    },
     "brandSlug": "apple",
     "price": 15750,
     "oldPrice": 17000,
+    "stock": 1,
     "condition": "orta",
     "city": "Adana",
+    "district": "Seyhan",
     "images": [
-      "/images/urunler/telefon-siyah.svg"
+      "/images/urunler/iphone-11.webp"
     ],
     "variants": [],
     "sellerId": "s3",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-20T02:00:00.000Z"
   },
   {
-    "id": 15,
-    "slug": "samsung-galaxy-a55-15",
+    "id": 105,
+    "slug": "samsung-galaxy-a55-105",
     "title": "Samsung Galaxy A55",
     "description": "Kılıf ve ekran koruyucuyla kullanıldı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "cep-telefonu",
+      "name": "Cep Telefonu"
+    },
     "brandSlug": "samsung",
     "price": 16200,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "İzmir",
+    "district": "Karşıyaka",
     "images": [
-      "/images/urunler/telefon-mor.svg"
+      "/images/urunler/galaxy-a55.webp"
     ],
     "variants": [
       {
@@ -409,42 +527,58 @@
     ],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-04T15:00:00.000Z"
   },
   {
-    "id": 16,
-    "slug": "samsung-galaxy-z-flip-16",
+    "id": 106,
+    "slug": "samsung-galaxy-z-flip-106",
     "title": "Samsung Galaxy Z Flip",
     "description": "Menteşesi sağlam, iç ekranı kusursuz. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "cep-telefonu",
+      "name": "Cep Telefonu"
+    },
     "brandSlug": "samsung",
     "price": 24500,
     "oldPrice": 28000,
+    "stock": 1,
     "condition": "iyi",
     "city": "Bursa",
+    "district": "Nilüfer",
     "images": [
-      "/images/urunler/telefon-mor.svg"
+      "/images/urunler/galaxy-z-flip.webp"
     ],
     "variants": [],
     "sellerId": "s5",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-19T04:00:00.000Z"
   },
   {
-    "id": 17,
-    "slug": "xiaomi-redmi-note-14-17",
+    "id": 107,
+    "slug": "xiaomi-redmi-note-14-107",
     "title": "Xiaomi Redmi Note 14",
     "description": "Hediye geldi, kullanılmadı. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "cep-telefonu",
+      "name": "Cep Telefonu"
+    },
     "brandSlug": "xiaomi",
     "price": 11900,
     "oldPrice": null,
+    "stock": 5,
     "condition": "sifir",
     "city": "Gaziantep",
+    "district": "Şehitkamil",
     "images": [
-      "/images/urunler/telefon-siyah.svg"
+      "/images/urunler/redmi-note-14.webp"
     ],
     "variants": [
       {
@@ -492,80 +626,112 @@
     ],
     "sellerId": "s12",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-15T19:00:00.000Z"
   },
   {
-    "id": 18,
-    "slug": "xiaomi-14t-pro-18",
+    "id": 108,
+    "slug": "xiaomi-14t-pro-108",
     "title": "Xiaomi 14T Pro",
     "description": "Üç aylık, 120W şarj aletiyle birlikte. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "cep-telefonu",
+      "name": "Cep Telefonu"
+    },
     "brandSlug": "xiaomi",
     "price": 26750,
     "oldPrice": 29500,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İstanbul",
+    "district": "Üsküdar",
     "images": [
-      "/images/urunler/telefon-mavi.svg"
+      "/images/urunler/xiaomi-14t-pro.webp"
     ],
     "variants": [],
     "sellerId": "s7",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-30T08:00:00.000Z"
   },
   {
-    "id": 19,
-    "slug": "iphone-seffaf-kilif-19",
+    "id": 109,
+    "slug": "iphone-seffaf-kilif-109",
     "title": "iPhone Şeffaf Kılıf",
     "description": "MagSafe uyumlu, farklı modeller için de var. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "kilif-koruyucu",
+      "name": "Kılıf & Koruyucu"
+    },
     "brandSlug": "apple",
     "price": 450,
     "oldPrice": 600,
+    "stock": 5,
     "condition": "sifir",
     "city": "Mersin",
+    "district": "Mezitli",
     "images": [
-      "/images/urunler/kilif.svg"
+      "/images/urunler/iphone-kilif.webp"
     ],
     "variants": [],
     "sellerId": "s2",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-14T21:00:00.000Z"
   },
   {
-    "id": 20,
-    "slug": "samsung-45w-hizli-sarj-aleti-20",
+    "id": 110,
+    "slug": "samsung-45w-hizli-sarj-aleti-110",
     "title": "Samsung 45W Hızlı Şarj Aleti",
     "description": "Orijinal, kablosu dahil. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "telefon",
+    "subcategory": {
+      "slug": "sarj-kablo",
+      "name": "Şarj & Kablo"
+    },
     "brandSlug": "samsung",
     "price": 690,
     "oldPrice": null,
+    "stock": 5,
     "condition": "sifir",
     "city": "Denizli",
+    "district": "Pamukkale",
     "images": [
-      "/images/urunler/sarj.svg"
+      "/images/urunler/samsung-sarj.webp"
     ],
     "variants": [],
     "sellerId": "s9",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-11T12:00:00.000Z"
   },
   {
-    "id": 21,
-    "slug": "asus-rog-strix-g16-21",
+    "id": 201,
+    "slug": "asus-rog-strix-g16-201",
     "title": "Asus ROG Strix G16",
     "description": "RTX ekran kartlı, bütün oyunları rahat açıyor. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "bilgisayar-tablet",
+      "name": "Bilgisayar & Tablet"
+    },
     "brandSlug": "asus",
     "price": 80000,
     "oldPrice": 88000,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Ankara",
+    "district": "Çankaya",
     "images": [
       "/images/urunler/asus-rog-1.webp",
       "/images/urunler/asus-rog-2.webp"
@@ -588,20 +754,28 @@
     ],
     "sellerId": "s4",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": true,
     "createdAt": "2026-11-26T08:00:00.000Z"
   },
   {
-    "id": 22,
-    "slug": "macbook-pro-16-22",
+    "id": 202,
+    "slug": "macbook-pro-16-202",
     "title": "MacBook Pro 16\"",
     "description": "Yazılımcıdan, pil döngüsü 210. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "bilgisayar-tablet",
+      "name": "Bilgisayar & Tablet"
+    },
     "brandSlug": "apple",
     "price": 62500,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "İstanbul",
+    "district": "Üsküdar",
     "images": [
       "/images/urunler/macbook-pro.webp"
     ],
@@ -623,42 +797,58 @@
     ],
     "sellerId": "s11",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-22T23:00:00.000Z"
   },
   {
-    "id": 23,
-    "slug": "playstation-5-pro-23",
+    "id": 203,
+    "slug": "playstation-5-pro-203",
     "title": "PlayStation 5 Pro",
     "description": "Tek kolla satılık, yanında iki oyun hediye. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "oyun-konsol",
+      "name": "Oyun & Konsol"
+    },
     "brandSlug": "sony",
     "price": 41900,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Kocaeli",
+    "district": "Gebze",
     "images": [
       "/images/urunler/ps5.webp"
     ],
     "variants": [],
     "sellerId": "s6",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": true,
     "createdAt": "2026-12-07T12:00:00.000Z"
   },
   {
-    "id": 24,
-    "slug": "sony-wh-1000xm5-kulaklik-24",
+    "id": 204,
+    "slug": "sony-wh-1000xm5-kulaklik-204",
     "title": "Sony WH-1000XM5 Kulaklık",
     "description": "Gürültü engelleme harika, çantası duruyor. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "ses-sistemleri",
+      "name": "Ses Sistemleri"
+    },
     "brandSlug": "sony",
     "price": 9800,
     "oldPrice": 11500,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İzmir",
+    "district": "Karşıyaka",
     "images": [
-      "/images/urunler/kulaklik.svg"
+      "/images/urunler/sony-kulaklik.webp"
     ],
     "variants": [
       {
@@ -685,62 +875,86 @@
     ],
     "sellerId": "s1",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-22T01:00:00.000Z"
   },
   {
-    "id": 25,
-    "slug": "lg-55-oled-televizyon-25",
+    "id": 205,
+    "slug": "lg-55-oled-televizyon-205",
     "title": "LG 55\" OLED Televizyon",
     "description": "Taşınma nedeniyle satılık, duvar aparatı dahil. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "televizyon-monitor",
+      "name": "Televizyon & Monitör"
+    },
     "brandSlug": "lg",
     "price": 38500,
     "oldPrice": 43000,
+    "stock": 1,
     "condition": "iyi",
     "city": "Antalya",
+    "district": "Konyaaltı",
     "images": [
-      "/images/urunler/televizyon.svg"
+      "/images/urunler/lg-oled-tv.webp"
     ],
     "variants": [],
     "sellerId": "s8",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-18T16:00:00.000Z"
   },
   {
-    "id": 26,
-    "slug": "canon-eos-250d-fotograf-makinesi-26",
+    "id": 206,
+    "slug": "canon-eos-250d-fotograf-makinesi-206",
     "title": "Canon EOS 250D Fotoğraf Makinesi",
     "description": "18-55 lens, çanta ve 64 GB kartla birlikte. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "fotograf-kamera",
+      "name": "Fotoğraf & Kamera"
+    },
     "brandSlug": "canon",
     "price": 21400,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Eskişehir",
+    "district": "Odunpazarı",
     "images": [
-      "/images/urunler/fotograf-makinesi.svg"
+      "/images/urunler/canon-250d.webp"
     ],
     "variants": [],
     "sellerId": "s3",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-03T05:00:00.000Z"
   },
   {
-    "id": 27,
-    "slug": "jbl-charge-5-hoparlor-27",
+    "id": 207,
+    "slug": "jbl-charge-5-hoparlor-207",
     "title": "JBL Charge 5 Hoparlör",
     "description": "Suya dayanıklı, pili bütün gün gidiyor. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "ses-sistemleri",
+      "name": "Ses Sistemleri"
+    },
     "brandSlug": "jbl",
     "price": 4650,
     "oldPrice": 5200,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Samsun",
+    "district": "İlkadım",
     "images": [
-      "/images/urunler/hoparlor.svg"
+      "/images/urunler/jbl-hoparlor.webp"
     ],
     "variants": [
       {
@@ -767,160 +981,224 @@
     ],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-17T18:00:00.000Z"
   },
   {
-    "id": 28,
-    "slug": "samsung-galaxy-tab-s9-28",
+    "id": 208,
+    "slug": "samsung-galaxy-tab-s9-208",
     "title": "Samsung Galaxy Tab S9",
     "description": "Kalemi içinde, not almak için birebir. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "bilgisayar-tablet",
+      "name": "Bilgisayar & Tablet"
+    },
     "brandSlug": "samsung",
     "price": 19800,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Trabzon",
+    "district": "Ortahisar",
     "images": [
-      "/images/urunler/tablet.svg"
+      "/images/urunler/galaxy-tab-s9.webp"
     ],
     "variants": [],
     "sellerId": "s5",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-14T16:00:00.000Z"
   },
   {
-    "id": 29,
-    "slug": "lg-27-oyuncu-monitoru-29",
+    "id": 209,
+    "slug": "lg-27-oyuncu-monitoru-209",
     "title": "LG 27\" Oyuncu Monitörü",
     "description": "165 Hz, ölü pikseli yok. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "televizyon-monitor",
+      "name": "Televizyon & Monitör"
+    },
     "brandSlug": "lg",
     "price": 8900,
     "oldPrice": 9900,
+    "stock": 1,
     "condition": "iyi",
     "city": "Bursa",
+    "district": "Osmangazi",
     "images": [
-      "/images/urunler/monitor.svg"
+      "/images/urunler/lg-monitor.webp"
     ],
     "variants": [],
     "sellerId": "s12",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-29T05:00:00.000Z"
   },
   {
-    "id": 30,
-    "slug": "sony-dualsense-oyun-kolu-30",
+    "id": 210,
+    "slug": "sony-dualsense-oyun-kolu-210",
     "title": "Sony DualSense Oyun Kolu",
     "description": "Analoglarında kayma yok. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "elektronik",
+    "subcategory": {
+      "slug": "oyun-konsol",
+      "name": "Oyun & Konsol"
+    },
     "brandSlug": "sony",
     "price": 2350,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Çankaya",
     "images": [
-      "/images/urunler/oyun-kolu.svg"
+      "/images/urunler/sony-dualsense.webp"
     ],
     "variants": [],
     "sellerId": "s7",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-13T18:00:00.000Z"
   },
   {
-    "id": 31,
-    "slug": "l-koltuk-takimi-31",
+    "id": 301,
+    "slug": "l-koltuk-takimi-301",
     "title": "L Koltuk Takımı",
     "description": "Kılıfları yıkanabiliyor, evcil hayvansız evden. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "mobilya",
+      "name": "Mobilya"
+    },
     "brandSlug": "diger",
     "price": 8000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Yalova",
+    "district": "Çınarcık",
     "images": [
       "/images/urunler/l-koltuk.webp"
     ],
     "variants": [],
     "sellerId": "s2",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": true,
     "createdAt": "2026-12-10T09:00:00.000Z"
   },
   {
-    "id": 32,
-    "slug": "modern-salon-takimi-32",
+    "id": 302,
+    "slug": "modern-salon-takimi-302",
     "title": "Modern Salon Takımı",
     "description": "İkili, üçlü ve berjer; sehpası dahil. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "mobilya",
+      "name": "Mobilya"
+    },
     "brandSlug": "diger",
     "price": 46500,
     "oldPrice": 52000,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İstanbul",
+    "district": "Kadıköy",
     "images": [
       "/images/urunler/salon-1.webp"
     ],
     "variants": [],
     "sellerId": "s9",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-24T22:00:00.000Z"
   },
   {
-    "id": 33,
-    "slug": "iskandinav-oturma-grubu-33",
+    "id": 303,
+    "slug": "iskandinav-oturma-grubu-303",
     "title": "İskandinav Oturma Grubu",
     "description": "Ahşap ayaklı, minderleri yeni yıkandı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "mobilya",
+      "name": "Mobilya"
+    },
     "brandSlug": "ikea",
     "price": 27500,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "İzmir",
+    "district": "Karşıyaka",
     "images": [
       "/images/urunler/salon-2.webp"
     ],
     "variants": [],
     "sellerId": "s4",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-21T13:00:00.000Z"
   },
   {
-    "id": 34,
-    "slug": "arcelik-hamur-yogurma-makinesi-34",
+    "id": 304,
+    "slug": "arcelik-hamur-yogurma-makinesi-304",
     "title": "Arçelik Hamur Yoğurma Makinesi",
     "description": "İki kez kullanıldı, bütün uçları duruyor. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "kucuk-ev-aletleri",
+      "name": "Küçük Ev Aletleri"
+    },
     "brandSlug": "arcelik",
     "price": 5400,
     "oldPrice": 6300,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Konya",
+    "district": "Selçuklu",
     "images": [
       "/images/urunler/hamur-makinesi.webp"
     ],
     "variants": [],
     "sellerId": "s11",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-06T02:00:00.000Z"
   },
   {
-    "id": 35,
-    "slug": "philips-sac-kurutma-makinesi-35",
+    "id": 305,
+    "slug": "philips-sac-kurutma-makinesi-305",
     "title": "Philips Saç Kurutma Makinesi",
     "description": "Üç ısı kademeli, difüzörüyle birlikte. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "kisisel-bakim",
+      "name": "Kişisel Bakım"
+    },
     "brandSlug": "philips",
     "price": 1150,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Ankara",
+    "district": "Yenimahalle",
     "images": [
       "/images/urunler/fon-1.webp",
       "/images/urunler/fon-2.webp"
@@ -928,242 +1206,338 @@
     "variants": [],
     "sellerId": "s6",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-20T22:00:00.000Z"
   },
   {
-    "id": 36,
-    "slug": "ikea-calisma-masasi-36",
+    "id": 306,
+    "slug": "ikea-calisma-masasi-306",
     "title": "IKEA Çalışma Masası",
     "description": "Öğrenci evinden, 120x60 cm, sökülüp verilir. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "mobilya",
+      "name": "Mobilya"
+    },
     "brandSlug": "ikea",
     "price": 2900,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Eskişehir",
+    "district": "Odunpazarı",
     "images": [
-      "/images/urunler/masa.svg"
+      "/images/urunler/ikea-masa.webp"
     ],
     "variants": [],
     "sellerId": "s1",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-17T13:00:00.000Z"
   },
   {
-    "id": 37,
-    "slug": "dyson-v11-kablosuz-supurge-37",
+    "id": 307,
+    "slug": "dyson-v11-kablosuz-supurge-307",
     "title": "Dyson V11 Kablosuz Süpürge",
     "description": "Filtresi yeni değişti, dört başlığı var. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "kucuk-ev-aletleri",
+      "name": "Küçük Ev Aletleri"
+    },
     "brandSlug": "dyson",
     "price": 14900,
     "oldPrice": 17500,
+    "stock": 1,
     "condition": "iyi",
     "city": "Bursa",
+    "district": "Osmangazi",
     "images": [
-      "/images/urunler/supurge.svg"
+      "/images/urunler/dyson-supurge.webp"
     ],
     "variants": [],
     "sellerId": "s8",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-02T02:00:00.000Z"
   },
   {
-    "id": 38,
-    "slug": "arcelik-no-frost-buzdolabi-38",
+    "id": 308,
+    "slug": "arcelik-no-frost-buzdolabi-308",
     "title": "Arçelik No-Frost Buzdolabı",
     "description": "A sınıfı, asansörlü binadan teslim. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "beyaz-esya",
+      "name": "Beyaz Eşya"
+    },
     "brandSlug": "arcelik",
     "price": 13500,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Adana",
+    "district": "Seyhan",
     "images": [
-      "/images/urunler/buzdolabi.svg"
+      "/images/urunler/arcelik-buzdolabi.webp"
     ],
     "variants": [],
     "sellerId": "s3",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-16T15:00:00.000Z"
   },
   {
-    "id": 39,
-    "slug": "philips-espresso-makinesi-39",
+    "id": 309,
+    "slug": "philips-espresso-makinesi-309",
     "title": "Philips Espresso Makinesi",
     "description": "Kireç temizliği yapıldı, sütlü içecek de yapıyor. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "kucuk-ev-aletleri",
+      "name": "Küçük Ev Aletleri"
+    },
     "brandSlug": "philips",
     "price": 11200,
     "oldPrice": 12900,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Muğla",
+    "district": "Fethiye",
     "images": [
-      "/images/urunler/kahve-makinesi.svg"
+      "/images/urunler/philips-espresso.webp"
     ],
     "variants": [],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-13T06:00:00.000Z"
   },
   {
-    "id": 40,
-    "slug": "ikea-lambader-40",
+    "id": 310,
+    "slug": "ikea-lambader-310",
     "title": "IKEA Lambader",
     "description": "Ampulü üzerinde, 160 cm boyunda. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "ev-yasam",
+    "subcategory": {
+      "slug": "aydinlatma",
+      "name": "Aydınlatma"
+    },
     "brandSlug": "ikea",
     "price": 780,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Kocaeli",
+    "district": "İzmit",
     "images": [
-      "/images/urunler/lambader.svg"
+      "/images/urunler/ikea-lambader.webp"
     ],
     "variants": [],
     "sellerId": "s5",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-27T19:00:00.000Z"
   },
   {
-    "id": 41,
-    "slug": "honda-pcx-125-2023-41",
+    "id": 401,
+    "slug": "honda-pcx-125-2023-401",
     "title": "Honda PCX 125 2023",
     "description": "6.200 km, arka çanta ve koruma demiri takılı. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "scooter",
+      "name": "Scooter"
+    },
     "brandSlug": "honda",
     "price": 148000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İzmir",
+    "district": "Konak",
     "images": [
-      "/images/urunler/scooter-gri.svg"
+      "/images/urunler/honda-pcx.webp"
     ],
     "variants": [],
     "sellerId": "s12",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-24T10:00:00.000Z"
   },
   {
-    "id": 42,
-    "slug": "yamaha-mt-07-2021-42",
+    "id": 402,
+    "slug": "yamaha-mt-07-2021-402",
     "title": "Yamaha MT-07 2021",
     "description": "Düşmesi yok, lastikleri yeni. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "yol-arazi-motoru",
+      "name": "Yol & Arazi Motoru"
+    },
     "brandSlug": "yamaha",
     "price": 425000,
     "oldPrice": 445000,
+    "stock": 1,
     "condition": "iyi",
     "city": "İstanbul",
+    "district": "Üsküdar",
     "images": [
-      "/images/urunler/motor-naked.svg"
+      "/images/urunler/yamaha-mt-07.webp"
     ],
     "variants": [],
     "sellerId": "s7",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-09T06:00:00.000Z"
   },
   {
-    "id": 43,
-    "slug": "vespa-primavera-150-43",
+    "id": 403,
+    "slug": "vespa-primavera-150-403",
     "title": "Vespa Primavera 150",
     "description": "Hafta sonu kullanıldı, kapalı garajda duruyor. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "scooter",
+      "name": "Scooter"
+    },
     "brandSlug": "vespa",
     "price": 239000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Antalya",
+    "district": "Konyaaltı",
     "images": [
-      "/images/urunler/scooter-mint.svg"
+      "/images/urunler/vespa-primavera.webp"
     ],
     "variants": [],
     "sellerId": "s2",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-23T19:00:00.000Z"
   },
   {
-    "id": 44,
-    "slug": "honda-cb650r-44",
+    "id": 404,
+    "slug": "honda-cb650r-404",
     "title": "Honda CB650R",
     "description": "Quickshifter var, bakımı yeni yapıldı. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "yol-arazi-motoru",
+      "name": "Yol & Arazi Motoru"
+    },
     "brandSlug": "honda",
     "price": 468000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Ankara",
+    "district": "Yenimahalle",
     "images": [
-      "/images/urunler/motor-kirmizi.svg"
+      "/images/urunler/honda-cb650r.webp"
     ],
     "variants": [],
     "sellerId": "s9",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-20T10:00:00.000Z"
   },
   {
-    "id": 45,
-    "slug": "yamaha-nmax-155-2022-45",
+    "id": 405,
+    "slug": "yamaha-nmax-155-2022-405",
     "title": "Yamaha NMAX 155 2022",
     "description": "Kuryelikte kullanılmadı, tek sahibinden. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "scooter",
+      "name": "Scooter"
+    },
     "brandSlug": "yamaha",
     "price": 162500,
     "oldPrice": 170000,
+    "stock": 1,
     "condition": "iyi",
     "city": "Mersin",
+    "district": "Mezitli",
     "images": [
-      "/images/urunler/scooter-mavi.svg"
+      "/images/urunler/yamaha-nmax.webp"
     ],
     "variants": [],
     "sellerId": "s4",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-04T23:00:00.000Z"
   },
   {
-    "id": 46,
-    "slug": "yamaha-wr250f-cross-46",
+    "id": 406,
+    "slug": "yamaha-wr250f-cross-406",
     "title": "Yamaha WR250F Cross",
     "description": "Arazi motorudur, plakası yoktur. Kullanım izleri vardır, fotoğraflardan görebilirsiniz.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "yol-arazi-motoru",
+      "name": "Yol & Arazi Motoru"
+    },
     "brandSlug": "yamaha",
     "price": 298000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "orta",
     "city": "Denizli",
+    "district": "Pamukkale",
     "images": [
-      "/images/urunler/motor-cross.svg"
+      "/images/urunler/yamaha-wr250f.webp"
     ],
     "variants": [],
     "sellerId": "s11",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-19T12:00:00.000Z"
   },
   {
-    "id": 47,
-    "slug": "kapali-motosiklet-kaski-47",
+    "id": 407,
+    "slug": "kapali-motosiklet-kaski-407",
     "title": "Kapalı Motosiklet Kaskı",
     "description": "Güneş vizörlü, hiç darbe almadı. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "kask-ekipman",
+      "name": "Kask & Ekipman"
+    },
     "brandSlug": "diger",
     "price": 3200,
     "oldPrice": 3900,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Bursa",
+    "district": "Osmangazi",
     "images": [
-      "/images/urunler/kask.svg"
+      "/images/urunler/motosiklet-kaski.webp"
     ],
     "variants": [
       {
@@ -1197,22 +1571,30 @@
     ],
     "sellerId": "s6",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-16T03:00:00.000Z"
   },
   {
-    "id": 48,
-    "slug": "yazlik-motosiklet-eldiveni-48",
+    "id": 408,
+    "slug": "yazlik-motosiklet-eldiveni-408",
     "title": "Yazlık Motosiklet Eldiveni",
     "description": "Dokunmatik ekran uyumlu, etiketi üzerinde. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "kask-ekipman",
+      "name": "Kask & Ekipman"
+    },
     "brandSlug": "diger",
     "price": 850,
     "oldPrice": null,
+    "stock": 5,
     "condition": "sifir",
     "city": "İzmir",
+    "district": "Karşıyaka",
     "images": [
-      "/images/urunler/eldiven.svg"
+      "/images/urunler/motosiklet-eldiveni.webp"
     ],
     "variants": [
       {
@@ -1246,42 +1628,58 @@
     ],
     "sellerId": "s1",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-30T16:00:00.000Z"
   },
   {
-    "id": 49,
-    "slug": "honda-activa-125-49",
+    "id": 409,
+    "slug": "honda-activa-125-409",
     "title": "Honda Activa 125",
     "description": "Az yakar, muayenesi yeni. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "scooter",
+      "name": "Scooter"
+    },
     "brandSlug": "honda",
     "price": 96000,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Gaziantep",
+    "district": "Şehitkamil",
     "images": [
-      "/images/urunler/scooter-kirmizi.svg"
+      "/images/urunler/honda-activa.webp"
     ],
     "variants": [],
     "sellerId": "s8",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-15T12:00:00.000Z"
   },
   {
-    "id": 50,
-    "slug": "motosiklet-montu-korumali-50",
+    "id": 410,
+    "slug": "motosiklet-montu-korumali-410",
     "title": "Motosiklet Montu Korumalı",
     "description": "Dirsek ve omuz korumaları içinde. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "motosiklet",
+    "subcategory": {
+      "slug": "kask-ekipman",
+      "name": "Kask & Ekipman"
+    },
     "brandSlug": "diger",
     "price": 4100,
     "oldPrice": 4800,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Yenimahalle",
     "images": [
-      "/images/urunler/ceket-siyah.svg"
+      "/images/urunler/motosiklet-montu.webp"
     ],
     "variants": [
       {
@@ -1315,22 +1713,30 @@
     ],
     "sellerId": "s3",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-12T03:00:00.000Z"
   },
   {
-    "id": 51,
-    "slug": "nike-air-force-1-51",
+    "id": 501,
+    "slug": "nike-air-force-1-501",
     "title": "Nike Air Force 1",
     "description": "İki kez giyildi, kutusuyla. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "ayakkabi",
+      "name": "Ayakkabı"
+    },
     "brandSlug": "nike",
     "price": 2650,
     "oldPrice": 3400,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İstanbul",
+    "district": "Şişli",
     "images": [
-      "/images/urunler/ayakkabi-beyaz.svg"
+      "/images/urunler/nike-af1.webp"
     ],
     "variants": [
       {
@@ -1364,22 +1770,30 @@
     ],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-26T16:00:00.000Z"
   },
   {
-    "id": 52,
-    "slug": "adidas-kosu-ayakkabisi-52",
+    "id": 502,
+    "slug": "adidas-kosu-ayakkabisi-502",
     "title": "Adidas Koşu Ayakkabısı",
     "description": "Tabanı hiç aşınmadı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "ayakkabi",
+      "name": "Ayakkabı"
+    },
     "brandSlug": "adidas",
     "price": 1900,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Keçiören",
     "images": [
-      "/images/urunler/ayakkabi-mavi.svg"
+      "/images/urunler/adidas-kosu.webp"
     ],
     "variants": [
       {
@@ -1413,22 +1827,30 @@
     ],
     "sellerId": "s5",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-23T07:00:00.000Z"
   },
   {
-    "id": 53,
-    "slug": "mavi-kot-ceket-53",
+    "id": 503,
+    "slug": "mavi-kot-ceket-503",
     "title": "Mavi Kot Ceket",
     "description": "Oversize kalıp, rengi solmadı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "giyim",
+      "name": "Giyim"
+    },
     "brandSlug": "mavi",
     "price": 890,
     "oldPrice": 1250,
+    "stock": 1,
     "condition": "iyi",
     "city": "İzmir",
+    "district": "Konak",
     "images": [
-      "/images/urunler/ceket-kot.svg"
+      "/images/urunler/kot-ceket.webp"
     ],
     "variants": [
       {
@@ -1462,22 +1884,30 @@
     ],
     "sellerId": "s12",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-07T20:00:00.000Z"
   },
   {
-    "id": 54,
-    "slug": "mavi-slim-fit-jean-54",
+    "id": 504,
+    "slug": "mavi-slim-fit-jean-504",
     "title": "Mavi Slim Fit Jean",
     "description": "Boyu kısaltılmadı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "giyim",
+      "name": "Giyim"
+    },
     "brandSlug": "mavi",
     "price": 650,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Bursa",
+    "district": "Nilüfer",
     "images": [
-      "/images/urunler/jean.svg"
+      "/images/urunler/mavi-jean.webp"
     ],
     "variants": [
       {
@@ -1511,22 +1941,30 @@
     ],
     "sellerId": "s7",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-22T09:00:00.000Z"
   },
   {
-    "id": 55,
-    "slug": "siyah-deri-ceket-55",
+    "id": 505,
+    "slug": "siyah-deri-ceket-505",
     "title": "Siyah Deri Ceket",
     "description": "Gerçek deri, astarı sağlam. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "giyim",
+      "name": "Giyim"
+    },
     "brandSlug": "diger",
     "price": 3800,
     "oldPrice": 4600,
+    "stock": 1,
     "condition": "iyi",
     "city": "İstanbul",
+    "district": "Şişli",
     "images": [
-      "/images/urunler/ceket-siyah.svg"
+      "/images/urunler/siyah-deri-ceket.webp"
     ],
     "variants": [
       {
@@ -1560,102 +1998,142 @@
     ],
     "sellerId": "s2",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-19T00:00:00.000Z"
   },
   {
-    "id": 56,
-    "slug": "casio-vintage-kol-saati-56",
+    "id": 506,
+    "slug": "casio-vintage-kol-saati-506",
     "title": "Casio Vintage Kol Saati",
     "description": "Pili yeni, kayışı çizilmemiş. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "saat-gozluk",
+      "name": "Saat & Gözlük"
+    },
     "brandSlug": "casio",
     "price": 1350,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Eskişehir",
+    "district": "Odunpazarı",
     "images": [
-      "/images/urunler/kol-saati.svg"
+      "/images/urunler/casio-saat.webp"
     ],
     "variants": [],
     "sellerId": "s9",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-03T20:00:00.000Z"
   },
   {
-    "id": 57,
-    "slug": "nike-spor-canta-57",
+    "id": 507,
+    "slug": "nike-spor-canta-507",
     "title": "Nike Spor Çanta",
     "description": "Ayakkabı bölmesi var. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "canta",
+      "name": "Çanta"
+    },
     "brandSlug": "nike",
     "price": 980,
     "oldPrice": 1200,
+    "stock": 1,
     "condition": "iyi",
     "city": "Kayseri",
+    "district": "Kocasinan",
     "images": [
-      "/images/urunler/canta-spor.svg"
+      "/images/urunler/spor-canta.webp"
     ],
     "variants": [],
     "sellerId": "s4",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-18T09:00:00.000Z"
   },
   {
-    "id": 58,
-    "slug": "deri-omuz-cantasi-58",
+    "id": 508,
+    "slug": "deri-omuz-cantasi-508",
     "title": "Deri Omuz Çantası",
     "description": "El yapımı, iç cebi fermuarlı. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "canta",
+      "name": "Çanta"
+    },
     "brandSlug": "diger",
     "price": 1450,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Antalya",
+    "district": "Muratpaşa",
     "images": [
-      "/images/urunler/canta-deri.svg"
+      "/images/urunler/deri-canta.webp"
     ],
     "variants": [],
     "sellerId": "s11",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-15T00:00:00.000Z"
   },
   {
-    "id": 59,
-    "slug": "polarize-gunes-gozlugu-59",
+    "id": 509,
+    "slug": "polarize-gunes-gozlugu-509",
     "title": "Polarize Güneş Gözlüğü",
     "description": "Kılıfı ve bezi yanında. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "saat-gozluk",
+      "name": "Saat & Gözlük"
+    },
     "brandSlug": "diger",
     "price": 720,
     "oldPrice": 950,
+    "stock": 5,
     "condition": "sifir",
     "city": "Muğla",
+    "district": "Fethiye",
     "images": [
-      "/images/urunler/gozluk.svg"
+      "/images/urunler/gunes-gozlugu.webp"
     ],
     "variants": [],
     "sellerId": "s6",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-29T13:00:00.000Z"
   },
   {
-    "id": 60,
-    "slug": "cicekli-yazlik-elbise-60",
+    "id": 510,
+    "slug": "cicekli-yazlik-elbise-510",
     "title": "Çiçekli Yazlık Elbise",
     "description": "Bir düğünde giyildi, kuru temizlemesi yapıldı. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "giyim-aksesuar",
+    "subcategory": {
+      "slug": "giyim",
+      "name": "Giyim"
+    },
     "brandSlug": "diger",
     "price": 540,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Adana",
+    "district": "Seyhan",
     "images": [
-      "/images/urunler/elbise.svg"
+      "/images/urunler/yazlik-elbise.webp"
     ],
     "variants": [
       {
@@ -1689,522 +2167,730 @@
     ],
     "sellerId": "s1",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-14T02:00:00.000Z"
   },
   {
-    "id": 61,
-    "slug": "travel-sistem-bebek-arabasi-61",
+    "id": 601,
+    "slug": "travel-sistem-bebek-arabasi-601",
     "title": "Travel Sistem Bebek Arabası",
     "description": "Ana kucağı dahil, tekerleri sessiz. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "bebek-arabasi",
+      "name": "Bebek Arabası"
+    },
     "brandSlug": "chicco",
     "price": 9750,
     "oldPrice": 11900,
+    "stock": 1,
     "condition": "iyi",
     "city": "İstanbul",
+    "district": "Beşiktaş",
     "images": [
       "/images/urunler/bebek-arabasi.webp"
     ],
     "variants": [],
     "sellerId": "s8",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": true,
     "createdAt": "2026-12-10T17:00:00.000Z"
   },
   {
-    "id": 62,
-    "slug": "chicco-mama-sandalyesi-62",
+    "id": 602,
+    "slug": "chicco-mama-sandalyesi-602",
     "title": "Chicco Mama Sandalyesi",
     "description": "Yüksekliği ayarlanıyor, katlanınca az yer kaplıyor. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "bebek-odasi",
+      "name": "Bebek Odası"
+    },
     "brandSlug": "chicco",
     "price": 3400,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Yenimahalle",
     "images": [
-      "/images/urunler/mama-sandalyesi.svg"
+      "/images/urunler/mama-sandalyesi.webp"
     ],
     "variants": [],
     "sellerId": "s3",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-25T06:00:00.000Z"
   },
   {
-    "id": 63,
-    "slug": "ahsap-anne-yani-besik-63",
+    "id": 603,
+    "slug": "ahsap-anne-yani-besik-603",
     "title": "Ahşap Anne Yanı Beşik",
     "description": "Altı ay kullanıldı, yatağı temiz. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "bebek-odasi",
+      "name": "Bebek Odası"
+    },
     "brandSlug": "chicco",
     "price": 4200,
     "oldPrice": 4900,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İzmir",
+    "district": "Karşıyaka",
     "images": [
-      "/images/urunler/besik.svg"
+      "/images/urunler/ahsap-besik.webp"
     ],
     "variants": [],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-22T04:00:00.000Z"
   },
   {
-    "id": 64,
-    "slug": "lego-buyuk-yaratici-kutu-64",
+    "id": 604,
+    "slug": "lego-buyuk-yaratici-kutu-604",
     "title": "LEGO Büyük Yaratıcı Kutu",
     "description": "790 parça, eksiği yok. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "oyuncak",
+      "name": "Oyuncak"
+    },
     "brandSlug": "lego",
     "price": 1650,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Bursa",
+    "district": "Nilüfer",
     "images": [
-      "/images/urunler/lego.svg"
+      "/images/urunler/lego-kutu.webp"
     ],
     "variants": [],
     "sellerId": "s5",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-06T17:00:00.000Z"
   },
   {
-    "id": 65,
-    "slug": "lego-yaris-arabasi-seti-65",
+    "id": 605,
+    "slug": "lego-yaris-arabasi-seti-605",
     "title": "LEGO Yarış Arabası Seti",
     "description": "Kapalı kutu, hediyelik. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "oyuncak",
+      "name": "Oyuncak"
+    },
     "brandSlug": "lego",
     "price": 2900,
     "oldPrice": 3500,
+    "stock": 5,
     "condition": "sifir",
     "city": "Kocaeli",
+    "district": "Gebze",
     "images": [
-      "/images/urunler/oyuncak-araba.svg"
+      "/images/urunler/lego-araba.webp"
     ],
     "variants": [],
     "sellerId": "s12",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-21T06:00:00.000Z"
   },
   {
-    "id": 66,
-    "slug": "kumandali-oyuncak-araba-66",
+    "id": 606,
+    "slug": "kumandali-oyuncak-araba-606",
     "title": "Kumandalı Oyuncak Araba",
     "description": "Şarj edilebilir pilli, iki hızlı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "oyuncak",
+      "name": "Oyuncak"
+    },
     "brandSlug": "diger",
     "price": 890,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Samsun",
+    "district": "Atakum",
     "images": [
-      "/images/urunler/oyuncak-araba.svg"
+      "/images/urunler/kumandali-araba.webp"
     ],
     "variants": [],
     "sellerId": "s7",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-17T21:00:00.000Z"
   },
   {
-    "id": 67,
-    "slug": "buyuk-boy-pelus-ayi-67",
+    "id": 607,
+    "slug": "buyuk-boy-pelus-ayi-607",
     "title": "Büyük Boy Peluş Ayı",
     "description": "90 cm, yıkandı ve paketlendi. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "oyuncak",
+      "name": "Oyuncak"
+    },
     "brandSlug": "diger",
     "price": 750,
     "oldPrice": 900,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Denizli",
+    "district": "Merkezefendi",
     "images": [
-      "/images/urunler/pelus-ayi.svg"
+      "/images/urunler/pelus-ayi.webp"
     ],
     "variants": [],
     "sellerId": "s2",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-02T10:00:00.000Z"
   },
   {
-    "id": 68,
-    "slug": "philips-bebek-telsizi-68",
+    "id": 608,
+    "slug": "philips-bebek-telsizi-608",
     "title": "Philips Bebek Telsizi",
     "description": "Kapsama alanı geniş, adaptörü var. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "bebek-odasi",
+      "name": "Bebek Odası"
+    },
     "brandSlug": "philips",
     "price": 1980,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Konya",
+    "district": "Selçuklu",
     "images": [
-      "/images/urunler/bebek-telsizi.svg"
+      "/images/urunler/bebek-telsizi.webp"
     ],
     "variants": [],
     "sellerId": "s9",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-16T23:00:00.000Z"
   },
   {
-    "id": 69,
-    "slug": "ahsap-yapboz-seti-69",
+    "id": 609,
+    "slug": "ahsap-yapboz-seti-609",
     "title": "Ahşap Yapboz Seti",
     "description": "Üç yaş ve üzeri, altı farklı resim. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "oyuncak",
+      "name": "Oyuncak"
+    },
     "brandSlug": "diger",
     "price": 320,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Eskişehir",
+    "district": "Tepebaşı",
     "images": [
-      "/images/urunler/yapboz.svg"
+      "/images/urunler/ahsap-yapboz.webp"
     ],
     "variants": [],
     "sellerId": "s4",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-13T14:00:00.000Z"
   },
   {
-    "id": 70,
-    "slug": "uc-tekerlekli-cocuk-bisikleti-70",
+    "id": 610,
+    "slug": "uc-tekerlekli-cocuk-bisikleti-610",
     "title": "Üç Tekerlekli Çocuk Bisikleti",
     "description": "Ebeveyn kontrol kolu var. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "anne-bebek-oyuncak",
+    "subcategory": {
+      "slug": "oyuncak",
+      "name": "Oyuncak"
+    },
     "brandSlug": "diger",
     "price": 1750,
     "oldPrice": 2100,
+    "stock": 1,
     "condition": "iyi",
     "city": "Trabzon",
+    "district": "Ortahisar",
     "images": [
-      "/images/urunler/cocuk-bisikleti.svg"
+      "/images/urunler/uc-tekerlekli-bisiklet.webp"
     ],
     "variants": [],
     "sellerId": "s11",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-28T10:00:00.000Z"
   },
   {
-    "id": 71,
-    "slug": "pirinc-borulu-gramofon-71",
+    "id": 701,
+    "slug": "pirinc-borulu-gramofon-701",
     "title": "Pirinç Borulu Gramofon",
     "description": "Çalışır durumda, üç taş plak hediye. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "muzik-radyo",
+      "name": "Müzik & Radyo"
+    },
     "brandSlug": "diger",
     "price": 18500,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "İstanbul",
+    "district": "Şişli",
     "images": [
-      "/images/urunler/gramofon.svg"
+      "/images/urunler/gramofon.webp"
     ],
     "variants": [],
     "sellerId": "s6",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-25T01:00:00.000Z"
   },
   {
-    "id": 72,
-    "slug": "1960-model-lambali-radyo-72",
+    "id": 702,
+    "slug": "1960-model-lambali-radyo-702",
     "title": "1960 Model Lambalı Radyo",
     "description": "Ses veriyor, ahşap kasası orijinal. Kullanım izleri vardır, fotoğraflardan görebilirsiniz.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "muzik-radyo",
+      "name": "Müzik & Radyo"
+    },
     "brandSlug": "philips",
     "price": 6200,
     "oldPrice": null,
+    "stock": 1,
     "condition": "orta",
     "city": "İzmir",
+    "district": "Karşıyaka",
     "images": [
-      "/images/urunler/radyo.svg"
+      "/images/urunler/lambali-radyo.webp"
     ],
     "variants": [],
     "sellerId": "s1",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-09T14:00:00.000Z"
   },
   {
-    "id": 73,
-    "slug": "sarkacli-duvar-saati-73",
+    "id": 703,
+    "slug": "sarkacli-duvar-saati-703",
     "title": "Sarkaçlı Duvar Saati",
     "description": "Yarım saatte bir çalıyor, bakımı yapıldı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "saat-dekor",
+      "name": "Saat & Dekor"
+    },
     "brandSlug": "diger",
     "price": 7400,
     "oldPrice": 8200,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Keçiören",
     "images": [
-      "/images/urunler/duvar-saati.svg"
+      "/images/urunler/duvar-saati.webp"
     ],
     "variants": [],
     "sellerId": "s8",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-24T03:00:00.000Z"
   },
   {
-    "id": 74,
-    "slug": "el-boyamasi-porselen-vazo-74",
+    "id": 704,
+    "slug": "el-boyamasi-porselen-vazo-704",
     "title": "El Boyaması Porselen Vazo",
     "description": "Çatlağı yok, altında imzası var. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "saat-dekor",
+      "name": "Saat & Dekor"
+    },
     "brandSlug": "diger",
     "price": 3900,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Kütahya",
+    "district": "Merkez",
     "images": [
-      "/images/urunler/vazo.svg"
+      "/images/urunler/porselen-vazo.webp"
     ],
     "variants": [],
     "sellerId": "s3",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-20T18:00:00.000Z"
   },
   {
-    "id": 75,
-    "slug": "mekanik-daktilo-75",
+    "id": 705,
+    "slug": "mekanik-daktilo-705",
     "title": "Mekanik Daktilo",
     "description": "Türkçe klavye, şeridi yeni. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "koleksiyon",
+      "name": "Koleksiyon"
+    },
     "brandSlug": "diger",
     "price": 4800,
     "oldPrice": 5500,
+    "stock": 1,
     "condition": "iyi",
     "city": "Bursa",
+    "district": "Osmangazi",
     "images": [
-      "/images/urunler/daktilo.svg"
+      "/images/urunler/mekanik-daktilo.webp"
     ],
     "variants": [],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-05T07:00:00.000Z"
   },
   {
-    "id": 76,
-    "slug": "koruklu-fotograf-makinesi-76",
+    "id": 706,
+    "slug": "koruklu-fotograf-makinesi-706",
     "title": "Körüklü Fotoğraf Makinesi",
     "description": "Dekor ya da koleksiyon için. Kullanım izleri vardır, fotoğraflardan görebilirsiniz.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "koleksiyon",
+      "name": "Koleksiyon"
+    },
     "brandSlug": "diger",
     "price": 5300,
     "oldPrice": null,
+    "stock": 1,
     "condition": "orta",
     "city": "Eskişehir",
+    "district": "Odunpazarı",
     "images": [
-      "/images/urunler/fotograf-makinesi.svg"
+      "/images/urunler/koruklu-makine.webp"
     ],
     "variants": [],
     "sellerId": "s5",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-19T20:00:00.000Z"
   },
   {
-    "id": 77,
-    "slug": "45-lik-plak-koleksiyonu-77",
+    "id": 707,
+    "slug": "45-lik-plak-koleksiyonu-707",
     "title": "45'lik Plak Koleksiyonu",
     "description": "35 adet Türkçe plak, kapakları tam. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "muzik-radyo",
+      "name": "Müzik & Radyo"
+    },
     "brandSlug": "diger",
     "price": 2600,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "İstanbul",
+    "district": "Beşiktaş",
     "images": [
-      "/images/urunler/plak.svg"
+      "/images/urunler/plak-koleksiyonu.webp"
     ],
     "variants": [],
     "sellerId": "s12",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-16T18:00:00.000Z"
   },
   {
-    "id": 78,
-    "slug": "bakir-cezve-takimi-78",
+    "id": 708,
+    "slug": "bakir-cezve-takimi-708",
     "title": "Bakır Cezve Takımı",
     "description": "El dövmesi, yeni kalaylandı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "eski-ev-esyasi",
+      "name": "Eski Ev Eşyası"
+    },
     "brandSlug": "diger",
     "price": 1900,
     "oldPrice": 2300,
+    "stock": 1,
     "condition": "iyi",
     "city": "Gaziantep",
+    "district": "Şahinbey",
     "images": [
-      "/images/urunler/cezve.svg"
+      "/images/urunler/bakir-cezve.webp"
     ],
     "variants": [],
     "sellerId": "s7",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-01T07:00:00.000Z"
   },
   {
-    "id": 79,
-    "slug": "eski-gaz-lambasi-79",
+    "id": 709,
+    "slug": "eski-gaz-lambasi-709",
     "title": "Eski Gaz Lambası",
     "description": "Camı orijinal, fitili değişti. Kullanım izleri vardır, fotoğraflardan görebilirsiniz.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "saat-dekor",
+      "name": "Saat & Dekor"
+    },
     "brandSlug": "diger",
     "price": 1350,
     "oldPrice": null,
+    "stock": 1,
     "condition": "orta",
     "city": "Kayseri",
+    "district": "Kocasinan",
     "images": [
-      "/images/urunler/gaz-lambasi.svg"
+      "/images/urunler/gaz-lambasi.webp"
     ],
     "variants": [],
     "sellerId": "s2",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-15T20:00:00.000Z"
   },
   {
-    "id": 80,
-    "slug": "osmanli-tarzi-sandik-80",
+    "id": 710,
+    "slug": "osmanli-tarzi-sandik-710",
     "title": "Osmanlı Tarzı Sandık",
     "description": "Ceviz ağacı, kilidi çalışıyor. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "antika",
+    "subcategory": {
+      "slug": "eski-ev-esyasi",
+      "name": "Eski Ev Eşyası"
+    },
     "brandSlug": "diger",
     "price": 9800,
     "oldPrice": 11000,
+    "stock": 1,
     "condition": "iyi",
     "city": "Konya",
+    "district": "Selçuklu",
     "images": [
-      "/images/urunler/sandik.svg"
+      "/images/urunler/osmanli-sandik.webp"
     ],
     "variants": [],
     "sellerId": "s9",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-12T11:00:00.000Z"
   },
   {
-    "id": 81,
-    "slug": "tirmalamali-kedi-evi-81",
+    "id": 801,
+    "slug": "tirmalamali-kedi-evi-801",
     "title": "Tırmalamalı Kedi Evi",
     "description": "Üç katlı, bizimki hiç ilgilenmedi. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "yuva-kafes",
+      "name": "Yuva & Kafes"
+    },
     "brandSlug": "diger",
     "price": 1850,
     "oldPrice": 2300,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İstanbul",
+    "district": "Beşiktaş",
     "images": [
-      "/images/urunler/kedi-evi.svg"
+      "/images/urunler/kedi-evi.webp"
     ],
     "variants": [],
     "sellerId": "s4",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-27T00:00:00.000Z"
   },
   {
-    "id": 82,
-    "slug": "60-litre-akvaryum-seti-82",
+    "id": 802,
+    "slug": "60-litre-akvaryum-seti-802",
     "title": "60 Litre Akvaryum Seti",
     "description": "Filtre, ısıtıcı ve aydınlatması var. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "akvaryum",
+      "name": "Akvaryum"
+    },
     "brandSlug": "diger",
     "price": 2700,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Keçiören",
     "images": [
-      "/images/urunler/akvaryum.svg"
+      "/images/urunler/akvaryum.webp"
     ],
     "variants": [],
     "sellerId": "s11",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-23T15:00:00.000Z"
   },
   {
-    "id": 83,
-    "slug": "royal-canin-kedi-mamasi-10-kg-83",
+    "id": 803,
+    "slug": "royal-canin-kedi-mamasi-10-kg-803",
     "title": "Royal Canin Kedi Maması 10 kg",
     "description": "Kapalı paket, son kullanma 2027. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "mama-mama-kabi",
+      "name": "Mama & Mama Kabı"
+    },
     "brandSlug": "royal-canin",
     "price": 2450,
     "oldPrice": 2800,
+    "stock": 5,
     "condition": "sifir",
     "city": "İzmir",
+    "district": "Konak",
     "images": [
-      "/images/urunler/mama-kedi.svg"
+      "/images/urunler/kedi-mamasi.webp"
     ],
     "variants": [],
     "sellerId": "s6",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-08T04:00:00.000Z"
   },
   {
-    "id": 84,
-    "slug": "royal-canin-kopek-mamasi-15-kg-84",
+    "id": 804,
+    "slug": "royal-canin-kopek-mamasi-15-kg-804",
     "title": "Royal Canin Köpek Maması 15 kg",
     "description": "Yanlış alındı, paketi açılmadı. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "mama-mama-kabi",
+      "name": "Mama & Mama Kabı"
+    },
     "brandSlug": "royal-canin",
     "price": 3300,
     "oldPrice": null,
+    "stock": 5,
     "condition": "sifir",
     "city": "Bursa",
+    "district": "Nilüfer",
     "images": [
-      "/images/urunler/mama-kopek.svg"
+      "/images/urunler/kopek-mamasi.webp"
     ],
     "variants": [],
     "sellerId": "s1",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-23T00:00:00.000Z"
   },
   {
-    "id": 85,
-    "slug": "kedi-tasima-cantasi-85",
+    "id": 805,
+    "slug": "kedi-tasima-cantasi-805",
     "title": "Kedi Taşıma Çantası",
     "description": "Uçak kabinine uygun boyutta. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "tasma-tasima",
+      "name": "Tasma & Taşıma"
+    },
     "brandSlug": "diger",
     "price": 690,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Antalya",
+    "district": "Konyaaltı",
     "images": [
-      "/images/urunler/tasima-cantasi.svg"
+      "/images/urunler/kedi-tasima.webp"
     ],
     "variants": [],
     "sellerId": "s8",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-19T15:00:00.000Z"
   },
   {
-    "id": 86,
-    "slug": "ayarlanabilir-kopek-tasmasi-86",
+    "id": 806,
+    "slug": "ayarlanabilir-kopek-tasmasi-806",
     "title": "Ayarlanabilir Köpek Tasması",
     "description": "Orta ve büyük ırklar için. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "tasma-tasima",
+      "name": "Tasma & Taşıma"
+    },
     "brandSlug": "diger",
     "price": 280,
     "oldPrice": 350,
+    "stock": 5,
     "condition": "sifir",
     "city": "Mersin",
+    "district": "Yenişehir",
     "images": [
-      "/images/urunler/tasma.svg"
+      "/images/urunler/kopek-tasmasi.webp"
     ],
     "variants": [
       {
@@ -2231,282 +2917,394 @@
     ],
     "sellerId": "s3",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-04T04:00:00.000Z"
   },
   {
-    "id": 87,
-    "slug": "ahsap-kopek-kulubesi-87",
+    "id": 807,
+    "slug": "ahsap-kopek-kulubesi-807",
     "title": "Ahşap Köpek Kulübesi",
     "description": "Su geçirmez çatılı, sökülebilir. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "yuva-kafes",
+      "name": "Yuva & Kafes"
+    },
     "brandSlug": "diger",
     "price": 3600,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Muğla",
+    "district": "Fethiye",
     "images": [
-      "/images/urunler/kulube.svg"
+      "/images/urunler/kopek-kulubesi.webp"
     ],
     "variants": [],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-18T17:00:00.000Z"
   },
   {
-    "id": 88,
-    "slug": "muhabbet-kusu-kafesi-88",
+    "id": 808,
+    "slug": "muhabbet-kusu-kafesi-808",
     "title": "Muhabbet Kuşu Kafesi",
     "description": "Yemlik ve salıncağı içinde. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "yuva-kafes",
+      "name": "Yuva & Kafes"
+    },
     "brandSlug": "diger",
     "price": 950,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Adana",
+    "district": "Seyhan",
     "images": [
-      "/images/urunler/kafes.svg"
+      "/images/urunler/kus-kafesi.webp"
     ],
     "variants": [],
     "sellerId": "s5",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-15T08:00:00.000Z"
   },
   {
-    "id": 89,
-    "slug": "otomatik-mama-kabi-89",
+    "id": 809,
+    "slug": "otomatik-mama-kabi-809",
     "title": "Otomatik Mama Kabı",
     "description": "Telefondan saat kuruluyor. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "mama-mama-kabi",
+      "name": "Mama & Mama Kabı"
+    },
     "brandSlug": "xiaomi",
     "price": 1990,
     "oldPrice": 2400,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Kocaeli",
+    "district": "Gebze",
     "images": [
-      "/images/urunler/mama-kabi.svg"
+      "/images/urunler/otomatik-mama-kabi.webp"
     ],
     "variants": [],
     "sellerId": "s12",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-29T21:00:00.000Z"
   },
   {
-    "id": 90,
-    "slug": "kedi-oyuncak-seti-90",
+    "id": 810,
+    "slug": "kedi-oyuncak-seti-810",
     "title": "Kedi Oyuncak Seti",
     "description": "Olta, top ve fareden oluşan 6 parça. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "pet-shop",
+    "subcategory": {
+      "slug": "evcil-oyuncagi",
+      "name": "Evcil Oyuncağı"
+    },
     "brandSlug": "diger",
     "price": 190,
     "oldPrice": null,
+    "stock": 5,
     "condition": "sifir",
     "city": "Samsun",
+    "district": "Atakum",
     "images": [
-      "/images/urunler/kedi-oyuncak.svg"
+      "/images/urunler/kedi-oyuncak.webp"
     ],
     "variants": [],
     "sellerId": "s7",
     "freeShipping": false,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-14T10:00:00.000Z"
   },
   {
-    "id": 91,
-    "slug": "bianchi-dag-bisikleti-91",
+    "id": 901,
+    "slug": "bianchi-dag-bisikleti-901",
     "title": "Bianchi Dağ Bisikleti",
     "description": "27.5 jant, 21 vites, zinciri yeni yağlandı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "bisiklet-kaykay",
+      "name": "Bisiklet & Kaykay"
+    },
     "brandSlug": "bianchi",
     "price": 5500,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Eskişehir",
+    "district": "Tepebaşı",
     "images": [
       "/images/urunler/bisiklet.webp"
     ],
     "variants": [],
     "sellerId": "s2",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": true,
     "createdAt": "2026-12-11T08:00:00.000Z"
   },
   {
-    "id": 92,
-    "slug": "bianchi-sehir-bisikleti-92",
+    "id": 902,
+    "slug": "bianchi-sehir-bisikleti-902",
     "title": "Bianchi Şehir Bisikleti",
     "description": "Sepetli, çamurluğu ve ışığı var. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "bisiklet-kaykay",
+      "name": "Bisiklet & Kaykay"
+    },
     "brandSlug": "bianchi",
     "price": 7200,
     "oldPrice": 8000,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "İzmir",
+    "district": "Konak",
     "images": [
-      "/images/urunler/sehir-bisikleti.svg"
+      "/images/urunler/bianchi-sehir.webp"
     ],
     "variants": [],
     "sellerId": "s9",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-11-25T21:00:00.000Z"
   },
   {
-    "id": 93,
-    "slug": "katlanir-kosu-bandi-93",
+    "id": 903,
+    "slug": "katlanir-kosu-bandi-903",
     "title": "Katlanır Koşu Bandı",
     "description": "110 kg taşıma, eğim ayarlı. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "fitness",
+      "name": "Fitness"
+    },
     "brandSlug": "diger",
     "price": 12800,
     "oldPrice": 14500,
+    "stock": 1,
     "condition": "iyi",
     "city": "Ankara",
+    "district": "Çankaya",
     "images": [
-      "/images/urunler/kosu-bandi.svg"
+      "/images/urunler/kosu-bandi.webp"
     ],
     "variants": [],
     "sellerId": "s4",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 6,
     "featured": false,
     "createdAt": "2026-12-22T12:00:00.000Z"
   },
   {
-    "id": 94,
-    "slug": "ayarlanabilir-dambil-seti-20-kg-94",
+    "id": 904,
+    "slug": "ayarlanabilir-dambil-seti-20-kg-904",
     "title": "Ayarlanabilir Dambıl Seti 20 kg",
     "description": "İki bar ve sekiz ağırlık. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "fitness",
+      "name": "Fitness"
+    },
     "brandSlug": "diger",
     "price": 2150,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Bursa",
+    "district": "Nilüfer",
     "images": [
-      "/images/urunler/dambil.svg"
+      "/images/urunler/dambil-seti.webp"
     ],
     "variants": [],
     "sellerId": "s11",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-07T01:00:00.000Z"
   },
   {
-    "id": 95,
-    "slug": "quechua-3-kisilik-kamp-cadiri-95",
+    "id": 905,
+    "slug": "quechua-3-kisilik-kamp-cadiri-905",
     "title": "Quechua 3 Kişilik Kamp Çadırı",
     "description": "İki dakikada kuruluyor, su almıyor. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "kamp-doga",
+      "name": "Kamp & Doğa"
+    },
     "brandSlug": "quechua",
     "price": 2890,
     "oldPrice": 3400,
+    "stock": 1,
     "condition": "iyi",
     "city": "Muğla",
+    "district": "Fethiye",
     "images": [
-      "/images/urunler/cadir.svg"
+      "/images/urunler/kamp-cadiri.webp"
     ],
     "variants": [],
     "sellerId": "s6",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-21T14:00:00.000Z"
   },
   {
-    "id": 96,
-    "slug": "quechua-50-litre-trekking-cantasi-96",
+    "id": 906,
+    "slug": "quechua-50-litre-trekking-cantasi-906",
     "title": "Quechua 50 Litre Trekking Çantası",
     "description": "Yağmurluğu cebinde. Çok az kullanıldı, gözle görülür izi yok.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "kamp-doga",
+      "name": "Kamp & Doğa"
+    },
     "brandSlug": "quechua",
     "price": 1650,
     "oldPrice": null,
+    "stock": 1,
     "condition": "yeni-gibi",
     "city": "Trabzon",
+    "district": "Ortahisar",
     "images": [
-      "/images/urunler/canta-sirt.svg"
+      "/images/urunler/trekking-cantasi.webp"
     ],
     "variants": [],
     "sellerId": "s1",
     "freeShipping": false,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-18T05:00:00.000Z"
   },
   {
-    "id": 97,
-    "slug": "adidas-futbol-topu-97",
+    "id": 907,
+    "slug": "adidas-futbol-topu-907",
     "title": "Adidas Futbol Topu",
     "description": "5 numara, halı saha için uygun. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "top-raket",
+      "name": "Top & Raket"
+    },
     "brandSlug": "adidas",
     "price": 790,
     "oldPrice": 990,
+    "stock": 5,
     "condition": "sifir",
     "city": "Samsun",
+    "district": "İlkadım",
     "images": [
-      "/images/urunler/futbol-topu.svg"
+      "/images/urunler/futbol-topu.webp"
     ],
     "variants": [],
     "sellerId": "s8",
     "freeShipping": true,
+    "payment": "guvenli",
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-12-02T18:00:00.000Z"
   },
   {
-    "id": 98,
-    "slug": "tenis-raketi-98",
+    "id": 908,
+    "slug": "tenis-raketi-908",
     "title": "Tenis Raketi",
     "description": "Kordajı yeni yapıldı, kılıfıyla. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "top-raket",
+      "name": "Top & Raket"
+    },
     "brandSlug": "diger",
     "price": 1450,
     "oldPrice": null,
+    "stock": 1,
     "condition": "iyi",
     "city": "Antalya",
+    "district": "Muratpaşa",
     "images": [
-      "/images/urunler/raket.svg"
+      "/images/urunler/tenis-raketi.webp"
     ],
     "variants": [],
     "sellerId": "s3",
     "freeShipping": true,
+    "payment": "kartla",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-11-17T14:00:00.000Z"
   },
   {
-    "id": 99,
-    "slug": "kaykay-99",
+    "id": 909,
+    "slug": "kaykay-909",
     "title": "Kaykay",
     "description": "Kanada akçaağacı, rulmanları temiz. Temiz kullanıldı, ufak kullanım izleri olabilir.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "bisiklet-kaykay",
+      "name": "Bisiklet & Kaykay"
+    },
     "brandSlug": "diger",
     "price": 1100,
     "oldPrice": 1350,
+    "stock": 1,
     "condition": "iyi",
     "city": "İstanbul",
+    "district": "Şişli",
     "images": [
-      "/images/urunler/kaykay.svg"
+      "/images/urunler/kaykay.webp"
     ],
     "variants": [],
     "sellerId": "s10",
     "freeShipping": false,
+    "payment": "guvenli",
+    "installments": 3,
     "featured": false,
     "createdAt": "2026-12-14T05:00:00.000Z"
   },
   {
-    "id": 100,
-    "slug": "pilates-mati-ve-bant-seti-100",
+    "id": 910,
+    "slug": "pilates-mati-ve-bant-seti-910",
     "title": "Pilates Matı ve Bant Seti",
     "description": "10 mm kalınlık, üç dirençli bant. Ürün sıfırdır, kutusu açılmamıştır.",
     "categorySlug": "spor-outdoor",
+    "subcategory": {
+      "slug": "fitness",
+      "name": "Fitness"
+    },
     "brandSlug": "diger",
     "price": 420,
     "oldPrice": null,
+    "stock": 5,
     "condition": "sifir",
     "city": "Denizli",
+    "district": "Pamukkale",
     "images": [
-      "/images/urunler/mat.svg"
+      "/images/urunler/pilates-mati.webp"
     ],
     "variants": [
       {
@@ -2533,6 +3331,8 @@
     ],
     "sellerId": "s5",
     "freeShipping": true,
+    "payment": null,
+    "installments": 0,
     "featured": false,
     "createdAt": "2026-11-28T18:00:00.000Z"
   }
