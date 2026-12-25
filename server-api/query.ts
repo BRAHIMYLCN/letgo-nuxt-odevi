@@ -83,9 +83,8 @@ function searchWords(p: Product): string[] {
  */
 export function matchesSearch(p: Product, q: string): boolean {
   const words = searchWords(p)
-  return normalize(q)
-    .split(/[^a-z0-9]+/)
-    .every((part) => words.some((w) => w.startsWith(part)))
+  const parts = normalize(q).split(/[^a-z0-9]+/).filter(Boolean)
+  return parts.length > 0 && parts.every((part) => words.some((w) => w.startsWith(part)))
 }
 
 export function filterProducts(items: Product[], f: ProductFilters & { q?: string }): Product[] {
