@@ -6,6 +6,7 @@
     <main id="icerik" class="container main" tabindex="-1"><slot /></main>
     <AppFooter />
     <MobileMenu />
+    <MiniCart />
     <ToastList />
   </div>
 </template>

@@ -47,7 +47,7 @@ usePageSeo({
       <ImageGallery class="gallery" :images="product.images" :title="product.title" />
       <div class="side">
         <ProductSummary class="box" :product="product" />
-        <SellerCard class="box" :seller="product.seller" />
+        <SellerCard id="satici" class="box anchor-box" :seller="product.seller" />
       </div>
       <section class="about box">
         <SectionTitle>Açıklama</SectionTitle>
@@ -103,6 +103,10 @@ usePageSeo({
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+}
+
+.anchor-box {
+  scroll-margin-top: 84px;
 }
 
 .description {

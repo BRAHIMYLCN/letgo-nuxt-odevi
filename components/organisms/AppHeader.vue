@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { ApiResponse } from '~/types'
 
-/** Yapışık üst satır: logo, arama, konum, favoriler. */
+/** Yapışık üst satır: logo, arama, konum, favoriler, sepet. */
 const catalog = useCatalogStore()
 const favorites = useFavoritesStore()
+const cart = useCartStore()
 const ui = useUiStore()
 const route = useRoute()
 const api = useApi()
@@ -79,6 +80,18 @@ const city = computed({
           {{ favorites.ids.length }}<span class="sr-only"> ilan</span>
         </span>
       </BaseButton>
+      <BaseButton
+        variant="primary"
+        class="cart"
+        :aria-label="cart.totalItems ? `Sepetim, ${cart.totalItems} ürün` : 'Sepetim'"
+        @click="ui.cartOpen = true"
+      >
+        <BaseIcon name="cart" :size="18" />
+        <span class="text">Sepetim</span>
+        <span v-if="cart.totalItems" class="count">
+          {{ cart.totalItems }}<span class="sr-only"> ürün</span>
+        </span>
+      </BaseButton>
     </div>
   </header>
 </template>
@@ -95,7 +108,7 @@ const city = computed({
 .top {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   height: 72px;
 }
 
@@ -105,12 +118,13 @@ const city = computed({
 
 .top .search-box {
   flex: 1;
+  min-width: 0;
 }
 
 .city {
   position: relative;
   flex: none;
-  width: 220px;
+  width: 210px;
 }
 
 .city > svg {
@@ -127,8 +141,10 @@ const city = computed({
   padding-left: 40px;
 }
 
-.top .favorites {
+.top .favorites,
+.top .cart {
   height: 44px;
+  padding-inline: 16px;
 }
 
 .count {
@@ -142,9 +158,14 @@ const city = computed({
   text-align: center;
 }
 
+.cart .count {
+  background: var(--surface);
+  color: var(--primary-dark);
+}
+
 @media (max-width: 1200px) {
   .city {
-    width: 170px;
+    width: 164px;
   }
 }
 
@@ -171,28 +192,54 @@ const city = computed({
   }
 }
 
+@media (max-width: 680px) {
+  .top .favorites,
+  .top .cart {
+    padding: 0 12px;
+  }
+
+  .favorites .text,
+  .cart .text {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
+  /* Dar ekranda favoriler mobil menüye taşınır; üstte menü, logo, konum ve sepet kalır */
+  .top {
+    gap: 6px;
+  }
+
+  .top .favorites {
+    display: none;
+  }
+
+  .top :deep(.logo) {
+    font-size: 28px;
+  }
+
   .city {
-    width: 136px;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: 164px;
   }
 
   .city :deep(.select) {
     height: 40px;
-    padding: 0 28px 0 36px;
+    padding: 0 26px 0 32px;
+    font-size: 13px;
   }
 
   .city > svg {
     top: 11px;
-    left: 12px;
+    left: 10px;
   }
 
-  .top .favorites {
+  .top .cart {
+    gap: 5px;
     height: 40px;
-    padding: 0 11px;
-  }
-
-  .favorites .text {
-    display: none;
+    padding: 0 10px;
   }
 }
 </style>

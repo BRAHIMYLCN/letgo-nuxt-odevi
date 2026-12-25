@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const catalog = useCatalogStore()
+const favorites = useFavoritesStore()
+const cart = useCartStore()
 const ui = useUiStore()
 const route = useRoute()
 
@@ -13,19 +15,26 @@ watch(
 const groups = computed(() =>
   [
     {
+      title: 'Kısayollar',
+      links: [
+        { label: 'Favorilerim', to: '/favoriler', count: favorites.ids.length },
+        { label: 'Sepetim', to: '/sepet', count: cart.totalItems },
+      ],
+    },
+    {
       title: 'Keşfet',
       links: [
-        { label: 'Ana sayfa', to: '/' },
-        { label: 'Tüm ilanlar', to: '/ara' },
+        { label: 'Ana sayfa', to: '/', count: 0 },
+        { label: 'Tüm ilanlar', to: '/ara', count: 0 },
       ],
     },
     {
       title: 'Kategoriler',
-      links: catalog.categories.map((c) => ({ label: c.name, to: `/kategori/${c.slug}` })),
+      links: catalog.categories.map((c) => ({ label: c.name, to: `/kategori/${c.slug}`, count: 0 })),
     },
     {
       title: 'Kampanyalar',
-      links: catalog.campaigns.map((c) => ({ label: c.title, to: `/kampanya/${c.slug}` })),
+      links: catalog.campaigns.map((c) => ({ label: c.title, to: `/kampanya/${c.slug}`, count: 0 })),
     },
   ].filter((group) => group.links.length),
 )
@@ -41,7 +50,8 @@ const groups = computed(() =>
         :to="link.to"
         @click="ui.menuOpen = false"
       >
-        {{ link.label }}
+        <span>{{ link.label }}</span>
+        <span v-if="link.count" class="count">{{ link.count }}</span>
       </NuxtLink>
     </nav>
   </SideDrawer>
@@ -54,6 +64,10 @@ const groups = computed(() =>
 }
 
 .group a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding: 10px;
   border-radius: var(--radius-small);
 }
@@ -67,5 +81,17 @@ const groups = computed(() =>
 .group .heading {
   padding: 0 10px 4px;
   color: var(--muted);
+}
+
+.count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
 }
 </style>

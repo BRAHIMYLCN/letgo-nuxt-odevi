@@ -19,8 +19,9 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    // Favoriler tarayıcıda saklanır, sunucunun gösterecek bir şeyi yoktur (CSR)
+    // Favoriler ve sepet tarayıcıda saklanır, sunucunun gösterecek bir şeyi yoktur (CSR)
     '/favoriler': { ssr: false },
+    '/sepet': { ssr: false },
   },
 
   nitro: {
