@@ -11,13 +11,7 @@ const locked = Object.keys(campaign.filter) as (keyof ProductFilters)[]
 const { query, request } = useProducts(campaign.filter)
 const { data, status, error, refresh } = await request
 
-useSeoMeta({
-  title: campaign.title,
-  description: campaign.subtitle,
-  ogTitle: campaign.title,
-  ogDescription: campaign.subtitle,
-  ogImage: campaign.image,
-})
+usePageSeo({ title: campaign.title, description: campaign.subtitle, image: campaign.image })
 </script>
 
 <template>

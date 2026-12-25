@@ -14,7 +14,7 @@ if (!brand.value) throw pageError(brandError.value?.statusCode)
 const name = brand.value.data.name
 const title = `${name} ilanları`
 const description = `İkinci el ${name} ürünleri: kategori, şehir ve fiyata göre filtrele.`
-useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
+usePageSeo({ title, description })
 </script>
 
 <template>

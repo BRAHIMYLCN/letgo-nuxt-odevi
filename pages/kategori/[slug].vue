@@ -10,7 +10,7 @@ const { data, status, error, refresh } = await request
 
 const title = `${category.name} ilanları`
 const description = `İkinci el ${category.name.toLocaleLowerCase('tr')} ilanları: şehir, fiyat, marka ve duruma göre filtrele.`
-useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogImage: category.image })
+usePageSeo({ title, description, image: category.image })
 </script>
 
 <template>
