@@ -45,28 +45,32 @@ export function useAuth() {
   const toast = useToast()
   const { $firebase } = useNuxtApp()
 
-  function waitForUserHydration(expectedUid: string): Promise<void> {
-    if (auth.user?.uid === expectedUid && auth.syncReady) return Promise.resolve()
+  function waitForUserHydration(expectedUid: string): Promise<boolean> {
+    if (auth.user?.uid === expectedUid && auth.syncReady && !auth.syncError) {
+      return Promise.resolve(true)
+    }
     return new Promise((resolve) => {
       let timer: ReturnType<typeof setTimeout> | null = null
       let settled = false
-      const finish = () => {
+      const finish = (ok: boolean) => {
         if (settled) return
         settled = true
         if (timer) clearTimeout(timer)
         stop()
-        resolve()
+        resolve(ok)
       }
       const stop = watch(
         [() => auth.user?.uid, () => auth.syncReady, () => auth.hydrating, () => auth.syncError],
         ([uid, syncReady, hydrating, syncError]) => {
-          if ((uid === expectedUid && syncReady) || (!hydrating && syncError)) {
-            finish()
+          if (uid === expectedUid && syncReady && !syncError) {
+            finish(true)
+          } else if (!hydrating && syncError) {
+            finish(false)
           }
         },
         { immediate: true },
       )
-      timer = setTimeout(finish, 10000)
+      timer = setTimeout(() => finish(false), 10000)
     })
   }
 
@@ -83,8 +87,8 @@ export function useAuth() {
     try {
       const credential = await signInWithEmailAndPassword($firebase.auth, email.trim(), password)
       // Profil ve uzak veriler yüklenmeden başarılı dönüp /hesabim -> /giris sekmesi olmasın
-      await waitForUserHydration(credential.user.uid)
-      if (!auth.isAuthenticated || auth.user?.uid !== credential.user.uid) {
+      const synced = await waitForUserHydration(credential.user.uid)
+      if (!synced || !auth.isAuthenticated || auth.user?.uid !== credential.user.uid) {
         return {
           ok: false,
           error: auth.syncError || 'Hesap verileri yüklenemedi. Lütfen tekrar dene.',
@@ -135,7 +139,15 @@ export function useAuth() {
       await saveUserProfile($firebase.db, profile)
       auth.user = profile
       auth.registering = false
-      await waitForUserHydration(credential.user.uid)
+      const synced = await waitForUserHydration(credential.user.uid)
+      if (!synced) {
+        return {
+          ok: false,
+          error:
+            auth.syncError ||
+            'Hesabın açıldı fakat ilk eşitleme tamamlanamadı. Sayfayı yenileyip devam edebilirsin.',
+        }
+      }
       toast.show('Hesabın oluşturuldu, hoş geldin!')
       return { ok: true }
     } catch (error) {

@@ -195,9 +195,12 @@ export function buildFacets(items: Product[], query: ProductQuery): Facets {
     field: keyof Facets,
     valueOf: (p: Product) => string,
     options: [value: string, label: string][],
+    alsoClear?: keyof Facets,
   ): FacetOption[] => {
     const selected: string[] = [query[field] ?? []].flat()
-    const rest = filterProducts(items, { ...query, [field]: undefined })
+    const relaxed: ProductQuery = { ...query, [field]: undefined }
+    if (alsoClear) relaxed[alsoClear] = undefined
+    const rest = filterProducts(items, relaxed)
     return options
       .map(([value, label]) => ({
         value,
@@ -213,14 +216,14 @@ export function buildFacets(items: Product[], query: ProductQuery): Facets {
     : []
 
   return {
-    kategori: count('kategori', (p) => p.categorySlug, [...categoryNames]),
+    kategori: count('kategori', (p) => p.categorySlug, [...categoryNames], 'altKategori'),
     altKategori: count(
       'altKategori',
       (p) => p.subcategory.slug,
       category?.subcategories.map((s) => [s.slug, s.name]) ?? [],
     ),
     marka: count('marka', (p) => p.brandSlug, [...brandNames]),
-    sehir: count('sehir', (p) => p.city, cities.map((c) => [c, c])),
+    sehir: count('sehir', (p) => p.city, cities.map((c) => [c, c]), 'ilce'),
     ilce: count(
       'ilce',
       (p) => p.district,

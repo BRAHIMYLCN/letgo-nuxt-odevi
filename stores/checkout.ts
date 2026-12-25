@@ -76,6 +76,14 @@ export const useCheckoutStore = defineStore('checkout', () => {
   const loaded = ref(false)
   /** Çift tıklamayla ikinci sipariş oluşmasını önler */
   const submitting = ref(false)
+  /** Doğrudan Firestore'a yazılmış siparişler (watcher tekrar yazmasın) */
+  const syncedOrderIds = ref<string[]>([])
+
+  function markOrderSynced(orderId: string) {
+    if (!syncedOrderIds.value.includes(orderId)) {
+      syncedOrderIds.value = [...syncedOrderIds.value, orderId]
+    }
+  }
 
   const selectedAddress = computed(
     () =>
@@ -119,9 +127,9 @@ export const useCheckoutStore = defineStore('checkout', () => {
   /** Ödeme sayfaları yenilenince yerel adres, sipariş ve seçimler eşzamanlı geri gelir. */
   function hydrateFromStorage() {
     if (loaded.value || !import.meta.client) return
-    addresses.value = parseAddresses(localStorage.getItem(ADDRESSES_KEY))
-    orders.value = parseOrders(localStorage.getItem(ORDERS_KEY))
     try {
+      addresses.value = parseAddresses(localStorage.getItem(ADDRESSES_KEY))
+      orders.value = parseOrders(localStorage.getItem(ORDERS_KEY))
       const saved: unknown = JSON.parse(localStorage.getItem(STATE_KEY) ?? '{}')
       if (isRecord(saved)) {
         if (typeof saved.selectedAddressId === 'string') {
@@ -136,7 +144,7 @@ export const useCheckoutStore = defineStore('checkout', () => {
         }
       }
     } catch {
-      // Bozuk durum yok sayılır
+      // Depolama engelli veya bozuksa uygulama boş varsayılanlarla devam eder
     }
     if (!selectedAddressId.value && addresses.value.length) {
       selectedAddressId.value =
@@ -193,7 +201,7 @@ export const useCheckoutStore = defineStore('checkout', () => {
     selectedAddressId.value = id
   }
 
-  function placeOrder(payload: {
+  function createOrderDraft(payload: {
     items: CartItem[]
     address: Address
     shippingOption: ShippingOption
@@ -203,7 +211,7 @@ export const useCheckoutStore = defineStore('checkout', () => {
     userId?: string
   }): Order {
     const ownerId = payload.userId ?? payload.address.userId
-    const order: Order = {
+    return {
       id: createId('LTG'),
       userId: ownerId,
       createdAt: new Date().toISOString(),
@@ -218,8 +226,23 @@ export const useCheckoutStore = defineStore('checkout', () => {
       cardLast4: payload.cardLast4,
       cardHolder: payload.cardHolder.trim(),
     }
+  }
+
+  function recordOrder(order: Order): Order {
     orders.value = [order, ...orders.value]
     return order
+  }
+
+  function placeOrder(payload: {
+    items: CartItem[]
+    address: Address
+    shippingOption: ShippingOption
+    subtotal: number
+    cardLast4: string
+    cardHolder: string
+    userId?: string
+  }): Order {
+    return recordOrder(createOrderDraft(payload))
   }
 
   function seedDemoOrderIfEmpty(userId: string) {
@@ -239,6 +262,7 @@ export const useCheckoutStore = defineStore('checkout', () => {
     orders.value = []
     selectedAddressId.value = ''
     selectedShippingId.value = 'standart'
+    syncedOrderIds.value = []
   }
 
   const findOrder = (id: string) => orders.value.find((order) => order.id === id)
@@ -251,13 +275,17 @@ export const useCheckoutStore = defineStore('checkout', () => {
     selectedAddress,
     loaded,
     submitting,
+    syncedOrderIds,
     shippingOptionsFor,
     selectedShippingFor,
     hydrateFromStorage,
     saveAddress,
     deleteAddress,
     setDefaultAddress,
+    createOrderDraft,
+    recordOrder,
     placeOrder,
+    markOrderSynced,
     seedDemoOrderIfEmpty,
     clearSessionData,
     findOrder,

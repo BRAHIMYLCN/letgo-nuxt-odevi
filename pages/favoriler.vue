@@ -12,7 +12,18 @@ useSeoMeta({ robots: 'noindex' })
 
 const { data, error, status, execute } = useAsyncData(
   'favoriler',
-  () => api<ApiResponse<Product[]>>('/products/by-ids', { query: { ids: favorites.ids.join(',') } }),
+  async () => {
+    const ids = favorites.ids
+    if (!ids.length) return { data: [] as Product[] }
+    const chunks: number[][] = []
+    for (let i = 0; i < ids.length; i += 100) chunks.push(ids.slice(i, i + 100))
+    const responses = await Promise.all(
+      chunks.map((chunk) =>
+        api<ApiResponse<Product[]>>('/products/by-ids', { query: { ids: chunk.join(',') } }),
+      ),
+    )
+    return { data: responses.flatMap((res) => res.data) }
+  },
   { immediate: false },
 )
 

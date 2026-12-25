@@ -106,6 +106,9 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
   if (!hasConfig) {
     authStore.configured = false
+    const services: FirebaseServices = { configured: false, app: null, auth: null, db: null }
+    nuxtApp.provide('firebase', services)
+
     await runWhenSafe(() => {
       const demoUser = readDemoSession()
       if (demoUser) {
@@ -117,8 +120,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       authStore.ready = true
     })
 
-    const services: FirebaseServices = { configured: false, app: null, auth: null, db: null }
-    return { provide: { firebase: services } }
+    return
   }
 
   const app = getApps().length
@@ -135,6 +137,10 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   const fbAuth = getAuth(app)
   const db = getFirestore(app)
   authStore.configured = true
+
+  // Servisler ilk hidrasyondan önce sağlanır; CSR'da $firebase.db hemen hazırdır
+  const services: FirebaseServices = { configured: true, app, auth: fbAuth, db }
+  nuxtApp.provide('firebase', services)
 
   let previousAddressIds = new Set<string>()
   let previousOrderIds = new Set<string>()
@@ -259,19 +265,22 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   async function syncOrders(uid: string, orders: Order[], epoch: number) {
     let failed = false
     for (const order of orders) {
-      if (!previousOrderIds.has(order.id)) {
-        const owned: Order = {
-          ...order,
-          userId: uid,
-          address: { ...order.address, userId: uid },
-        }
-        try {
-          if (!isSessionCurrent(epoch, uid)) return
-          await saveUserOrder(db, owned)
-          previousOrderIds.add(owned.id)
-        } catch {
-          failed = true
-        }
+      if (previousOrderIds.has(order.id)) continue
+      if (checkoutStore.syncedOrderIds.includes(order.id)) {
+        previousOrderIds.add(order.id)
+        continue
+      }
+      const owned: Order = {
+        ...order,
+        userId: uid,
+        address: { ...order.address, userId: uid },
+      }
+      try {
+        if (!isSessionCurrent(epoch, uid)) return
+        await saveUserOrder(db, owned)
+        previousOrderIds.add(owned.id)
+      } catch {
+        failed = true
       }
     }
 
@@ -352,72 +361,94 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       }
       authStore.user = profile
 
+      const runLocalApply = (fn: () => void) => {
+        applyingRemoteState = true
+        try {
+          fn()
+        } finally {
+          applyingRemoteState = false
+        }
+      }
+
       // Sepet: yalnız misafir sepetini uzakla birleştir; aynı UID yenilemesinde uzak esas alınır
-      applyingRemoteState = true
-      try {
+      let cartToSave: CartItem[] | null = null
+      runLocalApply(() => {
         if (cartOwner === GUEST_OWNER && cartStore.items.length) {
           const mergedCart = mergeCarts(remoteCart, cartStore.items)
           cartStore.items = mergedCart
-          await saveUserCart(db, uid, mergedCart)
-          if (!isSessionCurrent(epoch, uid)) return
+          cartToSave = mergedCart
         } else {
           cartStore.items = remoteCart
         }
-        writeStorageOwner(OWNER_KEYS.cart, uid)
+      })
+      if (cartToSave) {
+        await saveUserCart(db, uid, cartToSave)
+        if (!isSessionCurrent(epoch, uid)) return
+      }
+      writeStorageOwner(OWNER_KEYS.cart, uid)
 
-        // Favoriler: aynı sahip kuralı
+      // Favoriler: aynı sahip kuralı
+      let favsToSave: number[] | null = null
+      runLocalApply(() => {
         if (favOwner === GUEST_OWNER && favStore.ids.length) {
           const mergedFavs = [...new Set([...favStore.ids, ...remoteFavs])]
           favStore.ids = mergedFavs
-          await saveUserFavorites(db, uid, mergedFavs)
-          if (!isSessionCurrent(epoch, uid)) return
+          favsToSave = mergedFavs
         } else {
           favStore.ids = remoteFavs
         }
-        writeStorageOwner(OWNER_KEYS.favorites, uid)
+      })
+      if (favsToSave) {
+        await saveUserFavorites(db, uid, favsToSave)
+        if (!isSessionCurrent(epoch, uid)) return
+      }
+      writeStorageOwner(OWNER_KEYS.favorites, uid)
 
-        // Adresler ve siparişler: yalnız misafir (userId boş) kayıtları taşı
-        const guestAddresses = checkoutOwner === GUEST_OWNER ? checkoutStore.addresses : []
-        const guestOrders = checkoutOwner === GUEST_OWNER ? checkoutStore.orders : []
-        const { merged: mergedAddresses, added: addedAddresses } = mergeByIdWithOwnership(
-          remoteAddresses,
-          guestAddresses,
-          uid,
-        )
-        const { merged: mergedOrders, added: addedOrders } = mergeByIdWithOwnership(
-          remoteOrders,
-          guestOrders,
-          uid,
-        )
+      // Adresler ve siparişler: yalnız misafir (userId boş) kayıtları taşı; geçerli adres seçimini koru
+      const guestAddresses = checkoutOwner === GUEST_OWNER ? checkoutStore.addresses : []
+      const guestOrders = checkoutOwner === GUEST_OWNER ? checkoutStore.orders : []
+      const { merged: mergedAddresses, added: addedAddresses } = mergeByIdWithOwnership(
+        remoteAddresses,
+        guestAddresses,
+        uid,
+      )
+      const { merged: mergedOrders, added: addedOrders } = mergeByIdWithOwnership(
+        remoteOrders,
+        guestOrders,
+        uid,
+      )
 
+      runLocalApply(() => {
+        const prevSelected = checkoutStore.selectedAddressId
         checkoutStore.addresses = mergedAddresses
         checkoutStore.orders = mergedOrders
-        checkoutStore.selectedAddressId = mergedAddresses.length
-          ? (mergedAddresses.find((a) => a.isDefault)?.id ?? mergedAddresses[0]!.id)
-          : ''
+        const hasPrev = mergedAddresses.some((a) => a.id === prevSelected)
+        checkoutStore.selectedAddressId = hasPrev
+          ? prevSelected
+          : mergedAddresses.length
+            ? (mergedAddresses.find((a) => a.isDefault)?.id ?? mergedAddresses[0]!.id)
+            : ''
+      })
 
-        previousAddressIds = new Set(remoteAddresses.map((a) => a.id))
-        previousOrderIds = new Set(remoteOrders.map((o) => o.id))
+      previousAddressIds = new Set(remoteAddresses.map((a) => a.id))
+      previousOrderIds = new Set(remoteOrders.map((o) => o.id))
 
-        for (const addr of addedAddresses) {
-          await saveUserAddress(db, addr)
-          if (!isSessionCurrent(epoch, uid)) return
-          previousAddressIds.add(addr.id)
-        }
-        for (const order of addedOrders) {
-          const ownedOrder: Order = {
-            ...order,
-            userId: uid,
-            address: { ...order.address, userId: uid },
-          }
-          await saveUserOrder(db, ownedOrder)
-          if (!isSessionCurrent(epoch, uid)) return
-          previousOrderIds.add(ownedOrder.id)
-        }
-        writeStorageOwner(OWNER_KEYS.checkout, uid)
-      } finally {
-        applyingRemoteState = false
+      for (const addr of addedAddresses) {
+        await saveUserAddress(db, addr)
+        if (!isSessionCurrent(epoch, uid)) return
+        previousAddressIds.add(addr.id)
       }
+      for (const order of addedOrders) {
+        const ownedOrder: Order = {
+          ...order,
+          userId: uid,
+          address: { ...order.address, userId: uid },
+        }
+        await saveUserOrder(db, ownedOrder)
+        if (!isSessionCurrent(epoch, uid)) return
+        previousOrderIds.add(ownedOrder.id)
+      }
+      writeStorageOwner(OWNER_KEYS.checkout, uid)
 
       await reviewsStore.loadForUser(uid)
       if (!isSessionCurrent(epoch, uid)) return
@@ -547,7 +578,4 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       authStore.ready = true
     }
   })
-
-  const services: FirebaseServices = { configured: true, app, auth: fbAuth, db }
-  return { provide: { firebase: services } }
 })

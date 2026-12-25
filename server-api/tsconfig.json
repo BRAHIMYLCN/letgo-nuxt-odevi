@@ -10,5 +10,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["./**/*.ts", "../types/**/*.ts"]
+  "include": ["./**/*.ts", "../types/**/*.ts"],
+  "exclude": ["../types/nuxt.d.ts"]
 }

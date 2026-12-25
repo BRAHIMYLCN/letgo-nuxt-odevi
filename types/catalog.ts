@@ -1,4 +1,7 @@
 /** Katalog tipleri: vitrinde gördüğümüz her şey. */
+import type { LocationQuery } from 'vue-router'
+
+export type QueryValue = LocationQuery[string] | undefined
 
 export type ProductCondition = 'sifir' | 'yeni-gibi' | 'iyi' | 'orta'
 

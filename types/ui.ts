@@ -40,6 +40,7 @@ export type IconName =
   | 'box'
   | 'edit'
   | 'eye'
+  | 'camera'
   | 'logout'
 
 export interface LinkItem {

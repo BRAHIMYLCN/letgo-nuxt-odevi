@@ -60,22 +60,29 @@ export function useCart() {
   }
 
   /** Sepetteki ilanların güncel fiyat ve stok bilgisini API'den yeniler. */
-  async function refresh(options?: { force?: boolean }) {
+  async function refresh(options?: { force?: boolean }): Promise<{
+    ok: boolean
+    removed: number
+    updated: number
+  }> {
     const ids = [...new Set(store.items.map((item) => item.id))].slice(0, 100)
     if (!ids.length) {
       store.syncError = false
-      return
+      return { ok: true, removed: 0, updated: 0 }
     }
-    if (store.syncing) return
-    if (!options?.force && Date.now() - store.lastSyncedAt < SYNC_COOLDOWN_MS) return
+    if (store.syncing) return { ok: true, removed: 0, updated: 0 }
+    if (!options?.force && Date.now() - store.lastSyncedAt < SYNC_COOLDOWN_MS) {
+      return { ok: true, removed: 0, updated: 0 }
+    }
 
     store.syncing = true
     store.syncError = false
+    const queried = new Set(ids)
     try {
       const { data } = await api<ApiResponse<Product[]>>('/products/by-ids', {
         query: { ids: ids.join(',') },
       })
-      const { removed, updated } = store.applyFreshProducts(data)
+      const { removed, updated } = store.applyFreshProducts(data, queried)
       store.lastSyncedAt = Date.now()
       if (removed > 0 && updated > 0) {
         store.notice = `${removed} ilan satıştan kalktığı için çıkarıldı, ${updated} ilanın fiyat veya stok bilgisi güncellendi.`
@@ -84,8 +91,10 @@ export function useCart() {
       } else if (updated > 0) {
         store.notice = `${updated} ilanın fiyat veya stok bilgisi güncellendi.`
       }
+      return { ok: true, removed, updated }
     } catch {
       store.syncError = true
+      return { ok: false, removed: 0, updated: 0 }
     } finally {
       store.syncing = false
     }

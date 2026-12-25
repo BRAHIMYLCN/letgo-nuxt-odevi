@@ -1,8 +1,6 @@
 import type { LocationQuery } from 'vue-router'
-import type { ProductQuery } from '../types'
+import type { ProductQuery, QueryValue } from '../types'
 import { DEFAULT_SORT, isCondition, isPayment, isSellerKind, isSort } from './labels'
-
-type QueryValue = LocationQuery[string] | undefined
 
 /** "?marka=apple,samsung" ve "?marka=apple&marka=samsung" aynı listeyi verir. */
 const list = (value: QueryValue) => {

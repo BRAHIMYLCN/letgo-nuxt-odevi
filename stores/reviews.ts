@@ -35,10 +35,10 @@ function mergeById(primary: UserReview[], secondary: UserReview[]): UserReview[]
 export const useReviewsStore = defineStore('reviews', () => {
   const byProduct = ref<Record<number, UserReview[]>>({})
   const userReviews = ref<UserReview[]>([])
-  const loadingProduct = ref(false)
+  const loadingByProduct = ref<Record<number, boolean>>({})
+  const errorByProduct = ref<Record<number, string>>({})
   const loadingUser = ref(false)
   const saving = ref(false)
-  const productError = ref('')
   const userError = ref('')
 
   const productSeq = new Map<number, number>()
@@ -47,6 +47,8 @@ export const useReviewsStore = defineStore('reviews', () => {
   let userSeq = 0
 
   const forProduct = (productId: number): UserReview[] => byProduct.value[productId] ?? []
+  const isLoadingProduct = (productId: number): boolean => Boolean(loadingByProduct.value[productId])
+  const errorForProduct = (productId: number): string => errorByProduct.value[productId] ?? ''
 
   function dbIfRemote() {
     const auth = useAuthStore()
@@ -58,8 +60,8 @@ export const useReviewsStore = defineStore('reviews', () => {
   async function loadForProduct(productId: number) {
     const seq = (productSeq.get(productId) ?? 0) + 1
     productSeq.set(productId, seq)
-    loadingProduct.value = true
-    productError.value = ''
+    loadingByProduct.value = { ...loadingByProduct.value, [productId]: true }
+    errorByProduct.value = { ...errorByProduct.value, [productId]: '' }
     try {
       const db = dbIfRemote()
       const list = db
@@ -74,9 +76,14 @@ export const useReviewsStore = defineStore('reviews', () => {
       byProduct.value = { ...byProduct.value, [productId]: merged }
     } catch {
       if (productSeq.get(productId) !== seq) return
-      productError.value = 'Kullanıcı yorumları şu anda alınamadı.'
+      errorByProduct.value = {
+        ...errorByProduct.value,
+        [productId]: 'Kullanıcı yorumları şu anda alınamadı.',
+      }
     } finally {
-      if (productSeq.get(productId) === seq) loadingProduct.value = false
+      if (productSeq.get(productId) === seq) {
+        loadingByProduct.value = { ...loadingByProduct.value, [productId]: false }
+      }
     }
   }
 
@@ -182,12 +189,14 @@ export const useReviewsStore = defineStore('reviews', () => {
   return {
     byProduct,
     userReviews,
-    loadingProduct,
+    loadingByProduct,
+    errorByProduct,
     loadingUser,
     saving,
-    productError,
     userError,
     forProduct,
+    isLoadingProduct,
+    errorForProduct,
     loadForProduct,
     loadForUser,
     addReview,

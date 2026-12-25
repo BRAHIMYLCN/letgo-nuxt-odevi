@@ -101,9 +101,13 @@ service cloud.firestore {
         && request.resource.data.address is map
         && request.resource.data.address.userId == request.auth.uid
         && request.resource.data.shippingOption is map
+        && request.resource.data.shippingOption.price is number
+        && request.resource.data.shippingOption.price >= 0
         && request.resource.data.subtotal is number && request.resource.data.subtotal >= 0
-        && request.resource.data.shippingCost is number && request.resource.data.shippingCost >= 0
-        && request.resource.data.total is number && request.resource.data.total >= 0
+        && request.resource.data.shippingCost is number
+        && request.resource.data.shippingCost == request.resource.data.shippingOption.price
+        && request.resource.data.total is number
+        && request.resource.data.total == request.resource.data.subtotal + request.resource.data.shippingCost
         && validText(request.resource.data.cardLast4, 4, 4)
         && validText(request.resource.data.cardHolder, 2, 100);
       allow update, delete: if false;

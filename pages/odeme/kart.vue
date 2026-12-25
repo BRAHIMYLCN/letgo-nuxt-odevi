@@ -1,10 +1,11 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'checkout', middleware: 'cart-not-empty' })
 
-const cart = useCartStore()
+const { store: cart, refresh: refreshCart } = useCart()
 const checkout = useCheckoutStore()
 const auth = useAuthStore()
 const toast = useToast()
+const { $firebase } = useNuxtApp()
 
 usePageSeo({
   title: 'Ödeme bilgileri · Ödeme',
@@ -86,10 +87,25 @@ async function submitOrder() {
 
   checkout.submitting = true
   try {
+    // Sipariş öncesi güncel stok, fiyat ve sepet durumu doğrulanır
+    const sync = await refreshCart({ force: true })
+    if (!sync.ok || cart.syncError) {
+      toast.show('Güncel stok ve fiyatlar doğrulanamadı. Lütfen tekrar dene.', 'error')
+      return
+    }
+    if (cart.isEmpty) {
+      toast.show('Sepetindeki ürünler artık satışta değil', 'info')
+      return navigateTo('/sepet')
+    }
+    if (sync.removed > 0 || sync.updated > 0) {
+      toast.show('Sepetteki fiyat veya stok güncellendi. Yeni tutarı kontrol edip tekrar onayla.', 'info')
+      return
+    }
+
     // Gerçek ödeme yapılmaz; kart numarası saklanmaz, yalnız son 4 hane siparişe yazılır
     const cardLast4 = digitsOnly(form.cardNumber).slice(-4)
     const userId = auth.user?.uid || undefined
-    const order = checkout.placeOrder({
+    const order = checkout.createOrderDraft({
       items: cart.items,
       address: { ...checkout.selectedAddress, userId: userId ?? checkout.selectedAddress.userId },
       shippingOption: activeShipping.value,
@@ -98,6 +114,23 @@ async function submitOrder() {
       cardHolder: form.cardHolder,
       userId,
     })
+
+    // Gerçek Firebase modunda bulut kaydı doğrulanmadan sepet temizlenmez
+    if (auth.configured && !auth.isDemo && userId && $firebase.db) {
+      try {
+        await saveUserOrder($firebase.db, {
+          ...order,
+          userId,
+          address: { ...order.address, userId },
+        })
+        checkout.markOrderSynced(order.id)
+      } catch {
+        toast.show('Sipariş buluta kaydedilemedi. Bağlantını kontrol edip tekrar dene.', 'error')
+        return
+      }
+    }
+
+    checkout.recordOrder(order)
 
     // Hassas form alanları bellekten hemen temizlenir
     form.cardNumber = ''
@@ -263,7 +296,7 @@ async function submitOrder() {
   max-width: 380px;
   padding: 18px 20px;
   border-radius: var(--radius);
-  background: linear-gradient(125deg, #27318f, #ff3f55);
+  background: linear-gradient(125deg, var(--plus-text), var(--primary));
   color: #fff;
 }
 

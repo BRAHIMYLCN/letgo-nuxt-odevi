@@ -32,7 +32,11 @@ export const useCartStore = defineStore('cart', () => {
   /** Route middleware'i onNuxtReady'den önce çalışır; tarayıcı kaydını eşzamanlı okur. */
   function hydrateFromStorage() {
     if (loaded.value || !import.meta.client) return
-    items.value = parseStoredCart(localStorage.getItem('sepet'))
+    try {
+      items.value = parseStoredCart(localStorage.getItem('sepet'))
+    } catch {
+      items.value = []
+    }
     loaded.value = true
   }
 
@@ -129,7 +133,10 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   /** API'den gelen güncel ilanlarla fiyat, seçenek ve stok bilgisini yeniler. */
-  function applyFreshProducts(freshProducts: Product[]): CartSyncSummary {
+  function applyFreshProducts(
+    freshProducts: Product[],
+    queriedIds?: ReadonlySet<number>,
+  ): CartSyncSummary {
     const byId = new Map(freshProducts.map((product) => [product.id, product]))
     const allocatedByProduct = new Map<number, number>()
     let removed = 0
@@ -137,6 +144,14 @@ export const useCartStore = defineStore('cart', () => {
     const next: CartItem[] = []
 
     for (const item of items.value) {
+      // İstek sürerken yeni eklenmiş ve sorguda yer almayan ürün yanlışlıkla silinmesin
+      if (queriedIds && !queriedIds.has(item.id)) {
+        const used = allocatedByProduct.get(item.id) ?? 0
+        allocatedByProduct.set(item.id, used + item.quantity)
+        next.push(item)
+        continue
+      }
+
       const fresh = byId.get(item.id)
       if (!fresh || !fresh.payment || fresh.stock <= 0) {
         removed++
