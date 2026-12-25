@@ -1,6 +1,13 @@
 <script setup lang="ts">
 const catalog = useCatalogStore()
 const ui = useUiStore()
+const route = useRoute()
+
+// Geri tuşuyla sayfa değişince menü açık kalmasın
+watch(
+  () => route.fullPath,
+  () => (ui.menuOpen = false),
+)
 
 // API kapalıyken boş başlık kalmasın diye linki olmayan grup çizilmez
 const groups = computed(() =>
