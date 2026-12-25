@@ -84,5 +84,5 @@ Veri: 100 ilan, 10 kategori, 30 marka, 12 satıcı, 200 yorum. Hepsi örnektir, 
 ## Bilinen eksikler
 - Sepet, ödeme, sipariş, giriş, hesap, favori ve bilgi sayfaları henüz yok. Çalışmayan düğme koymamak için "Sepete ekle" ve "Giriş yap" da eklenmedi.
 - Firebase bağlı değil.
-- İlanların bir kısmında fotoğraf yerine ürün tipine uygun çizim var.
+- İlanların çoğunda (100'ün 87'si) fotoğraf yerine ürün tipine uygun çizim var.
 - Otomatik test yok.

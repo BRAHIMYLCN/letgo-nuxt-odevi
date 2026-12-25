@@ -51,3 +51,9 @@ Her kayıtta araç, istek, çıkan sonucun değerlendirmesi ve düzeltmeler yaz�
 - **İstek:** `build` ve `generate` hatasız çalışsın; API kapalıyken site çökmesin.
 - **Değerlendirme:** `generate`, `/ara?sayfa=2` adresinde dosya yazma hatası verdi. Sorgulu adresler ayrı dosya olamadığı için üretimden çıkarıldı. API kapalıyken footer'da altı boş başlıklar kalıyordu, düzeltildi.
 - **Öğrencinin düzeltmesi:** —
+
+## 9 · 2026-12-25 · Bağımsız denetim
+- **Araç:** Claude Code (kodu yazan Opus 5.6, denetleyen ayrı bir Sonnet ajanı)
+- **İstek:** Kodu yazmayan bir ajan katman kurallarını, tipleri, mantık hatalarını, SSR'ı ve linkleri denetlesin.
+- **Değerlendirme:** Dört hata bulundu ve düzeltildi: fiyat kutusu `999,99` yazınca 99.999 anlıyordu, bozuk adres API'de 500 veriyordu, arama sayfasında paylaşım etiketleri yoktu, olmayan sayfada "Önceki" oku yine boş sayfaya gidiyordu. Tekrar denerken okların ekran okuyucuda "bulunulan sayfa" diye okunduğu görüldü, o da düzeltildi.
+- **Öğrencinin düzeltmesi:** —

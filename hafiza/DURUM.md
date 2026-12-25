@@ -15,6 +15,7 @@ Gezinme tarafı bitti: ana sayfa, arama, kategori, marka, kampanya, ürün ve ha
 | SSR / SSG / CSR | 6 / 0 / 0 | 6 / 4 / 2 |
 ## Son yapılan
 - 2026-12-25 bileşenler, 6 sayfa, filtreli liste, README, üretim denemesi
+- 2026-12-25 bağımsız denetim: bulunan dört hata ve sayfa oklarındaki erişilebilirlik hatası düzeltildi, kontroller tekrarlandı
 ## Sıradaki
 1. Sepet: store, mini sepet, sepet sayfası, "Sepete ekle"
 2. Statik bilgi sayfaları (SSG) ve `routeRules`

@@ -11,3 +11,5 @@ Biçim: - <konu>: <ne oldu> → <ne yapmalı>
 - `nuxt generate` EPERM verdi: sorgulu adresler aynı önbellek dosyasına aynı anda yazıyordu → `nitro.prerender.ignore`.
 - Sıralama değerleri `yeni`, `fiyat-artan`, `fiyat-azalan`, `indirim` → başka değerde API 400 döner, adres çubuğunda ise yok sayılıp `yeni` kullanılır.
 - `npm run dev` açılırken site tarayıcıda zaten açıksa terminalde `#app-manifest` hatası görünür (Nuxt 3.21 dosyayı biraz geç yazıyor), sayfa yine çalışır → açılış bitince sayfaya gir.
+- `NuxtLink` etkin linki bulurken `?` sonrasına bakmaz, aynı sayfaya giden her linke `aria-current="page"` koyar → sayfa numarası gibi linklerde `:aria-current` elle verilir.
+- Fiyat gibi elle yazılan sayıda noktalama silinince kuruş da sayıya katılır (`999,99` → 99999) → önce kuruş kısmı atılır (`PriceRange.vue`).
