@@ -9,20 +9,25 @@ export const useCatalogStore = defineStore('catalog', () => {
 
   async function load() {
     const api = useApi()
-    try {
-      const [categoryList, campaignList, cityList] = await Promise.all([
-        api<ApiResponse<Category[]>>('/categories'),
-        api<ApiResponse<Campaign[]>>('/campaigns'),
-        api<ApiResponse<string[]>>('/cities'),
-      ])
-      categories.value = categoryList.data
-      campaigns.value = campaignList.data
-      cities.value = cityList.data
-      loaded.value = true
-    } catch (error) {
-      // API kapalıysa site yine açılsın; sayfa kendi hata durumunu gösterir
-      console.error('Katalog yüklenemedi:', error instanceof Error ? error.message : error)
+
+    // Biri gelmezse ötekiler yine yüklenir. API kapalıysa da site açılır,
+    // sayfa kendi hata durumunu gösterir.
+    async function fill<T>(target: Ref<T[]>, path: string) {
+      try {
+        target.value = (await api<ApiResponse<T[]>>(path)).data
+        return true
+      } catch (error) {
+        console.error(`${path} yüklenemedi:`, error instanceof Error ? error.message : error)
+        return false
+      }
     }
+
+    const results = await Promise.all([
+      fill(categories, '/categories'),
+      fill(campaigns, '/campaigns'),
+      fill(cities, '/cities'),
+    ])
+    loaded.value = results.every(Boolean)
   }
 
   const findCategory = (slug: string) => categories.value.find((c) => c.slug === slug)

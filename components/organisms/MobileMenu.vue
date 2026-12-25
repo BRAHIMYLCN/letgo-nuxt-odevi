@@ -2,23 +2,26 @@
 const catalog = useCatalogStore()
 const ui = useUiStore()
 
-const groups = computed(() => [
-  {
-    title: 'Keşfet',
-    links: [
-      { label: 'Ana sayfa', to: '/' },
-      { label: 'Tüm ilanlar', to: '/ara' },
-    ],
-  },
-  {
-    title: 'Kategoriler',
-    links: catalog.categories.map((c) => ({ label: c.name, to: `/kategori/${c.slug}` })),
-  },
-  {
-    title: 'Kampanyalar',
-    links: catalog.campaigns.map((c) => ({ label: c.title, to: `/kampanya/${c.slug}` })),
-  },
-])
+// API kapalıyken boş başlık kalmasın diye linki olmayan grup çizilmez
+const groups = computed(() =>
+  [
+    {
+      title: 'Keşfet',
+      links: [
+        { label: 'Ana sayfa', to: '/' },
+        { label: 'Tüm ilanlar', to: '/ara' },
+      ],
+    },
+    {
+      title: 'Kategoriler',
+      links: catalog.categories.map((c) => ({ label: c.name, to: `/kategori/${c.slug}` })),
+    },
+    {
+      title: 'Kampanyalar',
+      links: catalog.campaigns.map((c) => ({ label: c.title, to: `/kampanya/${c.slug}` })),
+    },
+  ].filter((group) => group.links.length),
+)
 </script>
 
 <template>
