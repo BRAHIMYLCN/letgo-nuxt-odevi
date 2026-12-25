@@ -7,7 +7,7 @@ const open = ref(false)
 
 function submit(text: string) {
   open.value = false
-  if (text.trim()) emit('search', text.trim())
+  emit('search', text.trim())
 }
 
 /** Odak arama kutusunun tamamen dışına çıkınca öneriler kapanır. */

@@ -29,7 +29,9 @@ watch(typed, async (q) => {
   }
 })
 
+/** Kutu boşaltılıp gönderilirse arama kalkar; ortada arama yoksa bir şey olmaz. */
 function search(q: string) {
+  if (!q && !queryText.value) return
   searchText.value = q
   return navigateTo({ path: '/ara', query: toQueryParams({ q, sehir: city.value }) })
 }
