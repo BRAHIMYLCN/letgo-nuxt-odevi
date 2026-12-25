@@ -31,10 +31,14 @@ function list(value: unknown): string[] {
     .filter(Boolean)
 }
 
+/** Arama metni; virgül burada ayraç değil, yazının parçasıdır. */
+const text = (value: unknown) =>
+  [value].flat().find((v) => typeof v === 'string')?.trim() || undefined
+
 function number(value: unknown, name: string, min: number): number | undefined {
-  const [text] = list(value)
-  if (text === undefined) return undefined
-  const n = Number(text)
+  const [first] = list(value)
+  if (first === undefined) return undefined
+  const n = Number(first)
   if (!Number.isFinite(n) || n < min) throw invalid(`"${name}" en az ${min} olan bir sayı olmalı.`)
   return n
 }
@@ -56,7 +60,7 @@ export function parseQuery(query: Request['query']): ProductQuery {
   }
 
   return {
-    q: list(query.q).join(' ') || undefined,
+    q: text(query.q),
     kategori: list(query.kategori)[0],
     marka: list(query.marka),
     sehir: list(query.sehir)[0],

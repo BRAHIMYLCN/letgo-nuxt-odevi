@@ -24,7 +24,8 @@ watch(typed, async (q) => {
     // Geç gelen eski yanıt, yeni yazılanın önerilerini ezmesin
     if (q === typed.value) suggestions.value = data
   } catch {
-    suggestions.value = [] // öneri gelmezse arama yine çalışır
+    // Öneri gelmezse arama yine çalışır; eski isteğin hatası da yeni önerileri silmez
+    if (q === typed.value) suggestions.value = []
   }
 })
 
