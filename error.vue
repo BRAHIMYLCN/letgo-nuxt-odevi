@@ -18,7 +18,12 @@ const reload = () => window.location.reload()
 
 <template>
   <NuxtLayout name="default">
-    <StatusMessage :icon="notFound ? 'search' : 'alert'" :title="content.title" :text="content.text">
+    <StatusMessage
+      :level="1"
+      :icon="notFound ? 'search' : 'alert'"
+      :title="content.title"
+      :text="content.text"
+    >
       <p class="code">Hata {{ error.statusCode }}</p>
       <div class="actions">
         <BaseButton v-if="!notFound" @click="reload">Tekrar dene</BaseButton>

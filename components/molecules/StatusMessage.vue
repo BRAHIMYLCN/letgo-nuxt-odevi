@@ -2,16 +2,17 @@
 import type { IconName } from '~/types'
 
 /** Boş ve hata durumları; düğme gerekiyorsa slot'a konur. */
-withDefaults(defineProps<{ title: string; text?: string; icon?: IconName }>(), {
+withDefaults(defineProps<{ title: string; text?: string; icon?: IconName; level?: 1 | 2 }>(), {
   text: '',
   icon: 'search',
+  level: 2,
 })
 </script>
 
 <template>
   <div class="status" role="status">
     <span class="icon"><BaseIcon :name="icon" :size="26" /></span>
-    <SectionTitle>{{ title }}</SectionTitle>
+    <SectionTitle :level="level">{{ title }}</SectionTitle>
     <p v-if="text">{{ text }}</p>
     <slot />
   </div>

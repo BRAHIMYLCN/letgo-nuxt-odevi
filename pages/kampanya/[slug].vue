@@ -17,11 +17,12 @@ usePageSeo({ title: campaign.title, description: campaign.subtitle, image: campa
 <template>
   <div>
     <div class="banner" :style="{ '--from': campaign!.colors[0], '--to': campaign!.colors[1] }">
-      <p class="name">{{ campaign!.title }}</p>
+      <h1 class="name">{{ campaign!.title }}</h1>
       <p>{{ campaign!.subtitle }}</p>
     </div>
     <ProductListing
       title="Kampanyadaki ilanlar"
+      :title-level="2"
       :query="query"
       :result="data ?? undefined"
       :pending="status === 'pending'"

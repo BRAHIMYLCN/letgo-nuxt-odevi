@@ -5,13 +5,14 @@ import type { Facets, FilterChip, PaginatedResponse, Product, ProductFilters, Pr
 const props = withDefaults(
   defineProps<{
     title: string
+    titleLevel?: 1 | 2
     query: ProductQuery
     result?: PaginatedResponse<Product> & { facets: Facets }
     pending: boolean
     failed: boolean
     locked?: (keyof ProductFilters)[]
   }>(),
-  { result: undefined, locked: () => [] },
+  { titleLevel: 1, result: undefined, locked: () => [] },
 )
 defineEmits<{ retry: [] }>()
 
@@ -78,7 +79,7 @@ function removeChip({ field, value }: FilterChip) {
     <section class="results">
       <div class="toolbar">
         <div>
-          <SectionTitle :level="1">{{ title }}</SectionTitle>
+          <SectionTitle :level="titleLevel">{{ title }}</SectionTitle>
           <p class="total" aria-live="polite">
             {{ result ? `${formatNumber(result.pagination.total)} ilan` : '\u00a0' }}
           </p>
@@ -96,6 +97,7 @@ function removeChip({ field, value }: FilterChip) {
 
       <FilterChips :chips="chips" @remove="removeChip" @clear="change(CLEARED)" />
 
+      <h2 class="sr-only">İlan listesi</h2>
       <ProductGrid
         :products="result?.data"
         :pending="pending"
