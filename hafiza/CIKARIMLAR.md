@@ -10,3 +10,4 @@ Biçim: - <konu>: <ne oldu> → <ne yapmalı>
 - API veriyi açılışta okur → `npm run seed` sonrası API'yi yeniden başlat.
 - `nuxt generate` EPERM verdi: sorgulu adresler aynı önbellek dosyasına aynı anda yazıyordu → `nitro.prerender.ignore`.
 - Sıralama değerleri `yeni`, `fiyat-artan`, `fiyat-azalan`, `indirim` → başka değerde API 400 döner, adres çubuğunda ise yok sayılıp `yeni` kullanılır.
+- `npm run dev` açılırken site tarayıcıda zaten açıksa terminalde `#app-manifest` hatası görünür (Nuxt 3.21 dosyayı biraz geç yazıyor), sayfa yine çalışır → açılış bitince sayfaya gir.
