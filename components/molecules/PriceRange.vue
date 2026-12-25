@@ -17,15 +17,21 @@ watch(
   { immediate: true },
 )
 
-/** "10.000 TL" → 10000, "999,99" → 999 (kuruş atılır), boş kutu → undefined */
+/** "10.000 TL" → 10000, "999,99" → 999 (kuruş atılır), boş kutu → undefined, "-5" ya da "1a2" → NaN */
 function toNumber(text: string) {
-  const digits = text.replace(/[.,]\d{0,2}(?!\d)/, '').replace(/\D/g, '')
-  return digits ? Number(digits) : undefined
+  const plain = text.replace(/\s|TL|₺/gi, '')
+  if (!plain) return undefined
+  if (!/^\d[\d.,]*$/.test(plain)) return Number.NaN
+  return Number(plain.replace(/[.,]\d{0,2}$/, '').replace(/\D/g, ''))
 }
 
 function apply() {
   const min = toNumber(minText.value)
   const max = toNumber(maxText.value)
+  if (Number.isNaN(min) || Number.isNaN(max)) {
+    error.value = 'Fiyatı yalnız rakamla yaz.'
+    return
+  }
   if (min !== undefined && max !== undefined && min > max) {
     error.value = 'En düşük fiyat, en yüksekten büyük olamaz.'
     return
