@@ -72,18 +72,18 @@ onBeforeUnmount(() => clearInterval(timer))
   transition: transform 0.45s ease;
 }
 
-.slide {
+.track .slide {
   flex: 0 0 100%;
 }
 
-.arrow {
+.slider .arrow {
   position: absolute;
   top: calc(50% - 20px);
   background: rgb(0 0 0 / 35%);
   color: #fff;
 }
 
-.arrow:hover {
+.slider .arrow:hover {
   background: rgb(0 0 0 / 55%);
 }
 
@@ -117,7 +117,7 @@ onBeforeUnmount(() => clearInterval(timer))
 }
 
 @media (max-width: 600px) {
-  .arrow {
+  .slider .arrow {
     display: none;
   }
 }

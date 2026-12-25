@@ -16,7 +16,7 @@ defineProps<{ title: string; links: LinkItem[] }>()
 </template>
 
 <style scoped>
-.heading {
+nav .heading {
   margin-bottom: 8px;
   font-size: 15px;
 }

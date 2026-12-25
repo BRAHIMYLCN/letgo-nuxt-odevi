@@ -52,7 +52,7 @@ function onFocusOut(event: FocusEvent) {
   display: none;
 }
 
-.submit {
+.search .submit {
   position: absolute;
   top: 0;
   right: 2px;

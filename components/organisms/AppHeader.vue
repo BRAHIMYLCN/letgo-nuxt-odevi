@@ -96,11 +96,11 @@ const city = computed({
   height: 70px;
 }
 
-.menu-button {
+.top .menu-button {
   display: none;
 }
 
-.search-box {
+.top .search-box {
   flex: 1;
 }
 
@@ -150,7 +150,7 @@ const city = computed({
     padding-block: 10px;
   }
 
-  .menu-button {
+  .top .menu-button {
     display: inline-grid;
     margin-left: -8px;
   }
@@ -159,7 +159,7 @@ const city = computed({
     margin-left: auto;
   }
 
-  .search-box {
+  .top .search-box {
     order: 1;
     flex-basis: 100%;
   }

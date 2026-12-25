@@ -53,6 +53,7 @@ const discount = computed(() => discountPercent(props.product.price, props.produ
 
 .photo {
   aspect-ratio: 4 / 3;
+  min-height: 0; /* kutu, resmin kendi oranına uzamasın */
   background: var(--field);
 }
 

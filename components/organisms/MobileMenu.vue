@@ -54,7 +54,7 @@ const groups = computed(() => [
   color: var(--primary-dark);
 }
 
-.heading {
+.group .heading {
   padding: 0 10px 4px;
   color: var(--muted);
 }

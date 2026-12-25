@@ -44,7 +44,7 @@ defineEmits<{ retry: [] }>()
 <style scoped>
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-width, 210px), 1fr));
   gap: 14px;
   transition: opacity 0.15s;
 }

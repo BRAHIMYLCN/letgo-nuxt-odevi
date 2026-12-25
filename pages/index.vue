@@ -59,6 +59,7 @@ useSeoMeta({
 
 <style scoped>
 .home {
+  --card-width: 250px; /* masaüstünde dörtlü sıra */
   display: grid;
   gap: 28px;
 }
@@ -74,11 +75,11 @@ useSeoMeta({
   gap: 10px;
 }
 
-.heading {
+.home .heading {
   margin-bottom: 12px;
 }
 
-.more {
+.home .more {
   display: flex;
   width: fit-content;
   margin: 20px auto 0;
