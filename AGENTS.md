@@ -20,15 +20,22 @@ Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 
 | Page | `pages` | Veriyi `useAsyncData` ile çeker, organism'lere dağıtır |
 
 ## Kurallar
-- Options API ve açık `any` yasak. Ortak tipler `types/` içinde.
+- Bütün tipler `types/` içinde.
 - Dosya adı = bileşen adı. Bileşen ve değişken adları İngilizce; rotalar, filtre adları ve yorumlar Türkçe.
 - Filtre, sıralama ve sayfa numarası adres çubuğunda durur (`utils/productQuery.ts`), store'da değil.
-- Her liste yükleniyor, hata ve boş durumunu gösterir. Çalışmayan link ya da düğme konmaz.
+- Her liste yükleniyor, hata ve boş durumunu gösterir. Ek veri (yorum, benzer ilan) gelmezse sayfanın gerisi açık kalır.
 - Renk ve ölçü için `main.css` değişkenleri. Kırılımlar: 600px, 900px.
 - Tarih ve fiyat `utils/format.ts` ile yazılır (saat dilimi sabit, hidrasyon farkı olmaz).
-- Siteden bot ya da scraping ile veri çekilmez. `json-server` gibi hazır araç kullanılmaz.
-- Gizli anahtar koda, repoya ve yapay zekâ ajanına verilmez.
 - Küçük ve anlamlı commit; push onay ister. Yapay zekâ kullanımı `AI-LOG.md`'ye yazılır.
 - `git config core.longpaths true` (Windows'ta uzun yol için).
 
+## Yapılmaması gerekenler
+- Options API, açık `any`, `json-server` gibi hazır API aracı.
+- Atomda store ya da API; molecule'de store; layout'ta veri; alt katmandan üst katmanı çağırmak.
+- Siteden bot ya da scraping ile veri çekmek; logo, metin ve ürün fotoğrafı kopyalamak.
+- Gizli anahtarı koda, repoya ya da yapay zekâ ajanına vermek.
+- Filtreyi store'da tutmak, çalışmayan link ya da düğme koymak.
+- `AI-LOG.md`'deki "Öğrencinin düzeltmesi" satırını öğrenci yerine doldurmak.
+
+Hocanın istekleri `hafiza/KONTROL-LISTESI.md`, letgo'nun bugünkü görünümü `hafiza/HEDEF-SITE.md`.
 Kararlar `hafiza/KARARLAR.md`, tuzaklar `hafiza/CIKARIMLAR.md`; gerekince aranır.

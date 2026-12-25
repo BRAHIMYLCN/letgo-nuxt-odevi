@@ -4,7 +4,7 @@ letgo'nun (ikinci el ilan sitesi) ön yüzünün Nuxt 3 ile yeniden yapımı. We
 
 **Neden letgo?** Kategori, arama, filtre, ürün ve satıcı sayfaları ödevin istediği yapıya uyuyor. Daha önce aynı sitenin tasarımı üzerinde çalışılmıştı; o tasarım temel alındı, kod baştan yazıldı. Marka adı, logo, metinler ve slider bize ait; "elden" geçici bir addır (`utils/site.ts`).
 
-**letgo'dan farkı:** İncelenen letgo sayfalarında sepet görülmedi. Ödev istediği için sepet ve ödeme eklenecek (henüz yok).
+**Sepet:** letgo'da kurumsal satıcıların ilanlarında "Hemen Al" düğmesi, mobil üst çubukta da sepet simgesi var. Bizim sepet ve ödeme akışımız bunu örnek alacak (henüz yok).
 
 ## Kurulum
 Node.js 22.12 ya da üstü gerekir.
@@ -41,7 +41,7 @@ API adresi `NUXT_PUBLIC_API_BASE`, API portu `API_PORT` ortam değişkeniyle de�
 | `pages` | Veriyi `useAsyncData` ile çeker, organism'lere dağıtır |
 | `stores` | Pinia: `catalog` (kategori, kampanya, şehir), `ui` (açık menü ve filtre) |
 | `composables` | `useApi`, `useProducts`, `useDebounce`, `usePageSeo` |
-| `types` | Ortak TypeScript tipleri |
+| `types` | Bütün TypeScript tipleri |
 | `utils` | Fiyat ve tarih yazımı, etiketler, adres çubuğu sorgusu |
 | `server-api` | Express sunucusu ve JSON verisi |
 
