@@ -3,3 +3,10 @@ Biçim: - <konu>: <ne oldu> → <ne yapmalı>
 
 - Uzun yol: Windows'ta `git clone` "Filename too long" verdi → `git config core.longpaths true`.
 - Boş arama: "-" gibi harfsiz arama bütün ilanları getiriyordu → kelime kalmadıysa eşleşme yok sayılır.
+- Atom stili ezme: üst bileşendeki tek sınıflı kural bazen çalışmadı (sıraya bağlı) → iki sınıflı seçici yaz (`nav .heading`).
+- Resim kutusu: `aspect-ratio` verilen kutu içindeki resimle uzadı → resme `min-height: 0`.
+- Mobil taşma: grid ve flex çocuğu içeriğinden küçülemedi → `min-width: 0`.
+- `route.params.slug` tipi `string | string[]` → `String(...)` ile al.
+- API veriyi açılışta okur → `npm run seed` sonrası API'yi yeniden başlat.
+- `nuxt generate` EPERM verdi: sorgulu adresler aynı önbellek dosyasına aynı anda yazıyordu → `nitro.prerender.ignore`.
+- Sıralama değerleri `yeni`, `fiyat-artan`, `fiyat-azalan`, `indirim` → başka değerde API 400 döner, adres çubuğunda ise yok sayılıp `yeni` kullanılır.
