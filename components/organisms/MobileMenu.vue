@@ -36,6 +36,17 @@ const groups = computed(() =>
       title: 'Kampanyalar',
       links: catalog.campaigns.map((c) => ({ label: c.title, to: `/kampanya/${c.slug}`, count: 0 })),
     },
+    {
+      title: 'Yardım ve Kurumsal',
+      links: [
+        { label: 'Hakkımızda', to: '/hakkimizda', count: 0 },
+        { label: 'Sıkça Sorulan Sorular', to: '/sss', count: 0 },
+        { label: 'İletişim', to: '/iletisim', count: 0 },
+        { label: 'Gizlilik Politikası', to: '/gizlilik', count: 0 },
+        { label: 'İade ve Değişim', to: '/iade', count: 0 },
+        { label: 'Kullanım Koşulları', to: '/kullanim-kosullari', count: 0 },
+      ],
+    },
   ].filter((group) => group.links.length),
 )
 </script>

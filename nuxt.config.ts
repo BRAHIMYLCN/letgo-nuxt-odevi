@@ -26,6 +26,13 @@ export default defineNuxtConfig({
     '/marka/**': { ssr: true },
     '/kampanya/**': { ssr: true },
     '/urun/**': { ssr: true },
+    // Bilgi sayfaları seyrek değişir; build sırasında statik HTML üretilir (SSG)
+    '/hakkimizda': { prerender: true },
+    '/sss': { prerender: true },
+    '/iletisim': { prerender: true },
+    '/gizlilik': { prerender: true },
+    '/iade': { prerender: true },
+    '/kullanim-kosullari': { prerender: true },
     // Kullanıcıya özel sepet, ödeme ve favori sayfaları yalnız tarayıcıda çalışır (CSR)
     '/favoriler': { ssr: false },
     '/sepet': { ssr: false },
