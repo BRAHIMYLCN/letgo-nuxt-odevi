@@ -19,7 +19,7 @@ const tags = computed(() => [
 </script>
 
 <template>
-  <article class="card" :class="{ member: isMember }">
+  <article class="card" :class="{ member: isMember, 'no-payment': !product.payment }">
     <div class="photo">
       <ProductImage :src="product.images[0] ?? ''" alt="" :eager="eager" />
       <div class="flags">
@@ -49,12 +49,10 @@ const tags = computed(() => [
       </div>
     </div>
 
-    <!-- Güvence yoksa da yeri kalır, yan yana kartların başlıkları aynı hizada durur -->
-    <p class="payment" :class="product.payment">
-      <template v-if="product.payment">
-        <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="13" />
-        <span>{{ PAYMENT_LABELS[product.payment] }}</span>
-      </template>
+    <!-- Ödeme şeridi yoksa fotoğraf onun yüksekliğini alır, yan yana kart başlıkları aynı hizada kalır -->
+    <p v-if="product.payment" class="payment" :class="product.payment">
+      <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="13" />
+      <span>{{ PAYMENT_LABELS[product.payment] }}</span>
     </p>
 
     <div class="card-body">
@@ -78,8 +76,10 @@ const tags = computed(() => [
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
   overflow: hidden;
+  container-type: inline-size;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -104,8 +104,13 @@ const tags = computed(() => [
 
 .photo {
   position: relative;
+  flex-shrink: 0;
   height: var(--card-photo);
   background: var(--field);
+}
+
+.no-payment .photo {
+  height: calc(var(--card-photo) + var(--payment-height));
 }
 
 /* Gerçek letgo sol kenara yaslı dikey rozet yığını */
@@ -172,9 +177,10 @@ const tags = computed(() => [
 
 .payment {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 6px;
-  height: 26px;
+  height: var(--payment-height);
   overflow: hidden;
   padding-inline: 10px;
   font-size: 11.5px;
@@ -265,7 +271,57 @@ const tags = computed(() => [
 
 .bottom :deep(.price) {
   color: var(--text);
-  font-size: 17.5px;
-  font-weight: 800;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.bottom :deep(.price span),
+.bottom :deep(.price s) {
+  white-space: nowrap;
+}
+
+.bottom :deep(.badge) {
+  flex: none;
+}
+
+/* Dar kartlarda (232–250px masaüstü liste/slider ve 159–170px mobil) eski fiyat güncel fiyatın altına iner, taksit sağda aynı satırda kalır */
+@container (max-width: 265px) {
+  .bottom {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .bottom :deep(.price) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .bottom :deep(.price s) {
+    font-size: 11.5px;
+    line-height: 1.15;
+  }
+}
+
+@container (max-width: 190px) {
+  .card-body {
+    padding: 8px 10px 10px;
+  }
+
+  .bottom :deep(.price) {
+    font-size: 14.5px;
+  }
+
+  .bottom :deep(.price s) {
+    font-size: 11px;
+  }
+
+  .bottom :deep(.badge) {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
 }
 </style>
