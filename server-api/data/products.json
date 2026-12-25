@@ -46,7 +46,7 @@
     "city": "Ankara",
     "district": "Yenimahalle",
     "images": [
-      "/images/urunler/hatchback-mavi.svg"
+      "/images/urunler/vw-golf.webp"
     ],
     "variants": [],
     "sellerId": "s3",
@@ -74,7 +74,7 @@
     "city": "Bursa",
     "district": "Osmangazi",
     "images": [
-      "/images/urunler/sedan-gri.svg"
+      "/images/urunler/vw-passat.webp"
     ],
     "variants": [],
     "sellerId": "s10",
@@ -102,7 +102,7 @@
     "city": "İzmir",
     "district": "Bornova",
     "images": [
-      "/images/urunler/hatchback-kirmizi.svg"
+      "/images/urunler/renault-clio.webp"
     ],
     "variants": [],
     "sellerId": "s5",
@@ -130,7 +130,7 @@
     "city": "Konya",
     "district": "Meram",
     "images": [
-      "/images/urunler/sedan-beyaz.svg"
+      "/images/urunler/renault-megane.webp"
     ],
     "variants": [],
     "sellerId": "s12",
@@ -158,7 +158,7 @@
     "city": "Ankara",
     "district": "Çankaya",
     "images": [
-      "/images/urunler/suv-mavi.svg"
+      "/images/urunler/togg-t10x.webp"
     ],
     "variants": [],
     "sellerId": "s7",
@@ -186,7 +186,7 @@
     "city": "Antalya",
     "district": "Konyaaltı",
     "images": [
-      "/images/urunler/sedan-lacivert.svg"
+      "/images/urunler/toyota-corolla.webp"
     ],
     "variants": [],
     "sellerId": "s2",
@@ -214,7 +214,7 @@
     "city": "Eskişehir",
     "district": "Odunpazarı",
     "images": [
-      "/images/urunler/suv-kirmizi.svg"
+      "/images/urunler/toyota-chr.webp"
     ],
     "variants": [],
     "sellerId": "s9",
@@ -242,7 +242,7 @@
     "city": "İstanbul",
     "district": "Beşiktaş",
     "images": [
-      "/images/urunler/sedan-siyah.svg"
+      "/images/urunler/mercedes-c200.webp"
     ],
     "variants": [],
     "sellerId": "s4",
@@ -270,7 +270,7 @@
     "city": "Kayseri",
     "district": "Melikgazi",
     "images": [
-      "/images/urunler/sedan-kirmizi.svg"
+      "/images/urunler/renault-toros.webp"
     ],
     "variants": [],
     "sellerId": "s11",
@@ -422,7 +422,7 @@
     "city": "Ankara",
     "district": "Keçiören",
     "images": [
-      "/images/urunler/telefon-mavi.svg"
+      "/images/urunler/iphone-13.webp"
     ],
     "variants": [
       {
@@ -472,7 +472,7 @@
     "city": "Adana",
     "district": "Seyhan",
     "images": [
-      "/images/urunler/telefon-siyah.svg"
+      "/images/urunler/iphone-11.webp"
     ],
     "variants": [],
     "sellerId": "s3",
@@ -500,7 +500,7 @@
     "city": "İzmir",
     "district": "Karşıyaka",
     "images": [
-      "/images/urunler/telefon-mor.svg"
+      "/images/urunler/galaxy-a55.webp"
     ],
     "variants": [
       {
@@ -550,7 +550,7 @@
     "city": "Bursa",
     "district": "Nilüfer",
     "images": [
-      "/images/urunler/telefon-mor.svg"
+      "/images/urunler/galaxy-z-flip.webp"
     ],
     "variants": [],
     "sellerId": "s5",
@@ -578,7 +578,7 @@
     "city": "Gaziantep",
     "district": "Şehitkamil",
     "images": [
-      "/images/urunler/telefon-siyah.svg"
+      "/images/urunler/redmi-note-14.webp"
     ],
     "variants": [
       {
@@ -649,7 +649,7 @@
     "city": "İstanbul",
     "district": "Üsküdar",
     "images": [
-      "/images/urunler/telefon-mavi.svg"
+      "/images/urunler/xiaomi-14t-pro.webp"
     ],
     "variants": [],
     "sellerId": "s7",
@@ -677,7 +677,7 @@
     "city": "Mersin",
     "district": "Mezitli",
     "images": [
-      "/images/urunler/kilif.svg"
+      "/images/urunler/iphone-kilif.webp"
     ],
     "variants": [],
     "sellerId": "s2",
@@ -705,7 +705,7 @@
     "city": "Denizli",
     "district": "Pamukkale",
     "images": [
-      "/images/urunler/sarj.svg"
+      "/images/urunler/samsung-sarj.webp"
     ],
     "variants": [],
     "sellerId": "s9",
@@ -848,7 +848,7 @@
     "city": "İzmir",
     "district": "Karşıyaka",
     "images": [
-      "/images/urunler/kulaklik.svg"
+      "/images/urunler/sony-kulaklik.webp"
     ],
     "variants": [
       {
@@ -898,7 +898,7 @@
     "city": "Antalya",
     "district": "Konyaaltı",
     "images": [
-      "/images/urunler/televizyon.svg"
+      "/images/urunler/lg-oled-tv.webp"
     ],
     "variants": [],
     "sellerId": "s8",
@@ -926,7 +926,7 @@
     "city": "Eskişehir",
     "district": "Odunpazarı",
     "images": [
-      "/images/urunler/fotograf-makinesi.svg"
+      "/images/urunler/canon-250d.webp"
     ],
     "variants": [],
     "sellerId": "s3",
@@ -954,7 +954,7 @@
     "city": "Samsun",
     "district": "İlkadım",
     "images": [
-      "/images/urunler/hoparlor.svg"
+      "/images/urunler/jbl-hoparlor.webp"
     ],
     "variants": [
       {
@@ -1004,7 +1004,7 @@
     "city": "Trabzon",
     "district": "Ortahisar",
     "images": [
-      "/images/urunler/tablet.svg"
+      "/images/urunler/galaxy-tab-s9.webp"
     ],
     "variants": [],
     "sellerId": "s5",
@@ -1032,7 +1032,7 @@
     "city": "Bursa",
     "district": "Osmangazi",
     "images": [
-      "/images/urunler/monitor.svg"
+      "/images/urunler/lg-monitor.webp"
     ],
     "variants": [],
     "sellerId": "s12",
@@ -1060,7 +1060,7 @@
     "city": "Ankara",
     "district": "Çankaya",
     "images": [
-      "/images/urunler/oyun-kolu.svg"
+      "/images/urunler/sony-dualsense.webp"
     ],
     "variants": [],
     "sellerId": "s7",
@@ -1229,7 +1229,7 @@
     "city": "Eskişehir",
     "district": "Odunpazarı",
     "images": [
-      "/images/urunler/masa.svg"
+      "/images/urunler/ikea-masa.webp"
     ],
     "variants": [],
     "sellerId": "s1",
@@ -1257,7 +1257,7 @@
     "city": "Bursa",
     "district": "Osmangazi",
     "images": [
-      "/images/urunler/supurge.svg"
+      "/images/urunler/dyson-supurge.webp"
     ],
     "variants": [],
     "sellerId": "s8",
@@ -1285,7 +1285,7 @@
     "city": "Adana",
     "district": "Seyhan",
     "images": [
-      "/images/urunler/buzdolabi.svg"
+      "/images/urunler/arcelik-buzdolabi.webp"
     ],
     "variants": [],
     "sellerId": "s3",
@@ -1313,7 +1313,7 @@
     "city": "Muğla",
     "district": "Fethiye",
     "images": [
-      "/images/urunler/kahve-makinesi.svg"
+      "/images/urunler/philips-espresso.webp"
     ],
     "variants": [],
     "sellerId": "s10",
@@ -1341,7 +1341,7 @@
     "city": "Kocaeli",
     "district": "İzmit",
     "images": [
-      "/images/urunler/lambader.svg"
+      "/images/urunler/ikea-lambader.webp"
     ],
     "variants": [],
     "sellerId": "s5",
@@ -1369,7 +1369,7 @@
     "city": "İzmir",
     "district": "Konak",
     "images": [
-      "/images/urunler/scooter-gri.svg"
+      "/images/urunler/honda-pcx.webp"
     ],
     "variants": [],
     "sellerId": "s12",
@@ -1397,7 +1397,7 @@
     "city": "İstanbul",
     "district": "Üsküdar",
     "images": [
-      "/images/urunler/motor-naked.svg"
+      "/images/urunler/yamaha-mt-07.webp"
     ],
     "variants": [],
     "sellerId": "s7",
@@ -1425,7 +1425,7 @@
     "city": "Antalya",
     "district": "Konyaaltı",
     "images": [
-      "/images/urunler/scooter-mint.svg"
+      "/images/urunler/vespa-primavera.webp"
     ],
     "variants": [],
     "sellerId": "s2",
@@ -1453,7 +1453,7 @@
     "city": "Ankara",
     "district": "Yenimahalle",
     "images": [
-      "/images/urunler/motor-kirmizi.svg"
+      "/images/urunler/honda-cb650r.webp"
     ],
     "variants": [],
     "sellerId": "s9",
@@ -1481,7 +1481,7 @@
     "city": "Mersin",
     "district": "Mezitli",
     "images": [
-      "/images/urunler/scooter-mavi.svg"
+      "/images/urunler/yamaha-nmax.webp"
     ],
     "variants": [],
     "sellerId": "s4",
@@ -1509,7 +1509,7 @@
     "city": "Denizli",
     "district": "Pamukkale",
     "images": [
-      "/images/urunler/motor-cross.svg"
+      "/images/urunler/yamaha-wr250f.webp"
     ],
     "variants": [],
     "sellerId": "s11",
@@ -1537,7 +1537,7 @@
     "city": "Bursa",
     "district": "Osmangazi",
     "images": [
-      "/images/urunler/kask.svg"
+      "/images/urunler/motosiklet-kaski.webp"
     ],
     "variants": [
       {
@@ -1594,7 +1594,7 @@
     "city": "İzmir",
     "district": "Karşıyaka",
     "images": [
-      "/images/urunler/eldiven.svg"
+      "/images/urunler/motosiklet-eldiveni.webp"
     ],
     "variants": [
       {
@@ -1651,7 +1651,7 @@
     "city": "Gaziantep",
     "district": "Şehitkamil",
     "images": [
-      "/images/urunler/scooter-kirmizi.svg"
+      "/images/urunler/honda-activa.webp"
     ],
     "variants": [],
     "sellerId": "s8",
@@ -1679,7 +1679,7 @@
     "city": "Ankara",
     "district": "Yenimahalle",
     "images": [
-      "/images/urunler/ceket-siyah.svg"
+      "/images/urunler/motosiklet-montu.webp"
     ],
     "variants": [
       {
@@ -1736,7 +1736,7 @@
     "city": "İstanbul",
     "district": "Şişli",
     "images": [
-      "/images/urunler/ayakkabi-beyaz.svg"
+      "/images/urunler/nike-af1.webp"
     ],
     "variants": [
       {
@@ -1793,7 +1793,7 @@
     "city": "Ankara",
     "district": "Keçiören",
     "images": [
-      "/images/urunler/ayakkabi-mavi.svg"
+      "/images/urunler/adidas-kosu.webp"
     ],
     "variants": [
       {
@@ -1850,7 +1850,7 @@
     "city": "İzmir",
     "district": "Konak",
     "images": [
-      "/images/urunler/ceket-kot.svg"
+      "/images/urunler/kot-ceket.webp"
     ],
     "variants": [
       {
@@ -1907,7 +1907,7 @@
     "city": "Bursa",
     "district": "Nilüfer",
     "images": [
-      "/images/urunler/jean.svg"
+      "/images/urunler/mavi-jean.webp"
     ],
     "variants": [
       {
@@ -1964,7 +1964,7 @@
     "city": "İstanbul",
     "district": "Şişli",
     "images": [
-      "/images/urunler/ceket-siyah.svg"
+      "/images/urunler/siyah-deri-ceket.webp"
     ],
     "variants": [
       {
@@ -2021,7 +2021,7 @@
     "city": "Eskişehir",
     "district": "Odunpazarı",
     "images": [
-      "/images/urunler/kol-saati.svg"
+      "/images/urunler/casio-saat.webp"
     ],
     "variants": [],
     "sellerId": "s9",
@@ -2049,7 +2049,7 @@
     "city": "Kayseri",
     "district": "Kocasinan",
     "images": [
-      "/images/urunler/canta-spor.svg"
+      "/images/urunler/spor-canta.webp"
     ],
     "variants": [],
     "sellerId": "s4",
@@ -2077,7 +2077,7 @@
     "city": "Antalya",
     "district": "Muratpaşa",
     "images": [
-      "/images/urunler/canta-deri.svg"
+      "/images/urunler/deri-canta.webp"
     ],
     "variants": [],
     "sellerId": "s11",
@@ -2105,7 +2105,7 @@
     "city": "Muğla",
     "district": "Fethiye",
     "images": [
-      "/images/urunler/gozluk.svg"
+      "/images/urunler/gunes-gozlugu.webp"
     ],
     "variants": [],
     "sellerId": "s6",
@@ -2133,7 +2133,7 @@
     "city": "Adana",
     "district": "Seyhan",
     "images": [
-      "/images/urunler/elbise.svg"
+      "/images/urunler/yazlik-elbise.webp"
     ],
     "variants": [
       {
@@ -2218,7 +2218,7 @@
     "city": "Ankara",
     "district": "Yenimahalle",
     "images": [
-      "/images/urunler/mama-sandalyesi.svg"
+      "/images/urunler/mama-sandalyesi.webp"
     ],
     "variants": [],
     "sellerId": "s3",
@@ -2246,7 +2246,7 @@
     "city": "İzmir",
     "district": "Karşıyaka",
     "images": [
-      "/images/urunler/besik.svg"
+      "/images/urunler/ahsap-besik.webp"
     ],
     "variants": [],
     "sellerId": "s10",
@@ -2274,7 +2274,7 @@
     "city": "Bursa",
     "district": "Nilüfer",
     "images": [
-      "/images/urunler/lego.svg"
+      "/images/urunler/lego-kutu.webp"
     ],
     "variants": [],
     "sellerId": "s5",
@@ -2302,7 +2302,7 @@
     "city": "Kocaeli",
     "district": "Gebze",
     "images": [
-      "/images/urunler/oyuncak-araba.svg"
+      "/images/urunler/lego-araba.webp"
     ],
     "variants": [],
     "sellerId": "s12",
@@ -2330,7 +2330,7 @@
     "city": "Samsun",
     "district": "Atakum",
     "images": [
-      "/images/urunler/oyuncak-araba.svg"
+      "/images/urunler/kumandali-araba.webp"
     ],
     "variants": [],
     "sellerId": "s7",
@@ -2358,7 +2358,7 @@
     "city": "Denizli",
     "district": "Merkezefendi",
     "images": [
-      "/images/urunler/pelus-ayi.svg"
+      "/images/urunler/pelus-ayi.webp"
     ],
     "variants": [],
     "sellerId": "s2",
@@ -2386,7 +2386,7 @@
     "city": "Konya",
     "district": "Selçuklu",
     "images": [
-      "/images/urunler/bebek-telsizi.svg"
+      "/images/urunler/bebek-telsizi.webp"
     ],
     "variants": [],
     "sellerId": "s9",
@@ -2414,7 +2414,7 @@
     "city": "Eskişehir",
     "district": "Tepebaşı",
     "images": [
-      "/images/urunler/yapboz.svg"
+      "/images/urunler/ahsap-yapboz.webp"
     ],
     "variants": [],
     "sellerId": "s4",
@@ -2442,7 +2442,7 @@
     "city": "Trabzon",
     "district": "Ortahisar",
     "images": [
-      "/images/urunler/cocuk-bisikleti.svg"
+      "/images/urunler/uc-tekerlekli-bisiklet.webp"
     ],
     "variants": [],
     "sellerId": "s11",
@@ -2470,7 +2470,7 @@
     "city": "İstanbul",
     "district": "Şişli",
     "images": [
-      "/images/urunler/gramofon.svg"
+      "/images/urunler/gramofon.webp"
     ],
     "variants": [],
     "sellerId": "s6",
@@ -2498,7 +2498,7 @@
     "city": "İzmir",
     "district": "Karşıyaka",
     "images": [
-      "/images/urunler/radyo.svg"
+      "/images/urunler/lambali-radyo.webp"
     ],
     "variants": [],
     "sellerId": "s1",
@@ -2526,7 +2526,7 @@
     "city": "Ankara",
     "district": "Keçiören",
     "images": [
-      "/images/urunler/duvar-saati.svg"
+      "/images/urunler/duvar-saati.webp"
     ],
     "variants": [],
     "sellerId": "s8",
@@ -2554,7 +2554,7 @@
     "city": "Kütahya",
     "district": "Merkez",
     "images": [
-      "/images/urunler/vazo.svg"
+      "/images/urunler/porselen-vazo.webp"
     ],
     "variants": [],
     "sellerId": "s3",
@@ -2582,7 +2582,7 @@
     "city": "Bursa",
     "district": "Osmangazi",
     "images": [
-      "/images/urunler/daktilo.svg"
+      "/images/urunler/mekanik-daktilo.webp"
     ],
     "variants": [],
     "sellerId": "s10",
@@ -2610,7 +2610,7 @@
     "city": "Eskişehir",
     "district": "Odunpazarı",
     "images": [
-      "/images/urunler/fotograf-makinesi.svg"
+      "/images/urunler/koruklu-makine.webp"
     ],
     "variants": [],
     "sellerId": "s5",
@@ -2638,7 +2638,7 @@
     "city": "İstanbul",
     "district": "Beşiktaş",
     "images": [
-      "/images/urunler/plak.svg"
+      "/images/urunler/plak-koleksiyonu.webp"
     ],
     "variants": [],
     "sellerId": "s12",
@@ -2666,7 +2666,7 @@
     "city": "Gaziantep",
     "district": "Şahinbey",
     "images": [
-      "/images/urunler/cezve.svg"
+      "/images/urunler/bakir-cezve.webp"
     ],
     "variants": [],
     "sellerId": "s7",
@@ -2694,7 +2694,7 @@
     "city": "Kayseri",
     "district": "Kocasinan",
     "images": [
-      "/images/urunler/gaz-lambasi.svg"
+      "/images/urunler/gaz-lambasi.webp"
     ],
     "variants": [],
     "sellerId": "s2",
@@ -2722,7 +2722,7 @@
     "city": "Konya",
     "district": "Selçuklu",
     "images": [
-      "/images/urunler/sandik.svg"
+      "/images/urunler/osmanli-sandik.webp"
     ],
     "variants": [],
     "sellerId": "s9",
@@ -2750,7 +2750,7 @@
     "city": "İstanbul",
     "district": "Beşiktaş",
     "images": [
-      "/images/urunler/kedi-evi.svg"
+      "/images/urunler/kedi-evi.webp"
     ],
     "variants": [],
     "sellerId": "s4",
@@ -2778,7 +2778,7 @@
     "city": "Ankara",
     "district": "Keçiören",
     "images": [
-      "/images/urunler/akvaryum.svg"
+      "/images/urunler/akvaryum.webp"
     ],
     "variants": [],
     "sellerId": "s11",
@@ -2806,7 +2806,7 @@
     "city": "İzmir",
     "district": "Konak",
     "images": [
-      "/images/urunler/mama-kedi.svg"
+      "/images/urunler/kedi-mamasi.webp"
     ],
     "variants": [],
     "sellerId": "s6",
@@ -2834,7 +2834,7 @@
     "city": "Bursa",
     "district": "Nilüfer",
     "images": [
-      "/images/urunler/mama-kopek.svg"
+      "/images/urunler/kopek-mamasi.webp"
     ],
     "variants": [],
     "sellerId": "s1",
@@ -2862,7 +2862,7 @@
     "city": "Antalya",
     "district": "Konyaaltı",
     "images": [
-      "/images/urunler/tasima-cantasi.svg"
+      "/images/urunler/kedi-tasima.webp"
     ],
     "variants": [],
     "sellerId": "s8",
@@ -2890,7 +2890,7 @@
     "city": "Mersin",
     "district": "Yenişehir",
     "images": [
-      "/images/urunler/tasma.svg"
+      "/images/urunler/kopek-tasmasi.webp"
     ],
     "variants": [
       {
@@ -2940,7 +2940,7 @@
     "city": "Muğla",
     "district": "Fethiye",
     "images": [
-      "/images/urunler/kulube.svg"
+      "/images/urunler/kopek-kulubesi.webp"
     ],
     "variants": [],
     "sellerId": "s10",
@@ -2968,7 +2968,7 @@
     "city": "Adana",
     "district": "Seyhan",
     "images": [
-      "/images/urunler/kafes.svg"
+      "/images/urunler/kus-kafesi.webp"
     ],
     "variants": [],
     "sellerId": "s5",
@@ -2996,7 +2996,7 @@
     "city": "Kocaeli",
     "district": "Gebze",
     "images": [
-      "/images/urunler/mama-kabi.svg"
+      "/images/urunler/otomatik-mama-kabi.webp"
     ],
     "variants": [],
     "sellerId": "s12",
@@ -3024,7 +3024,7 @@
     "city": "Samsun",
     "district": "Atakum",
     "images": [
-      "/images/urunler/kedi-oyuncak.svg"
+      "/images/urunler/kedi-oyuncak.webp"
     ],
     "variants": [],
     "sellerId": "s7",
@@ -3080,7 +3080,7 @@
     "city": "İzmir",
     "district": "Konak",
     "images": [
-      "/images/urunler/sehir-bisikleti.svg"
+      "/images/urunler/bianchi-sehir.webp"
     ],
     "variants": [],
     "sellerId": "s9",
@@ -3108,7 +3108,7 @@
     "city": "Ankara",
     "district": "Çankaya",
     "images": [
-      "/images/urunler/kosu-bandi.svg"
+      "/images/urunler/kosu-bandi.webp"
     ],
     "variants": [],
     "sellerId": "s4",
@@ -3136,7 +3136,7 @@
     "city": "Bursa",
     "district": "Nilüfer",
     "images": [
-      "/images/urunler/dambil.svg"
+      "/images/urunler/dambil-seti.webp"
     ],
     "variants": [],
     "sellerId": "s11",
@@ -3164,7 +3164,7 @@
     "city": "Muğla",
     "district": "Fethiye",
     "images": [
-      "/images/urunler/cadir.svg"
+      "/images/urunler/kamp-cadiri.webp"
     ],
     "variants": [],
     "sellerId": "s6",
@@ -3192,7 +3192,7 @@
     "city": "Trabzon",
     "district": "Ortahisar",
     "images": [
-      "/images/urunler/canta-sirt.svg"
+      "/images/urunler/trekking-cantasi.webp"
     ],
     "variants": [],
     "sellerId": "s1",
@@ -3220,7 +3220,7 @@
     "city": "Samsun",
     "district": "İlkadım",
     "images": [
-      "/images/urunler/futbol-topu.svg"
+      "/images/urunler/futbol-topu.webp"
     ],
     "variants": [],
     "sellerId": "s8",
@@ -3248,7 +3248,7 @@
     "city": "Antalya",
     "district": "Muratpaşa",
     "images": [
-      "/images/urunler/raket.svg"
+      "/images/urunler/tenis-raketi.webp"
     ],
     "variants": [],
     "sellerId": "s3",
@@ -3276,7 +3276,7 @@
     "city": "İstanbul",
     "district": "Şişli",
     "images": [
-      "/images/urunler/kaykay.svg"
+      "/images/urunler/kaykay.webp"
     ],
     "variants": [],
     "sellerId": "s10",
@@ -3304,7 +3304,7 @@
     "city": "Denizli",
     "district": "Pamukkale",
     "images": [
-      "/images/urunler/mat.svg"
+      "/images/urunler/pilates-mati.webp"
     ],
     "variants": [
       {

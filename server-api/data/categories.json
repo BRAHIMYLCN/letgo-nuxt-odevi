@@ -103,7 +103,7 @@
     "slug": "motosiklet",
     "name": "Motosiklet",
     "color": "#ffe7dd",
-    "image": "/images/urunler/motor-naked.svg",
+    "image": "/images/urunler/yamaha-mt-07.webp",
     "subcategories": [
       {
         "slug": "scooter",
@@ -123,7 +123,7 @@
     "slug": "giyim-aksesuar",
     "name": "Giyim & Aksesuar",
     "color": "#fff3c4",
-    "image": "/images/urunler/ceket-siyah.svg",
+    "image": "/images/urunler/siyah-deri-ceket.webp",
     "subcategories": [
       {
         "slug": "ayakkabi",
@@ -167,7 +167,7 @@
     "slug": "antika",
     "name": "Antika",
     "color": "#f3eadb",
-    "image": "/images/urunler/gramofon.svg",
+    "image": "/images/urunler/gramofon.webp",
     "subcategories": [
       {
         "slug": "muzik-radyo",
@@ -191,7 +191,7 @@
     "slug": "pet-shop",
     "name": "Pet Shop",
     "color": "#e8f6dc",
-    "image": "/images/urunler/kedi-evi.svg",
+    "image": "/images/urunler/kedi-evi.webp",
     "subcategories": [
       {
         "slug": "yuva-kafes",
