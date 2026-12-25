@@ -1,11 +1,9 @@
 import { readFileSync } from 'node:fs'
-import type { Brand, Campaign, Category, Product, Review, Seller } from '../types'
+import type { Brand, Campaign, Category, Product, Review, Seller, Stored } from '../types'
 
 function load<T>(file: string): T {
   return JSON.parse(readFileSync(new URL(`./data/${file}`, import.meta.url), 'utf8')) as T
 }
-
-type Stored<T> = Omit<T, 'productCount'>
 
 export const products = load<Product[]>('products.json')
 export const sellers = load<Seller[]>('sellers.json')

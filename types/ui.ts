@@ -1,3 +1,4 @@
+import type { MaybeRefOrGetter } from 'vue'
 import type { ProductFilters } from './catalog'
 
 export type ToastKind = 'success' | 'error' | 'info'
@@ -35,4 +36,13 @@ export interface FilterChip {
   field: keyof ProductFilters
   value: string
   label: string
+}
+
+/** usePageSeo'nun aldığı sayfa bilgisi */
+export interface PageSeo {
+  /** Arama sayfasında başlık kelimeyle değişir, o yüzden ref de olabilir */
+  title: MaybeRefOrGetter<string>
+  description: string
+  /** Sitedeki yol: /images/... */
+  image?: string
 }

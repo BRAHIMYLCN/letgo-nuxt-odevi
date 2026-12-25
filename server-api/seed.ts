@@ -3,7 +3,18 @@
  * Çıktı her çalıştırmada aynıdır (rastgelelik yok), bu yüzden data/ klasörü repoda durur.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
-import type { Brand, Campaign, Category, Product, ProductCondition, ProductVariant, Review, Seller } from '../types'
+import type {
+  Brand,
+  Campaign,
+  Category,
+  Product,
+  ProductCondition,
+  ProductVariant,
+  Review,
+  SeedRow,
+  Seller,
+  VariantKey,
+} from '../types'
 import { slugify } from './text'
 
 const NOW = Date.parse('2026-12-25T12:00:00Z')
@@ -38,14 +49,16 @@ const brandNames = [
 ]
 const brands: Omit<Brand, 'productCount'>[] = brandNames.map((name) => ({ slug: slugify(name), name }))
 
-const sellers: Seller[] = [
+const SELLERS: [name: string, memberSince: number, rating: number, verified: boolean][] = [
   ['Mehmet K.', 2024, 4.8, true], ['Zeynep A.', 2022, 4.9, true], ['Burak T.', 2025, 4.2, false],
   ['Elif S.', 2021, 5, true], ['Can Y.', 2023, 4.5, false], ['Derya Ö.', 2020, 4.7, true],
   ['Kerem D.', 2026, 4, false], ['Selin B.', 2023, 4.6, true], ['Hakan U.', 2019, 4.4, true],
   ['Ayşe N.', 2024, 4.9, false], ['Oğuz P.', 2022, 4.3, false], ['İrem C.', 2025, 4.8, true],
-].map(([name, memberSince, rating, verified], i) => ({ id: `s${i + 1}`, name, memberSince, rating, verified }) as Seller)
+]
+const sellers = SELLERS.map(
+  ([name, memberSince, rating, verified], i): Seller => ({ id: `s${i + 1}`, name, memberSince, rating, verified }),
+)
 
-type VariantKey = 'hafiza' | 'ram' | 'beden' | 'numara' | 'renk'
 const VARIANTS: Record<VariantKey, [group: string, options: [label: string, diff: number, inStock?: boolean][]]> = {
   hafiza: ['Hafıza', [['128 GB', 0], ['256 GB', 3000], ['512 GB', 8000, false]]],
   ram: ['Bellek', [['16 GB', 0], ['32 GB', 6500]]],
@@ -54,10 +67,7 @@ const VARIANTS: Record<VariantKey, [group: string, options: [label: string, diff
   renk: ['Renk', [['Siyah', 0], ['Beyaz', 0], ['Lacivert', 0]]],
 }
 
-/** başlık, marka, fiyat, eski fiyat (0 = indirim yok), durum, şehir, görseller, satıcının notu, varyantlar */
-type Row = [string, string, number, number, string, string, string, string, VariantKey[]?]
-
-const rows: Record<string, Row[]> = {
+const rows: Record<string, SeedRow[]> = {
   araba: [
     ['Mercedes-Benz G63 AMG', 'Mercedes-Benz', 30000000, 0, 'y', 'İstanbul', 'g63-1.webp g63-2.webp', 'Garaj arabası, bütün bakımları yetkili serviste yapıldı.'],
     ['Volkswagen Golf 1.5 TSI 2022', 'Volkswagen', 1620000, 1690000, 'i', 'Ankara', 'hatchback-mavi.svg', '48.000 km, değişen parçası yok, iki lokal boyası var.'],
@@ -189,7 +199,9 @@ const brandSlugs = new Set(brands.map((b) => b.slug))
 
 const products: Product[] = Object.entries(rows).flatMap(([categorySlug, list], c) =>
   list.map(([title, brand, price, oldPrice, condition, city, images, note, variants = []], i): Product => {
-    const id = c * 10 + i + 1
+    // Her kategoriye 100 numara ayrılır; sona ilan eklemek öteki ilanların numarasını değiştirmez
+    const id = c * 100 + i + 1
+    const order = c * 10 + i + 1
     const state = CONDITION[condition]
     if (!state || !brandSlugs.has(slugify(brand))) throw new Error(`Hatalı satır: ${title}`)
     return {
@@ -214,12 +226,12 @@ const products: Product[] = Object.entries(rows).flatMap(([categorySlug, list], 
           inStock,
         }))
       }),
-      sellerId: `s${((id * 7) % sellers.length) + 1}`,
+      sellerId: `s${((order * 7) % sellers.length) + 1}`,
       // Araç ve büyük eşya kargoyla gitmez
-      freeShipping: price < 15000 && id % 3 !== 0 && categorySlug !== 'araba',
+      freeShipping: price < 15000 && order % 3 !== 0 && categorySlug !== 'araba',
       featured: FEATURED.has(title),
       // Kategoriler listede karışsın diye ilan saatleri dağıtılır (en eskisi yaklaşık 6 hafta)
-      createdAt: ago(((id * 37) % 101) * 10 + (id % 7)),
+      createdAt: ago(((order * 37) % 101) * 10 + (order % 7)),
     }
   }),
 )
@@ -239,22 +251,26 @@ const reviews: Review[] = products
   .flatMap((p) => Array.from({ length: p.id % 5 }, (_, i) => ({ p, i })))
   .map(({ p, i }, index) => {
     const [rating, comment] = COMMENTS[(p.id + i * 3) % COMMENTS.length]!
+    // Yorum ilandan sonra yazılır: ilanın yaşının %5'i ile %94'ü arası
+    const listingAge = (NOW - Date.parse(p.createdAt)) / HOUR
+    const share = (5 + ((p.id * 13 + i * 71) % 90)) / 100
     return {
       id: index + 1,
       productId: p.id,
       author: AUTHORS[(p.id * 2 + i) % AUTHORS.length]!,
       rating,
       comment,
-      createdAt: ago(20 + ((p.id * 13 + i * 71) % 900)),
+      createdAt: ago(listingAge * share),
     }
   })
 
-const campaigns: Campaign[] = [
+const CAMPAIGNS: Campaign[] = [
   { slug: 'telefon-firsatlari', title: 'Telefonunu yenile', subtitle: 'İndirimli telefon ve aksesuarlar tek yerde', image: 'iphone-16-pro-max.webp', colors: ['#e0293f', '#ff8a5c'], filter: { kategori: 'telefon', indirimli: true } },
   { slug: 'kargo-bizden', title: 'Kargo bizden', subtitle: 'Ücretsiz kargolu ilanlar kapına gelsin', image: 'hamur-makinesi.webp', colors: ['#0b7d6e', '#58cfa9'], filter: { ucretsizKargo: true } },
   { slug: 'evini-yenile', title: 'Evini baştan yarat', subtitle: 'Koltuktan kahve makinesine ikinci el ev eşyası', image: 'salon-2.webp', colors: ['#c0532f', '#f0a45d'], filter: { kategori: 'ev-yasam' } },
   { slug: 'oyun-zamani', title: 'Oyun zamanı', subtitle: 'Konsol, monitör ve oyuncu bilgisayarları', image: 'asus-rog-1.webp', colors: ['#4b2bbf', '#a064f5'], filter: { kategori: 'elektronik' } },
-].map((c) => ({ ...c, image: `/images/urunler/${c.image}` }) as Campaign)
+]
+const campaigns = CAMPAIGNS.map((c) => ({ ...c, image: `/images/urunler/${c.image}` }))
 
 const dir = new URL('./data/', import.meta.url)
 mkdirSync(dir, { recursive: true })
