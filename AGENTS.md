@@ -39,4 +39,4 @@ Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 
 
 Hocanın istekleri `hafiza/KONTROL-LISTESI.md`, letgo'nun bugünkü görünümü `hafiza/HEDEF-SITE.md`.
 Kararlar `hafiza/KARARLAR.md`, tuzaklar `hafiza/CIKARIMLAR.md`; gerekince aranır.
-Aşama 1–3 (sepet, ödeme, 6 SSG sayfa, 5 sütunlu footer, 100/100 gerçek WebP fotoğraf, letgo ürün/filtre/satıcı/ilan-ver/hızlı önizleme; 20 sayfa) tamamlandı; sırada Aşama 4 (Firebase Auth/Firestore, giriş/hesap/yorumlar) var (2026-12-25). Güncel durum beyinde: `beyin_not.py oku web-odevi Durum`.
+Aşama 1–4 (28 sayfa, 4 layout, 3 middleware, 7 store, 17 atom, 24 molecule, 22 organism, 20 API ucu, 6 Firestore koleksiyonu, `.env.example`, `firestore.rules`, 100/100 WebP fotoğraf) tamamlandı; sırada Aşama 5 (son denetim, rapor, video metni, temizlik, `main` birleştirmesi ve UBS paketi) var (2026-12-25). Güncel durum beyinde: `beyin_not.py oku web-odevi Durum`.

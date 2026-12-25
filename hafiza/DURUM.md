@@ -1,26 +1,25 @@
 # Durum — letgo (son güncelleme: 2026-12-25)
 ## Neredeyiz
-5 aşamalı melez planın **1., 2. ve 3. aşaması tamamlandı**: gezinme (7 SSR), 6 SSG bilgi sayfası, 4 CSR sayfa (favoriler, sepet, ödeme, ilan ver), **100/100 gerçek serbest lisanslı WebP ürün ve 10/10 kategori fotoğrafı**, `QuickViewModal`, `/satici/[id]`, kırmızı `+ Sat` (`/ilan-ver`), letgo düzeninde ürün sayfası, ayrı kutulu `BaseToggle` filtre paneli ve 5 sütunlu footer hazır. Dal `feat/arayuz`; `main` ilk aşamada, push yok.
+5 aşamalı melez planın **1., 2., 3. ve 4. aşaması tamamlandı**: 28 sayfa (**7 SSR**, **6 SSG**, **9 CSR**), **4/4 layout** (`default`, `checkout`, `auth`, `account`), **3/3 middleware** (`cart-not-empty`, `auth`, `guest`), **7/5 store**, **17/15 atom**, **24/12 molecule**, **22/8 organism**, **20/12 Express ucu**, **6/4 Firestore koleksiyonu**, `.env.example`, `firestore.rules`, **100/100 gerçek WebP fotoğraf** ve `.env` boşken çökmeyen demo test kullanıcısı modu hazır. Dal `feat/arayuz`; `main` ilk aşamada, push yok.
 
 | Asgari | Var | Gereken |
 | --- | --- | --- |
-| Sayfa | 20 | 15 (zorunlu listede 24) |
-| Layout | 2 | 4 (`auth`, `account` eksik) |
-| Atom / molecule / organism | 17 / 24 / 20 | 15 / 12 / 8 |
-| Store | 5 | 5 (`auth` eklenecek) |
-| Composable | 8 | 6 (`useAuth` eklenecek) |
-| Middleware | 1 | 3 (`auth`, `guest` eksik) |
+| Sayfa | 28 | 15 (zorunlu listede 24) |
+| Layout | 4 | 4 |
+| Atom / molecule / organism | 17 / 24 / 22 | 15 / 12 / 8 |
+| Store | 7 | 5 |
+| Composable | 9 | 6 |
+| Middleware | 3 | 3 |
 | Express ucu | 20 | 12 |
-| Firestore koleksiyonu | 0 | 4 |
-| SSR / SSG / CSR | 7 / 6 / 4 | 6 / 4 / 2 |
+| Firestore koleksiyonu | 6 | 4 |
+| SSR / SSG / CSR | 7 / 6 / 9 | 6 / 4 / 2 |
 Ayrıntılı liste: `hafiza/KONTROL-LISTESI.md`. Ödev belgesinin tamamı: `hafiza/ODEV-METNI.txt`.
 ## Son yapılan
-- 2026-12-25 Aşama 3 tamamlandı: 87 ilan + 4 kategori fotoğrafı Wikimedia/Openverse'ten gözle seçilip WebP yapıldı (`docs/FOTOGRAFLAR.md`, 100/100 gerçek fotoğraf); `QuickViewModal`, `/satici/[id]`, `+ Sat` (`/ilan-ver` canlı kart önizlemeli), letgo ürün sayfası (`ProductSummary` + `ProductPurchaseBox`), ayrı kutulu `BaseToggle` filtre paneli + `ProductListing` düzeltmeleri, `ProductCard` taksit rozeti düzeltmesi; `typecheck`, `build`, `generate` (336 rota) ve 4 ekran genişliği 0 hatayla geçti
-- 2026-12-25 Aşama 2 tamamlandı: 6 SSG bilgi sayfası, `FaqItem`, 5 sütunlu `AppFooter` ve `MobileMenu` kurumsal linkleri
-- 2026-12-25 Aşama 1 tamamlandı: `GET /api/banners`, 3 yeni atom (`BaseToggle`, `BaseSpinner`, `BaseRadio` → 17/15), tam `routeRules`, `useFormValidation`, `stores/checkout.ts`, `layouts/checkout.vue`, `cart-not-empty`, ortak `AddressModal`, 4 ödeme sayfası
+- 2026-12-25 Aşama 4 tamamlandı: `firebase` (`auth` + `firestore/lite`), boş yer tutuculu `.env.example`, `firestore.rules`, `utils/firebaseDb.ts`, `stores/auth.ts`, `stores/reviews.ts`, `plugins/firebase.client.ts` (`.env` boşken çökmez, `nuxtApp.payload.serverRendered` ile SSR hidrasyon/CSR middleware ayrımı), `useAuth`, `auth`/`guest` middleware, `layouts/auth.vue`, `layouts/account.vue`, `AccountSidebar`, `LoginModal` + üst çubuk pembe `Giriş`/`Deniz`, `/giris`, `/kayit`, `/sifre-sifirla`, `/hesabim/**`, misafir uyumlu `/favoriler`, ürün detayında yorum yazma ve demo test kullanıcısı + örnek sipariş (`LTG-ORNEK-1001`)
+- 2026-12-25 Aşama 3 Claude (Opus) + Codex denetiminden geçti ve 9 gerçek hata düzeltildi (AI-LOG 16)
+- 2026-12-25 Aşama 1–3 tamamlandı (sepet, ödeme, 6 SSG bilgi sayfası, 5 sütunlu footer, 100/100 gerçek WebP fotoğraf, `QuickViewModal`, `/satici/[id]`, `+ Sat`, letgo ürün/filtre düzeni)
 ## Sıradaki
-1. Aşama 4: Firebase (`firebase/auth` + `firebase/firestore/lite`), `.env` boşken çökmeyen `plugins/firebase.client.ts`, `stores/auth.ts`, `useAuth`, `auth`/`guest` middleware, `layouts/auth.vue`, `layouts/account.vue`, `/giris`, `/kayit`, `/sifre-sifirla`, **Giriş modalı** + üst çubuk `Giriş` düğmesi, `/hesabim` + alt sayfalar (`siparisler`, `siparisler/[id]`, `adresler`, `yorumlar`), `/favoriler` (`account` layout), ürün detayında yorum yazma + Firestore yorumlarını gösterme, `firestore.rules`, test kullanıcısı ve örnek sipariş
-2. Aşama 5: Bağımsız denetim (Claude + Codex), README, rapor, 7,5 dk video akış metni, `main` birleştirmesi ve 3 dosyalı UBS paketi
+1. Aşama 5: Son bağımsız denetim (Claude + Codex), README, en çok 2 sayfa rapor, 7,5 dk video akış metni, onaylı temizlik (`AGENTS.md` beyin satırı ve iç devir notları), `feat/arayuz` → `main` birleştirmesi (squash olmadan), boş klasörde `npm install` provası ve `isim_soyisim_numara` 3 dosyalı UBS zip
 ## Açık sorular
-- Yolo: Firebase projesi + Auth/Firestore + `.env` değerleri, `.env.example` onayı, GitHub public depo ve push onayı
+- Yolo: gerçek Firebase `.env` değerlerini kendi tarafında girmek, GitHub public depo ve push onayı, ilk 13 ilanın (19 `.webp`) kaynak/lisans doğrulaması, teslim öncesi temizlik onayı
 - Hocaya: hedef site onayı, Firebase'li projeyi nasıl açacağı, kesin teslim tarihi
