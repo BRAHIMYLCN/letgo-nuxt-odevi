@@ -18,6 +18,11 @@ export default defineNuxtConfig({
     },
   },
 
+  routeRules: {
+    // Favoriler tarayıcıda saklanır, sunucunun gösterecek bir şeyi yoktur (CSR)
+    '/favoriler': { ssr: false },
+  },
+
   nitro: {
     prerender: {
       // "?sayfa=2" gibi adresler ayrı dosya olamaz. Hepsi aynı önbellek dosyasına
