@@ -1,24 +1,27 @@
 <script setup lang="ts">
 const catalog = useCatalogStore()
 
-const columns = computed(() => [
-  {
-    title: 'Kategoriler',
-    links: catalog.categories.map((c) => ({ label: c.name, to: `/kategori/${c.slug}` })),
-  },
-  {
-    title: 'Kampanyalar',
-    links: catalog.campaigns.map((c) => ({ label: c.title, to: `/kampanya/${c.slug}` })),
-  },
-  {
-    title: 'Keşfet',
-    links: [
-      { label: 'Ana sayfa', to: '/' },
-      { label: 'Tüm ilanlar', to: '/ara' },
-      { label: 'İndirimdekiler', to: '/ara?indirimli=true' },
-    ],
-  },
-])
+// Listesi gelmeyen sütun çizilmez, altı boş başlık kalmasın
+const columns = computed(() =>
+  [
+    {
+      title: 'Kategoriler',
+      links: catalog.categories.map((c) => ({ label: c.name, to: `/kategori/${c.slug}` })),
+    },
+    {
+      title: 'Kampanyalar',
+      links: catalog.campaigns.map((c) => ({ label: c.title, to: `/kampanya/${c.slug}` })),
+    },
+    {
+      title: 'Keşfet',
+      links: [
+        { label: 'Ana sayfa', to: '/' },
+        { label: 'Tüm ilanlar', to: '/ara' },
+        { label: 'İndirimdekiler', to: '/ara?indirimli=true' },
+      ],
+    },
+  ].filter((column) => column.links.length > 0),
+)
 </script>
 
 <template>
