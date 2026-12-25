@@ -71,7 +71,8 @@ const drawerTitle = computed(() =>
             {{ cart.shipping === 0 ? 'Ücretsiz' : formatPrice(cart.shipping) }}
           </span>
         </div>
-        <BaseButton to="/sepet" block @click="closeMiniCart">Sepete git</BaseButton>
+        <BaseButton to="/odeme/adres" block @click="closeMiniCart">Ödemeye geç</BaseButton>
+        <BaseButton to="/sepet" variant="soft" block @click="closeMiniCart">Sepete git</BaseButton>
       </div>
     </template>
   </SideDrawer>

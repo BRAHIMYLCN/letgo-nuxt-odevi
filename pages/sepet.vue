@@ -95,10 +95,8 @@ watch(
 
         <div class="aside">
           <CheckoutSummary>
-            <BaseButton to="/ara" variant="soft" block>Alışverişe devam et</BaseButton>
-            <p class="checkout-note">
-              Ödeme adımları (adres, kargo, kart) bir sonraki aşamada bağlanacak.
-            </p>
+            <BaseButton to="/odeme/adres" block>Ödemeye geç</BaseButton>
+            <BaseButton to="/ara" variant="outline" block>Alışverişe devam et</BaseButton>
           </CheckoutSummary>
         </div>
       </div>
@@ -168,12 +166,6 @@ watch(
 .aside {
   position: sticky;
   top: 90px;
-}
-
-.checkout-note {
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
 }
 
 .skeleton-card {

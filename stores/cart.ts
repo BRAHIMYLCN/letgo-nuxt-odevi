@@ -25,6 +25,13 @@ export const useCartStore = defineStore('cart', () => {
 
   const find = (key: string) => items.value.find((item) => item.key === key)
 
+  /** Route middleware'i onNuxtReady'den önce çalışır; tarayıcı kaydını eşzamanlı okur. */
+  function hydrateFromStorage() {
+    if (loaded.value || !import.meta.client) return
+    items.value = parseStoredCart(localStorage.getItem('sepet'))
+    loaded.value = true
+  }
+
   function add(
     product: Product,
     selectedVariants: ProductVariant[] = [],
@@ -176,6 +183,7 @@ export const useCartStore = defineStore('cart', () => {
     total,
     isEmpty,
     find,
+    hydrateFromStorage,
     add,
     setQuantity,
     remove,

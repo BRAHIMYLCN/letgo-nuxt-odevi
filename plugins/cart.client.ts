@@ -6,10 +6,9 @@ export default defineNuxtPlugin(() => {
   const { refresh } = useCart()
 
   // Sunucu tarayıcıdaki sepeti bilmez. Hidrasyon farkı olmasın diye
-  // kayıt, sayfa hazır olduktan sonra okunur.
+  // kayıt, sayfa hazır olduktan sonra okunur (middleware zaten okumuşsa tekrar etmez).
   onNuxtReady(() => {
-    cart.items = parseStoredCart(localStorage.getItem(KEY))
-    cart.loaded = true
+    cart.hydrateFromStorage()
     if (cart.items.length) void refresh({ force: true })
 
     watch(
