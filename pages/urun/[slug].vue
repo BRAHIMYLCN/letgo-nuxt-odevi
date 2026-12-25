@@ -86,7 +86,15 @@ usePageSeo({
       </div>
     </div>
 
-    <ReviewList v-if="reviews" class="box" :reviews="reviews.data" :rating="product.rating" />
+    <ReviewList
+      v-if="reviews"
+      class="box"
+      :reviews="reviews.data"
+      :rating="product.rating"
+      :product-id="product.id"
+      :product-slug="product.slug"
+      :product-title="product.title"
+    />
     <StatusMessage v-else title="Yorumlar yüklenemedi" icon="alert">
       <BaseButton @click="retryReviews()">Tekrar dene</BaseButton>
     </StatusMessage>

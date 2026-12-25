@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import type { ApiResponse, Product } from '~/types'
 
+// Hesap layout'u kullanılır ama auth middleware konmaz: misafir favorileri bozulmasın
+definePageMeta({ layout: 'account' })
+
 const favorites = useFavoritesStore()
 const api = useApi()
 
