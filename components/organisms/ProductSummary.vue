@@ -20,13 +20,14 @@ const extra = computed(() =>
 )
 const price = computed(() => props.product.price + extra.value)
 const oldPrice = computed(() => props.product.oldPrice && props.product.oldPrice + extra.value)
+const discount = computed(() => discountPercent(price.value, oldPrice.value))
 </script>
 
 <template>
   <div class="summary">
     <div class="badges">
       <BaseBadge v-if="product.featured">Öne çıkan</BaseBadge>
-      <BaseBadge v-if="oldPrice" tone="discount">%{{ discountPercent(price, oldPrice) }} indirim</BaseBadge>
+      <BaseBadge v-if="discount" tone="discount">%{{ discount }} indirim</BaseBadge>
       <BaseBadge v-if="product.freeShipping" tone="success">
         <BaseIcon name="truck" :size="14" /> Ücretsiz kargo
       </BaseBadge>
