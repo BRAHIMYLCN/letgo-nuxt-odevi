@@ -10,7 +10,17 @@ const content = computed(() =>
     : { title: 'Bir şeyler ters gitti', text: 'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.' },
 )
 
-useSeoMeta({ title: () => content.value.title, robots: 'noindex' })
+const head = useSeoMeta({
+  title: () => content.value.title,
+  titleTemplate: `%s · ${SITE_NAME}`,
+  robots: 'noindex',
+})
+
+// Nuxt bu kaydı sayfa çıkış animasyonu bitince siler; hata ekranından dönerken çıkan sayfa
+// olmadığı için başlık ve noindex açılan sayfada kalırdı. Kapanırken kendimiz boşaltıyoruz.
+onBeforeUnmount(() => {
+  if (head) head.patch({})
+})
 
 /** Aynı adresi baştan yükler; API düzeldiyse sayfa açılır. */
 const reload = () => window.location.reload()
