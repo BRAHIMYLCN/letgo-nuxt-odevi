@@ -8,8 +8,8 @@ export type StoredCategory = Omit<Stored<Category>, 'subcategories'> & {
   subcategories: Stored<Subcategory>[]
 }
 
-/** İlan satıcısını numarayla tutar; adı ve puanı API açılırken eklenir. */
-export type StoredProduct = Omit<Product, 'seller'> & { sellerId: string }
+/** İlan markayı ve satıcıyı kısa adıyla tutar; görünen adları API açılırken eklenir. */
+export type StoredProduct = Omit<Product, 'brandName' | 'seller'> & { sellerId: string }
 
 export type VariantKey = 'hafiza' | 'ram' | 'beden' | 'numara' | 'renk'
 

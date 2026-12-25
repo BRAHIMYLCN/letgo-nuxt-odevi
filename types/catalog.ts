@@ -60,6 +60,7 @@ export interface Product {
   categorySlug: string
   subcategory: Pick<Subcategory, 'slug' | 'name'>
   brandSlug: string
+  brandName: string
   price: number
   /** Doluysa ürün indirimdedir */
   oldPrice: number | null

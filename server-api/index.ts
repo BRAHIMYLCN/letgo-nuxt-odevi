@@ -54,6 +54,13 @@ app.get('/api/products/facets', (req, res: Response<ApiResponse<Facets>>) => {
   res.json({ data: buildFacets(products, parseQuery(req.query)) })
 })
 
+// Favoriler sayfası için; ilanlar istenen sırayla döner, kaldırılmış olan atlanır
+app.get('/api/products/by-ids', (req, res: Response<ApiResponse<Product[]>>) => {
+  const ids = String(req.query.ids ?? '').split(',').slice(0, 100)
+  const found = ids.map((id) => products.find((p) => String(p.id) === id))
+  res.json({ data: found.filter((p) => p !== undefined) })
+})
+
 app.get('/api/products/:slug', (req, res: Response<ApiResponse<ProductDetail>>) => {
   const product = productBySlug(req.params.slug)
   const own = productReviews(product.id)

@@ -18,14 +18,16 @@ function load<T>(file: string): T {
 export const sellers = load<Seller[]>('sellers.json')
 export const reviews = load<Review[]>('reviews.json')
 export const campaigns = load<Campaign[]>('campaigns.json')
+const storedBrands = load<Stored<Brand>[]>('brands.json')
 
-// Kart satıcının adını ve rozetini de gösterir; her ilan için ayrı istek atılmasın diye burada eklenir.
+// Kart markayı ve satıcının adını da gösterir; her ilan için ayrı istek atılmasın diye burada eklenir.
 export const products: Product[] = load<StoredProduct[]>('products.json').map(
   ({ sellerId, ...product }) => {
     const seller = sellers.find((s) => s.id === sellerId)
-    if (!seller) throw new Error(`${product.slug} ilanının satıcısı yok: ${sellerId}`)
+    const brand = storedBrands.find((b) => b.slug === product.brandSlug)
+    if (!seller || !brand) throw new Error(`${product.slug} ilanının satıcısı ya da markası yok`)
     const { id, name, kind, rating } = seller
-    return { ...product, seller: { id, name, kind, rating } }
+    return { ...product, brandName: brand.name, seller: { id, name, kind, rating } }
   },
 )
 
@@ -42,7 +44,7 @@ export const categories: Category[] = load<StoredCategory[]>('categories.json').
   }
 })
 
-export const brands: Brand[] = load<Stored<Brand>[]>('brands.json').map((b) => ({
+export const brands: Brand[] = storedBrands.map((b) => ({
   ...b,
   productCount: products.filter((p) => p.brandSlug === b.slug).length,
 }))
