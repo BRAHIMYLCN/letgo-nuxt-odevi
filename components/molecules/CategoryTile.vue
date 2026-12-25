@@ -7,7 +7,7 @@ defineProps<{ category: Category }>()
 <template>
   <NuxtLink :to="`/kategori/${category.slug}`" class="tile">
     <span class="photo">
-      <ProductImage :src="category.image" alt="" />
+      <ProductImage :src="category.image" alt="" eager />
     </span>
     <span class="label">{{ category.name }}</span>
   </NuxtLink>

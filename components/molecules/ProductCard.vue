@@ -23,11 +23,14 @@ const tags = computed(() => [
     <div class="photo">
       <ProductImage :src="product.images[0] ?? ''" alt="" :eager="eager" />
       <div class="flags">
-        <BaseBadge v-if="isMember" tone="plus">{{ SELLER_LABELS[product.seller.kind] }}</BaseBadge>
-        <BaseBadge v-if="product.featured" tone="featured">
+        <BaseBadge v-if="isMember" tone="plus" class="flush-flag">
+          <span class="spark-dot" aria-hidden="true" />
+          {{ SELLER_LABELS[product.seller.kind] }}
+        </BaseBadge>
+        <BaseBadge v-if="product.featured" tone="featured" class="flush-flag">
           <BaseIcon name="bolt" :size="11" filled /> Öne Çıkan
         </BaseBadge>
-        <BaseBadge v-if="discount" tone="discount">%{{ discount }} indirim</BaseBadge>
+        <BaseBadge v-if="discount" tone="discount" class="flush-flag">%{{ discount }} indirim</BaseBadge>
       </div>
       <div class="card-actions">
         <FavoriteButton
@@ -50,7 +53,7 @@ const tags = computed(() => [
     <p class="payment" :class="product.payment">
       <template v-if="product.payment">
         <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="13" />
-        {{ PAYMENT_LABELS[product.payment] }}
+        <span>{{ PAYMENT_LABELS[product.payment] }}</span>
       </template>
     </p>
 
@@ -83,13 +86,12 @@ const tags = computed(() => [
   transition: box-shadow 0.18s, transform 0.18s;
 }
 
-/* Plus ve kurumsal kartlarda gerçek letgo'daki pastel çerçeve vurgusu */
+/* Gerçek letgo Plus/Kurumsal kartlarındaki belirgin gökyüzü-lila kenarlık */
 .member {
-  border-color: transparent;
+  border: 1.5px solid transparent;
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--plus) border-box;
-  box-shadow: inset 0 -2px 0 rgb(139 92 246 / 26%);
+    linear-gradient(120deg, #9cd8fa 0%, #cdb8ff 52%, #ffb8d2 100%) border-box;
 }
 
 .card:hover {
@@ -106,20 +108,27 @@ const tags = computed(() => [
   background: var(--field);
 }
 
+/* Gerçek letgo sol kenara yaslı dikey rozet yığını */
 .flags {
   position: absolute;
   top: 8px;
-  left: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  max-width: calc(100% - 54px);
+  left: 0;
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  max-width: calc(100% - 48px);
 }
 
-.flags > * {
-  padding: 2px 8px;
-  font-size: 11px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+.flush-flag {
+  padding: 3px 10px 3px 8px;
+  border-radius: 0 999px 999px 0;
+}
+
+.spark-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: conic-gradient(#ff3f55 0 120deg, #ffc93c 120deg 240deg, #38bdf8 240deg);
 }
 
 /* Kartı kaplayan linkin üstünde durur, yoksa tıklama ilana gider */
@@ -179,12 +188,20 @@ const tags = computed(() => [
 
 .guvenli {
   background: var(--success-soft);
+  color: var(--text);
+}
+
+.guvenli svg {
   color: var(--success);
 }
 
 .kartla {
   background: var(--cyan-soft);
-  color: var(--cyan-text);
+  color: var(--text);
+}
+
+.kartla svg {
+  color: #0ea5e9;
 }
 
 .card-body {
@@ -231,7 +248,7 @@ const tags = computed(() => [
   margin-top: 2px;
   color: var(--muted);
   font-size: 12px;
-  text-align: left;
+  text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -248,7 +265,7 @@ const tags = computed(() => [
 
 .bottom :deep(.price) {
   color: var(--text);
-  font-size: 17px;
+  font-size: 17.5px;
   font-weight: 800;
 }
 </style>

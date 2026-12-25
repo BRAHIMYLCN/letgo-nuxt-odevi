@@ -11,6 +11,7 @@ const model = defineModel<boolean>({ required: true })
       type="checkbox"
       role="switch"
       class="sr-only"
+      :aria-label="label"
       :disabled="disabled"
     />
     <span class="label">{{ label }}</span>

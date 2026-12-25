@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { Product } from '~/types'
 
-/** Gerçek letgo düzeninde "Plus Platinum İlanları" şeridi: başlık üst solda, Tümünü Gör üst sağda. */
-defineProps<{ products: Product[] }>()
+/** Gerçek letgo düzeninde "Plus Platinum İlanları" şeridi: başlık üst solda, Tümünü Gör üst sağda, solda taçlı telefon illüstrasyonlu promo kartı. */
+withDefaults(defineProps<{ products: Product[]; compact?: boolean }>(), { compact: false })
 </script>
 
 <template>
-  <section v-if="products.length" class="strip" aria-labelledby="plus-baslik">
+  <section v-if="products.length" class="strip" :class="{ compact }" aria-labelledby="plus-baslik">
     <header class="head">
       <SectionTitle id="plus-baslik">Plus Platinum İlanları</SectionTitle>
       <NuxtLink :to="{ path: '/ara', query: { satici: 'plus' } }" class="all">
@@ -16,9 +16,19 @@ defineProps<{ products: Product[] }>()
 
     <div class="row">
       <NuxtLink to="/ilan-ver" class="promo">
-        <span class="promo-badge">Plus</span>
         <strong>Plus Platinum'a geç, ilanın burada yayınlansın!</strong>
-        <span class="promo-cta">İlan ver <BaseIcon name="chevron-right" :size="14" /></span>
+        <!-- Özgün geometrik vektör: taçlı vitrin telefonu + 3 renkli kıvılcım -->
+        <svg class="promo-art" viewBox="0 0 110 86" fill="none" aria-hidden="true">
+          <rect x="26" y="10" width="46" height="70" rx="8" fill="#1e56d9" transform="rotate(-7 49 45)" />
+          <rect x="31" y="16" width="36" height="54" rx="4" fill="#eef4ff" transform="rotate(-7 49 45)" />
+          <rect x="37" y="25" width="24" height="22" rx="4" fill="#1e56d9" transform="rotate(-7 49 36)" />
+          <path d="M43 40l2-7 4 4 4-4 2 7z" fill="#ffc93c" transform="rotate(-7 49 36)" />
+          <rect x="38" y="53" width="22" height="3.5" rx="1.75" fill="#93b4fb" transform="rotate(-7 49 55)" />
+          <rect x="41" y="60" width="16" height="3.5" rx="1.75" fill="#c7d8fe" transform="rotate(-7 49 62)" />
+          <circle cx="84" cy="24" r="6" fill="#ff3f55" />
+          <circle cx="94" cy="39" r="5" fill="#22c55e" />
+          <circle cx="80" cy="48" r="4.5" fill="#ffc93c" />
+        </svg>
       </NuxtLink>
 
       <ul>
@@ -35,6 +45,10 @@ defineProps<{ products: Product[] }>()
   padding: 18px 20px 20px;
   border-radius: var(--radius);
   background: var(--plus);
+}
+
+.compact {
+  padding: 14px 16px 16px;
 }
 
 .head {
@@ -69,36 +83,32 @@ defineProps<{ products: Product[] }>()
 
 .promo {
   display: flex;
-  flex: 0 0 176px;
+  flex: 0 0 168px;
   flex-direction: column;
+  align-items: center;
   justify-content: space-between;
   height: 196px;
-  padding: 16px 14px;
+  padding: 14px 12px 10px;
   border-radius: var(--radius);
-  background: linear-gradient(160deg, #dce4ff 0%, #f4dcff 100%);
+  background: linear-gradient(175deg, #e0e8ff 0%, #f5dcff 100%);
   color: var(--plus-text);
+  text-align: center;
+  transition: transform 0.18s;
 }
 
-.promo-badge {
-  align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 11.5px;
-  font-weight: 800;
+.promo:hover {
+  transform: translateY(-2px);
 }
 
 .promo strong {
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
-.promo-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 700;
+.promo-art {
+  width: 102px;
+  height: 80px;
 }
 
 ul {
@@ -117,6 +127,21 @@ li {
   scroll-snap-align: start;
 }
 
+.compact .promo {
+  flex-basis: 148px;
+  height: 168px;
+}
+
+.compact .promo-art {
+  width: 84px;
+  height: 66px;
+}
+
+.compact li {
+  flex-basis: 168px;
+  height: 168px;
+}
+
 @media (max-width: 600px) {
   .strip {
     padding: 14px;
@@ -128,8 +153,16 @@ li {
 
   .promo {
     flex: none;
+    flex-direction: row;
     height: auto;
-    gap: 8px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+
+  .promo-art {
+    width: 68px;
+    height: 54px;
+    flex: none;
   }
 
   li {
