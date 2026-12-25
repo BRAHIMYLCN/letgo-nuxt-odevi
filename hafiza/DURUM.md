@@ -1,6 +1,6 @@
 # Durum — elden (son güncelleme: 2026-12-25)
 ## Neredeyiz
-Gezinme tarafı bitti: ana sayfa, arama, kategori, marka, kampanya, ürün ve hata ekranı çalışıyor. `typecheck`, `build` ve `generate` hatasız. Dal `feat/arayuz`; `main` ilk aşamada duruyor, push yok.
+Gezinme tarafı bitti: ana sayfa, arama, kategori, marka, kampanya, ürün ve hata ekranı çalışıyor. Mobil, tablet ve masaüstünde taşma yok; `typecheck`, `build` ve `generate` hatasız. Dal `feat/arayuz`; `main` ilk aşamada duruyor, push yok.
 
 | Asgari | Var | Gereken |
 | --- | --- | --- |
@@ -13,15 +13,17 @@ Gezinme tarafı bitti: ana sayfa, arama, kategori, marka, kampanya, ürün ve ha
 | Express ucu | 17 | 12 |
 | Firestore koleksiyonu | 0 | 4 |
 | SSR / SSG / CSR | 6 / 0 / 0 | 6 / 4 / 2 |
+Ayrıntılı liste: `hafiza/KONTROL-LISTESI.md`. letgo ile farklar: `hafiza/HEDEF-SITE.md`.
 ## Son yapılan
-- 2026-12-25 bileşenler, 6 sayfa, filtreli liste, README, üretim denemesi
-- 2026-12-25 bağımsız denetim: bulunan dört hata ve sayfa oklarındaki erişilebilirlik hatası düzeltildi, kontroller tekrarlandı
+- 2026-12-25 Codex incelemesi: doğrulanan hatalar düzeltildi (filtre, arama, yorum tarihleri, ürün sayfası), sayfa geçişi eklendi
+- 2026-12-25 letgo'nun bugünkü sitesine bakıldı; sepeti olduğu görüldü, belgelerdeki yanlış düzeltildi
 ## Sıradaki
-1. Sepet: store, mini sepet, sepet sayfası, "Sepete ekle"
-2. Statik bilgi sayfaları (SSG) ve `routeRules`
-3. Firebase ile giriş, kayıt ve hesap sayfaları; sonra ödeme
+1. Tasarımı bugünkü letgo'ya yaklaştırma: üst çubuk, kategori satırı, ilan kartı, filtre kutuları, ürün sayfası
+2. Sepet: store, mini sepet, sepet sayfası, "Sepete ekle"
+3. Statik bilgi sayfaları (SSG) ve `routeRules`; sonra Firebase ile giriş, hesap, ödeme
 ## Açık sorular
 - `.env.example` oluşturma onayı
 - Site adı "elden" geçici
-- Hedef sitede sepet olmaması hocaya sorulacak; Firebase'i hocanın nasıl açacağı da
+- Hocaya sorulacak: hedef site onayı, Firebase'li projeyi nasıl açacağı
+- Ürün fotoğrafları: serbest lisanslı indirme ya da yapay zekâ üretimi (87 ilan şimdi çizimli)
 - Teslim tarihi, bireysel mi grup mu

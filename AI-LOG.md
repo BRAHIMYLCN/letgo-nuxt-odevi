@@ -57,3 +57,9 @@ Her kayıtta araç, istek, çıkan sonucun değerlendirmesi ve düzeltmeler yaz�
 - **İstek:** Kodu yazmayan bir ajan katman kurallarını, tipleri, mantık hatalarını, SSR'ı ve linkleri denetlesin.
 - **Değerlendirme:** Dört hata bulundu ve düzeltildi: fiyat kutusu `999,99` yazınca 99.999 anlıyordu, bozuk adres API'de 500 veriyordu, arama sayfasında paylaşım etiketleri yoktu, olmayan sayfada "Önceki" oku yine boş sayfaya gidiyordu. Tekrar denerken okların ekran okuyucuda "bulunulan sayfa" diye okunduğu görüldü, o da düzeltildi.
 - **Öğrencinin düzeltmesi:** —
+
+## 10 · 2026-12-25 · Codex'e inceletme
+- **Araç:** Codex (kod inceleme), Claude Code (Opus 5.6, doğrulama ve düzeltme)
+- **İstek:** Projeyi başka bir yapay zekâ bağımsız incelesin: hatalar, ödev isteklerine uyum, letgo'ya benzerlik.
+- **Değerlendirme:** Her iddia kodda ya da çalışan sitede denendi. Doğru çıkanlar düzeltildi: adreste iki kez yazılan marka filtresi, 0 TL üst sınırı, yalnız virgülden oluşan arama, ilandan önce yazılmış görünen 82 yorum, fiyat kutusunda eksi sayı, yorum gelmeyince kapanan ürün sayfası, `types/` dışında kalan dört tip. Kabul edilmeyenler: statik sürümde filtrenin çalışmadığı (denendi, çalışıyor), üçüncü kırılımın eksik olduğu, `NuxtLink`'in atomda kullanılamayacağı.
+- **Öğrencinin düzeltmesi:** —

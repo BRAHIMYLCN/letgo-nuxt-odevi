@@ -28,3 +28,11 @@ Biçim: YYYY-MM-DD · karar · neden · reddedilen alternatif (ve neden)
 - 2026-12-25 · Render planı: içerik sayfaları SSR, bilgi sayfaları SSG, hesap ve sepet CSR; `routeRules` o sayfalarla gelir · ödev 6 SSR, 4 SSG, 2 CSR istiyor · hepsini SSR yapmak
 - 2026-12-25 · Sepet, giriş, ilan verme ve favori düğmeleri kendi sayfalarıyla eklenir · çalışmayan düğme olmasın · şimdiden boş düğme koymak
 - 2026-12-25 · Arayüz `feat/arayuz` dalında, `main` olduğu gibi durur · onaydan sonra birleştirilir · doğrudan `main`
+- 2026-12-25 · Sepet ve ödeme letgo'daki "Hemen Al" ve `/sepet` örneğine dayanır; ikinci satırdaki "sepet görülmedi" gerekçesini düzeltir · siteye yeniden bakılınca ikisinin de olduğu görüldü · "sitede yok ama ödev istiyor" açıklaması
+- 2026-12-25 · letgo yalnız tarayıcıda gözle incelenir, sonuç `HEDEF-SITE.md`'ye yazılır · ödev bot ile veri çekmeyi yasaklıyor · sayfaları betikle indirmek
+- 2026-12-25 · Ürün sayfasında yalnız ilanın kendisi zorunlu, yorumlar ve benzer ilanlar ayrı istenir · birinin hatası sayfayı kapatmasın · hepsini tek istek gibi beklemek
+- 2026-12-25 · Ürün numarası kategori başına 100'lük aralıktan gelir (telefon 101'den başlar) · bir kategoriye ilan eklemek ötekilerin adresini değiştirmesin · dosyadaki sıra numarası
+- 2026-12-25 · Arama metni virgülden bölünmez, liste filtreleri bölünür · virgül yazının parçası olabilir · bütün parametreleri aynı okumak
+- 2026-12-25 · Sayfa geçişi 0,15 saniyelik saydamlık · ödev geçiş istiyor, hareketi azalt ayarında kapanır · kaydırmalı geçiş
+- 2026-12-25 · İki kırılım (600, 900) yeterli · üç düzen verir: mobil, tablet, masaüstü · üçüncü kırılım eklemek
+- 2026-12-25 · `NuxtLink` atomda kullanılabilir · çatının kendi bileşeni, store ya da API değil · link düğmesini molecule yapmak

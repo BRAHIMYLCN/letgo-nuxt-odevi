@@ -13,3 +13,8 @@ Biçim: - <konu>: <ne oldu> → <ne yapmalı>
 - `npm run dev` açılırken site tarayıcıda zaten açıksa terminalde `#app-manifest` hatası görünür (Nuxt 3.21 dosyayı biraz geç yazıyor), sayfa yine çalışır → açılış bitince sayfaya gir.
 - `NuxtLink` etkin linki bulurken `?` sonrasına bakmaz, aynı sayfaya giden her linke `aria-current="page"` koyar → sayfa numarası gibi linklerde `:aria-current` elle verilir.
 - Fiyat gibi elle yazılan sayıda noktalama silinince kuruş da sayıya katılır (`999,99` → 99999) → önce kuruş kısmı atılır (`PriceRange.vue`).
+- Tarayıcı sekmesi gizliyken `requestAnimationFrame` durur, sayfa geçişi takılmış gibi görünür → geçişi görünür sekmede dene.
+- Tekrarlanan sorgu parametresi (`?marka=a&marka=b`) dizi olarak gelir → `productQuery.ts` hepsini birleştirir, tek değer varsayma.
+- `if (value)` ile yazılan filtre 0'ı da atar (`max=0`) → boşluğu `undefined` ile denetle.
+- Geç gelen eski istek yeni sonucu ezebilir; hata dalında da olur → `catch` içinde de isteğin güncel olduğuna bak (`AppHeader.vue`).
+- `Promise.all` içinde bir istek hata verirse öteki sonuçlar da gider → ayrı ayrı yakala (`stores/catalog.ts`).
