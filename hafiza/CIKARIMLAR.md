@@ -21,3 +21,4 @@ Biçim: - <konu>: <ne oldu> → <ne yapmalı>
 - API'de sabit uç ile `:slug` yan yanaysa (`/products/featured`) o kelime ilan adresi gibi açılabilir → sayfada `validate` ile adres biçimini denetle.
 - `pageTransition` açıkken sayfa açılırken hata çıkarsa Nuxt başlattığı geçişi bitirmez; eski başlık, `noindex` ve kaydırma askıda kalır → `error.vue` kapanırken geçiş bitirilir (`~transitionFinish`). Nuxt sürümü yükselince hata sayfasından dönüşü yeniden dene.
 - Açık çekmece geri tuşuyla kapanmaz → `route.fullPath` izlenip kapatılır (`MobileMenu.vue`); mini sepet ve filtre panelinde de aynısı gerekir.
+- `npm run dev` açılırken terminalde kırmızı `Failed to resolve import "#app-manifest"` satırı çıkabilir (üç açılıştan birinde görüldü; nedeni kesin değil, büyük olasılıkla açık kalan eski sekmenin erken isteği). Sayfa çalışır, `build` temizdir → sekmeyi kapatıp yeniden başlat; `appManifest` ayarını kapatma, `routeRules` tarayıcıda onu kullanır.
