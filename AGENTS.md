@@ -8,7 +8,7 @@ letgo'nun ön yüzünün Nuxt 3 ile yeniden yapımı. Logo dosyası ve metinler 
 - `npm run generate` sırasında API açık olmalı
 
 ## Yığın
-Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 + JSON dosyaları, Firebase (sonraki aşama), düz CSS (scoped + `assets/css/main.css` değişkenleri).
+Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 + JSON dosyaları, Firebase Auth + Cloud Firestore (lite), düz CSS (scoped + `assets/css/main.css` değişkenleri).
 
 ## Katman kuralları (bağımlılık yalnız yukarı doğru)
 | Katman | Yer | Kural |
@@ -37,6 +37,4 @@ Nuxt 3, Vue 3 `<script setup lang="ts">`, strict TypeScript, Pinia 3, Express 5 
 - Filtreyi store'da tutmak, çalışmayan link ya da düğme koymak.
 - `AI-LOG.md`'deki "Öğrencinin düzeltmesi" satırını öğrenci yerine doldurmak.
 
-Hocanın istekleri `hafiza/KONTROL-LISTESI.md`, letgo'nun bugünkü görünümü `hafiza/HEDEF-SITE.md`.
-Kararlar `hafiza/KARARLAR.md`, tuzaklar `hafiza/CIKARIMLAR.md`; gerekince aranır.
-Aşama 1–4 (28 sayfa, 4 layout, 3 middleware, 7 store, 17 atom, 24 molecule, 22 organism, 20 API ucu, 6 Firestore koleksiyonu, `.env.example`, `firestore.rules`, 100/100 WebP fotoğraf) tamamlandı; sırada Aşama 5 (son denetim, rapor, video metni, temizlik, `main` birleştirmesi ve UBS paketi) var (2026-12-25). Güncel durum beyinde: `beyin_not.py oku web-odevi Durum`.
+Mimari, sayfa listesi, API uçları ve Firebase kurulumu `README.md` içindedir. Kısa rapor `docs/RAPOR.md`, sunum akışı `docs/VIDEO-AKISI.md`, görsel lisansları `docs/FOTOGRAFLAR.md` dosyalarındadır.
