@@ -27,6 +27,24 @@ const product = detail.value.data
 const { data: reviews, refresh: retryReviews } = reviewRequest
 const { data: similar } = similarRequest
 
+const groups = [...new Set(product.variants.map((v) => v.group))]
+const selected = reactive<Record<string, string>>(
+  Object.fromEntries(
+    groups.map((group) => [
+      group,
+      product.variants.find((v) => v.group === group && v.inStock)?.id ?? '',
+    ]),
+  ),
+)
+const selectedVariants = computed(() =>
+  product.variants.filter((v) => selected[v.group] === v.id),
+)
+const hasValidSelection = computed(() => groups.every((group) => Boolean(selected[group])))
+
+function onSelectVariant(group: string, variantId: string) {
+  selected[group] = variantId
+}
+
 const links = [
   { label: 'Ana sayfa', to: '/' },
   { label: product.category.name, to: `/kategori/${product.category.slug}` },
@@ -43,16 +61,29 @@ usePageSeo({
   <div class="page">
     <BreadcrumbNav :links="links" :current="product.title" />
 
+    <!-- Güncel letgo düzeni: solda galeri + başlık/özellik/açıklama, sağda sabit satın alma + satıcı kutusu -->
     <div class="columns">
-      <ImageGallery class="gallery" :images="product.images" :title="product.title" />
-      <div class="side">
-        <ProductSummary class="box" :product="product" />
-        <SellerCard id="satici" class="box anchor-box" :seller="product.seller" />
+      <div class="main-col">
+        <ImageGallery :images="product.images" :title="product.title" />
+        <ProductSummary
+          class="box"
+          :product="product"
+          :selected="selected"
+          @select="onSelectVariant"
+        />
+        <section class="box">
+          <SectionTitle>Açıklama</SectionTitle>
+          <p class="description">{{ product.description }}</p>
+        </section>
       </div>
-      <section class="about box">
-        <SectionTitle>Açıklama</SectionTitle>
-        <p class="description">{{ product.description }}</p>
-      </section>
+
+      <div class="side-col">
+        <ProductPurchaseBox
+          :product="product"
+          :selected-variants="selectedVariants"
+          :has-valid-selection="hasValidSelection"
+        />
+      </div>
     </div>
 
     <ReviewList v-if="reviews" class="box" :reviews="reviews.data" :rating="product.rating" />
@@ -75,27 +106,21 @@ usePageSeo({
 
 .columns {
   display: grid;
-  grid-template-areas:
-    'gallery side'
-    'about side';
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 370px);
   align-items: start;
-  gap: 14px 24px;
+  gap: 24px;
 }
 
-.gallery {
-  grid-area: gallery;
-}
-
-.side {
+.main-col {
   display: grid;
-  grid-area: side;
-  gap: 14px;
+  gap: 16px;
+  min-width: 0;
 }
 
-.about {
-  grid-area: about;
+.side-col {
+  position: sticky;
+  top: 90px;
+  min-width: 0;
 }
 
 .box {
@@ -105,20 +130,25 @@ usePageSeo({
   background: var(--surface);
 }
 
-.anchor-box {
-  scroll-margin-top: 84px;
-}
-
 .description {
   margin-top: 8px;
+  line-height: 1.65;
+}
+
+@media (max-width: 1200px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 320px);
+    gap: 18px;
+  }
 }
 
 @media (max-width: 900px) {
-  /* Dar ekranda fiyat ve satıcı açıklamadan önce gelir */
   .columns {
-    grid-template-areas: 'gallery' 'side' 'about';
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
+  }
+
+  .side-col {
+    position: static;
   }
 }
 </style>

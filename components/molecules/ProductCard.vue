@@ -7,7 +7,7 @@ const props = defineProps<{
   /** Kalp dolu mu; listeyi bilen organism söyler */
   favorite?: boolean
 }>()
-defineEmits<{ toggleFavorite: [] }>()
+defineEmits<{ toggleFavorite: []; quickView: [] }>()
 
 const discount = computed(() => discountPercent(props.product.price, props.product.oldPrice))
 const isMember = computed(() => props.product.seller.kind !== 'bireysel')
@@ -29,12 +29,21 @@ const tags = computed(() => [
         </BaseBadge>
         <BaseBadge v-if="discount" tone="discount">%{{ discount }} indirim</BaseBadge>
       </div>
-      <FavoriteButton
-        class="heart"
-        :active="favorite"
-        :title="product.title"
-        @toggle="$emit('toggleFavorite')"
-      />
+      <div class="card-actions">
+        <FavoriteButton
+          class="action-btn"
+          :active="favorite"
+          :title="product.title"
+          @toggle="$emit('toggleFavorite')"
+        />
+        <IconButton
+          class="action-btn preview-btn"
+          :label="`${product.title}, hızlı önizleme`"
+          @click="$emit('quickView')"
+        >
+          <BaseIcon name="eye" :size="17" />
+        </IconButton>
+      </div>
     </div>
     <!-- Güvence yoksa da yeri kalır, yan yana kartların başlıkları aynı hizada durur -->
     <p class="payment" :class="product.payment">
@@ -43,7 +52,7 @@ const tags = computed(() => [
         {{ PAYMENT_LABELS[product.payment] }}
       </template>
     </p>
-    <div class="info">
+    <div class="card-body">
       <h3 class="name">
         <NuxtLink :to="`/urun/${product.slug}`">{{ product.title }}</NuxtLink>
       </h3>
@@ -108,12 +117,27 @@ const tags = computed(() => [
 }
 
 /* Kartı kaplayan linkin üstünde durur, yoksa tıklama ilana gider */
-.heart {
+.card-actions {
   position: absolute;
   top: 8px;
   right: 8px;
   z-index: 1;
+  display: grid;
+  gap: 6px;
+}
+
+.card-actions .action-btn {
+  width: 36px;
+  height: 36px;
   box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
+}
+
+.card-actions .preview-btn {
+  color: var(--muted);
+}
+
+.card-actions .preview-btn:hover {
+  color: var(--primary-dark);
 }
 
 .payment {
@@ -142,7 +166,7 @@ const tags = computed(() => [
   color: var(--info);
 }
 
-.info {
+.card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
