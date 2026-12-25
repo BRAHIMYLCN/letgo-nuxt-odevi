@@ -31,15 +31,15 @@ function list(value: unknown): string[] {
     .filter(Boolean)
 }
 
-/** Arama metni; virgül burada ayraç değil, yazının parçasıdır. */
+/** Tek değerli alanlar; virgül burada ayraç değil, yazının parçasıdır. */
 const text = (value: unknown) =>
   [value].flat().find((v) => typeof v === 'string')?.trim() || undefined
 
 function number(value: unknown, name: string, min: number): number | undefined {
-  const [first] = list(value)
-  if (first === undefined) return undefined
-  const n = Number(first)
-  if (!Number.isFinite(n) || n < min) throw invalid(`"${name}" en az ${min} olan bir sayı olmalı.`)
+  const written = text(value)
+  if (written === undefined) return undefined
+  const n = Number(written)
+  if (!Number.isInteger(n) || n < min) throw invalid(`"${name}" en az ${min} olan bir tam sayı olmalı.`)
   return n
 }
 
@@ -70,8 +70,8 @@ export function parseQuery(query: Request['query']): ProductQuery {
     indirimli: list(query.indirimli)[0] === 'true',
     ucretsizKargo: list(query.ucretsizKargo)[0] === 'true',
     sirala: sort,
-    sayfa: Math.floor(number(query.sayfa, 'sayfa', 1) ?? 1),
-    adet: Math.min(Math.floor(number(query.adet, 'adet', 1) ?? 24), MAX_PAGE_SIZE),
+    sayfa: number(query.sayfa, 'sayfa', 1) ?? 1,
+    adet: Math.min(number(query.adet, 'adet', 1) ?? 24, MAX_PAGE_SIZE),
   }
 }
 
