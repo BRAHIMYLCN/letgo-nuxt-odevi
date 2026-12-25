@@ -80,3 +80,9 @@ Her kayıtta araç, istek, çıkan sonucun değerlendirmesi ve düzeltmeler yaz�
 - **İstek:** 5 aşamalı melez planın ilk aşaması olarak `GET /api/banners`, 3 yeni atom (`BaseToggle`, `BaseSpinner`, `BaseRadio`), açık 6 SSR + CSR `routeRules`, `useFormValidation`, ortak `AddressModal`, `layouts/checkout.vue`, `cart-not-empty` middleware ve 4 adımlı ödeme akışını (`/odeme/adres`, `/odeme/kargo`, `/odeme/kart`, `/odeme/onay/[id]`) kur.
 - **Değerlendirme:** Claude ve Codex'in bağımsız yakaladığı iki tuzak başından çözüldü: `cart-not-empty` middleware'i `onNuxtReady`'yi beklemeden `localStorage`'ı eşzamanlı okuyarak yenileme yarışını önledi, onay sayfası ise middleware dışında tutuldu. Kart numarası ve CVC saklanmadan yalnızca `cardLast4` siparişe yazıldı. Doğrulama kuralları sınır değer testlerinden (`VALIDATION_TESTS_OK`), adres/kargo/yenileme akışı tarayıcıdan (1200/768/375px taşmasız), `typecheck`, `build` ve `generate` (299 rota) sıfır hatayla geçti. *(Tarayıcı ajanı güvenlik politikası nedeniyle simüle kart gönderimini otomatik yapmadı; kart gönderimi öğrenci tarafından canlı kontrol edilir.)*
 - **Öğrencinin düzeltmesi:** —
+
+## 14 · 2026-12-25 · Aşama 2: 6 SSG bilgi sayfası ve 5 sütunlu footer
+- **Araç:** Antigravity (Gemini)
+- **İstek:** `/hakkimizda`, `/sss`, `/iletisim`, `/gizlilik`, `/iade`, `/kullanim-kosullari` sayfalarını özgün metinlerle ve `prerender: true` ile yaz, `FaqItem` molecule'ünü ekle, `AppFooter` ve `MobileMenu`'yu bu bağlantılarla tamamla.
+- **Değerlendirme:** `npm run build` çıktısında 6 sayfanın tamamının `.output/public/<rota>/index.html` olarak statik üretildiği doğrulandı; `npm run preview` üretim sunucusunda 6 sayfa, SSS akordeonu, iletişim form doğrulaması ve yeni 5 sütunlu footer `1440/1200/768/375px` genişliklerde 0 konsol/ağ hatasıyla geçti, `generate` 311 rotayı hatasız üretti.
+- **Öğrencinin düzeltmesi:** —

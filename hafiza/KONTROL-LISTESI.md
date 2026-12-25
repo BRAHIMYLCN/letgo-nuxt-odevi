@@ -9,7 +9,7 @@ Kaynak: ödev belgesi (PDF) ve hocanın mesajı; çelişirse mesaj geçerli (vid
 - [ ] Giriş, kayıt, şifre sıfırlama
 - [x] Favoriler
 - [ ] Profil, siparişler (liste ve detay), adresler, yorumlarım
-- [ ] Hakkımızda, SSS, iletişim, gizlilik, iade, kullanım koşulları
+- [x] Hakkımızda, SSS, iletişim, gizlilik, iade, kullanım koşulları (6 SSG)
 - [ ] Hedef sitedeki diğer sayfalar: satıcı profili, ilan verme, sohbet
 
 ## Pencereler
@@ -17,14 +17,14 @@ Kaynak: ödev belgesi (PDF) ve hocanın mesajı; çelişirse mesaj geçerli (vid
 - [ ] Giriş penceresi, hızlı önizleme
 
 ## Mimari ve Nuxt
-- [x] Atom 17/15, molecule 23/12, organism 18/8, Express ucu 20/12, dinamik rota 5/4, bütün tipler `types/` altında
-- [x] Sayfa geçişi, `useSeoMeta`, konsol temiz, `build` ve `generate` hatasız
+- [x] Atom 17/15, molecule 24/12, organism 18/8, Express ucu 20/12, dinamik rota 5/4, bütün tipler `types/` altında
+- [x] Sayfa geçişi, `useSeoMeta`, konsol temiz, `build`, `preview` ve `generate` hatasız
 - [x] Mobil, tablet ve masaüstü düzeni (kırılımlar 600, 900 ve 1200 px)
+- [x] `routeRules`: SSR 6/6, SSG 6/4, CSR 3/2 (hepsi açık tanımlı)
 - [ ] Layout 2/4 (`default`, `checkout` var; `auth`, `account` eksik)
 - [ ] Store 5/5 (`auth` eklenecek)
 - [ ] Composable: `useCart`, `useFormValidation` eklendi (`useAuth` eksik)
 - [ ] Middleware 1/3: `cart-not-empty` var (`auth`, `guest` eksik)
-- [ ] `routeRules`: SSR 6/6 açık tanımlı, SSG 0/4, CSR 3/2
 - [ ] 4 formda doğrulama: adres ve ödeme hazır (giriş, kayıt eksik)
 
 ## Veri
