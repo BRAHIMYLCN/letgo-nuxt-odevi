@@ -110,6 +110,18 @@ export interface Campaign {
   filter: ProductFilters
 }
 
+/** Ana sayfa üst slider banner'ı (/api/banners) */
+export interface Banner {
+  id: string
+  title: string
+  subtitle: string
+  ctaLabel: string
+  to: string
+  image: string
+  /** Zemin geçişinin iki ucu */
+  colors: [string, string]
+}
+
 export type SortOption = 'onerilen' | 'yeni' | 'fiyat-artan' | 'fiyat-azalan' | 'indirim'
 
 export interface ProductFilters {

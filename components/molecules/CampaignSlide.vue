@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import type { Campaign } from '~/types'
+import type { Banner } from '~/types'
 
-defineProps<{ campaign: Campaign; eager?: boolean }>()
+defineProps<{ banner: Banner; eager?: boolean }>()
 </script>
 
 <template>
   <article
     class="slide"
-    :style="{ '--from': campaign.colors[0], '--to': campaign.colors[1] }"
+    :style="{ '--from': banner.colors[0], '--to': banner.colors[1] }"
   >
     <div class="text">
-      <h2>{{ campaign.title }}</h2>
-      <p>{{ campaign.subtitle }}</p>
-      <NuxtLink :to="`/kampanya/${campaign.slug}`" class="link">İlanlara bak</NuxtLink>
+      <h2>{{ banner.title }}</h2>
+      <p>{{ banner.subtitle }}</p>
+      <NuxtLink :to="banner.to" class="link">{{ banner.ctaLabel }}</NuxtLink>
     </div>
-    <div class="photo"><ProductImage :src="campaign.image" alt="" :eager="eager" /></div>
+    <div class="photo"><ProductImage :src="banner.image" alt="" :eager="eager" /></div>
   </article>
 </template>
 

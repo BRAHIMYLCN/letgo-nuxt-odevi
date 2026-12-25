@@ -38,7 +38,7 @@ const { data, status, error, refresh } = await useAsyncData(
 const retry = () => Promise.all([refresh(), catalog.load()])
 
 const description = 'Telefondan arabaya, mobilyadan oyuncağa ikinci el ilanlar tek yerde.'
-usePageSeo({ description, image: catalog.campaigns[0]?.image })
+usePageSeo({ description, image: catalog.banners[0]?.image ?? catalog.campaigns[0]?.image })
 </script>
 
 <template>

@@ -2,7 +2,7 @@
 const catalog = useCatalogStore()
 const active = ref(0)
 const paused = ref(false)
-const count = computed(() => catalog.campaigns.length)
+const count = computed(() => catalog.banners.length)
 
 let timer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
@@ -30,21 +30,21 @@ onBeforeUnmount(() => clearInterval(timer))
   >
     <div class="track" :style="{ transform: `translateX(-${active * 100}%)` }">
       <CampaignSlide
-        v-for="(campaign, index) in catalog.campaigns"
-        :key="campaign.slug"
+        v-for="(banner, index) in catalog.banners"
+        :key="banner.id"
         class="slide"
-        :campaign="campaign"
+        :banner="banner"
         :eager="index === 0"
         :inert="index !== active"
       />
     </div>
     <div class="dots">
       <button
-        v-for="(campaign, index) in catalog.campaigns"
-        :key="campaign.slug"
+        v-for="(banner, index) in catalog.banners"
+        :key="banner.id"
         type="button"
         :class="{ active: index === active }"
-        :aria-label="`${index + 1}. kampanyayı göster`"
+        :aria-label="`${index + 1}. bannerı göster`"
         :aria-current="index === active"
         @click="active = index"
       />

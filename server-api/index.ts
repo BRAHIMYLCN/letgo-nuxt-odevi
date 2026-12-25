@@ -3,6 +3,7 @@ import express from 'express'
 import type { Response } from 'express'
 import type {
   ApiResponse,
+  Banner,
   Brand,
   Campaign,
   Category,
@@ -13,7 +14,7 @@ import type {
   Review,
   Seller,
 } from '../types'
-import { brands, campaigns, categories, cities, products, reviews, sellers } from './db'
+import { banners, brands, campaigns, categories, cities, products, reviews, sellers } from './db'
 import { errorHandler, invalid, notFound, unknownRoute } from './errors'
 import { buildFacets, matchesSearch, parseQuery, runQuery } from './query'
 
@@ -127,6 +128,10 @@ app.get('/api/campaigns', (_req, res: Response<ApiResponse<Campaign[]>>) => {
 
 app.get('/api/campaigns/:slug', (req, res: Response<ApiResponse<Campaign>>) => {
   res.json({ data: findOr404(campaigns, (c) => c.slug === req.params.slug, 'Kampanya') })
+})
+
+app.get('/api/banners', (_req, res: Response<ApiResponse<Banner[]>>) => {
+  res.json({ data: banners })
 })
 
 app.get('/api/sellers/:id', (req, res: Response<ApiResponse<Seller>>) => {

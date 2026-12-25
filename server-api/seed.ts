@@ -4,6 +4,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import type {
+  Banner,
   Brand,
   Campaign,
   Product,
@@ -315,9 +316,48 @@ const CAMPAIGNS: Campaign[] = [
 ]
 const campaigns = CAMPAIGNS.map((c) => ({ ...c, image: `/images/urunler/${c.image}` }))
 
+const banners: Banner[] = [
+  {
+    id: 'b1',
+    title: 'Telefonunu yenile',
+    subtitle: 'İndirimli telefon ve aksesuarlar güvenli ödemeyle kapında',
+    ctaLabel: 'Fırsatları gör',
+    to: '/kampanya/telefon-firsatlari',
+    image: '/images/urunler/iphone-16-pro-max.webp',
+    colors: ['#e0293f', '#ff8a5c'],
+  },
+  {
+    id: 'b2',
+    title: 'Kargo bizden',
+    subtitle: 'Ücretsiz kargolu ilanları ek ücret ödemeden hemen al',
+    ctaLabel: 'İlanlara bak',
+    to: '/kampanya/kargo-bizden',
+    image: '/images/urunler/hamur-makinesi.webp',
+    colors: ['#0b7d6e', '#58cfa9'],
+  },
+  {
+    id: 'b3',
+    title: 'Evini baştan yarat',
+    subtitle: 'Koltuktan kahve makinesine temiz ikinci el ev eşyaları',
+    ctaLabel: 'Keşfet',
+    to: '/kampanya/evini-yenile',
+    image: '/images/urunler/salon-2.webp',
+    colors: ['#c0532f', '#f0a45d'],
+  },
+  {
+    id: 'b4',
+    title: 'Oyun zamanı',
+    subtitle: 'Konsol, monitör ve oyuncu bilgisayarlarında seçili ilanlar',
+    ctaLabel: 'İncele',
+    to: '/kampanya/oyun-zamani',
+    image: '/images/urunler/asus-rog-1.webp',
+    colors: ['#4b2bbf', '#a064f5'],
+  },
+]
+
 const dir = new URL('./data/', import.meta.url)
 mkdirSync(dir, { recursive: true })
-for (const [name, value] of Object.entries({ products, categories, brands, sellers, reviews, campaigns })) {
+for (const [name, value] of Object.entries({ products, categories, brands, sellers, reviews, campaigns, banners })) {
   writeFileSync(new URL(`${name}.json`, dir), `${JSON.stringify(value, null, 2)}\n`)
   console.log(`${name}.json: ${value.length} kayıt`)
 }

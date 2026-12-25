@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type {
+  Banner,
   Brand,
   Campaign,
   Category,
@@ -18,6 +19,7 @@ function load<T>(file: string): T {
 export const sellers = load<Seller[]>('sellers.json')
 export const reviews = load<Review[]>('reviews.json')
 export const campaigns = load<Campaign[]>('campaigns.json')
+export const banners = load<Banner[]>('banners.json')
 const storedBrands = load<Stored<Brand>[]>('brands.json')
 
 // Kart markayı ve satıcının adını da gösterir; her ilan için ayrı istek atılmasın diye burada eklenir.
