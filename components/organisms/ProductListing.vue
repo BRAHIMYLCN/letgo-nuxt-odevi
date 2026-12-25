@@ -104,7 +104,10 @@ function removeChip({ field, value }: FilterChip) {
         @retry="$emit('retry')"
       >
         <template #empty>
-          <StatusMessage title="Uygun ilan bulunamadı" text="Farklı bir kelime ya da daha az filtre dene.">
+          <StatusMessage v-if="result?.pagination.total" title="Bu sayfada ilan yok" text="Liste daha kısa.">
+            <BaseButton :to="linkTo({ sayfa: 1 })">İlk sayfaya dön</BaseButton>
+          </StatusMessage>
+          <StatusMessage v-else title="Uygun ilan bulunamadı" text="Farklı bir kelime ya da daha az filtre dene.">
             <BaseButton v-if="chips.length" @click="change(CLEARED)">Filtreleri temizle</BaseButton>
             <BaseButton v-else to="/ara">Tüm ilanlara bak</BaseButton>
           </StatusMessage>
