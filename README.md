@@ -2,7 +2,7 @@
 
 Web Programlama dönem ödevi kapsamında **letgo** (ikinci el ilan sitesi) ön yüzünün **Nuxt 3, Vue 3 (`<script setup lang="ts">`), strict TypeScript, Pinia 3, Express 5 ve Firebase (Auth + Cloud Firestore)** kullanılarak Atomic Design mimarisiyle yeniden yapımıdır.
 
-> **Not:** Bu proje eğitim amaçlı bir ders ödevidir; letgo ile resmî bir bağı yoktur. Orijinal logo dosyası, metinler veya kaynak kodlar kopyalanmamıştır; ürün/kategori verileri örnektir ve görseller serbest lisanslı kaynaklardan derlenmiştir ([docs/FOTOGRAFLAR.md](docs/FOTOGRAFLAR.md)). Site adı `utils/site.ts` içinde tek satırda tutulur.
+> **Not:** Bu proje eğitim amaçlı bir ders ödevidir; letgo ile resmî bir bağı yoktur. Orijinal logo dosyası, metinler veya kaynak kodlar kopyalanmamıştır; ürün/kategori verileri örnektir. 87 ilanın fotoğrafı serbest lisanslı kaynaklardan derlenmiş, 12 vitrin/kategori görseli özgün üretilmiş, ilk kurulumdaki 13 ilanın görselleri ise eğitim amaçlı devralınarak ayrı işaretlenmiştir ([docs/FOTOGRAFLAR.md](docs/FOTOGRAFLAR.md)). Site adı `utils/site.ts` içinde tek satırda tutulur.
 
 **Neden letgo?**
 Kategori ağacı, konum bazlı arama, çok ölçütlü filtreleme, ürün detay/varyant/yorum ekranları, satıcı profili, güvenli ödeme ve hesap yönetimi ödevdeki tüm e-ticaret ve ilan platformu gereksinimlerini doğal biçimde kapsar. Ödeme akışı letgo'daki güvenli ödeme / "Hemen Al" deneyimini temel alır.
@@ -62,7 +62,7 @@ NUXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
 NUXT_PUBLIC_FIREBASE_APP_ID=...
 ```
 
-5. `npm run dev` komutunu yeniden başlatın. Kayıt, giriş, şifre sıfırlama ve 6 Firestore koleksiyonunun (`users`, `carts`, `favorites`, `addresses`, `orders`, `reviews`) gerçek zamanlı eşitlemesi devreye girer.
+5. `npm run dev` komutunu yeniden başlatın. Kayıt, giriş, şifre sıfırlama ve 6 Firestore koleksiyonunun (`users`, `carts`, `favorites`, `addresses`, `orders`, `reviews`) bulut eşitlemesi devreye girer.
 
 ---
 
@@ -82,7 +82,7 @@ Bağımlılık yönü katı biçimde yukarı doğrudur: **Atom → Molecule → 
 | `middleware` | 3 | `auth` (korumalı hesap rotaları), `guest` (girişli kullanıcıyı `/hesabim`'a yönlendirir), `cart-not-empty` (boş sepetle ödeme adımını engeller) |
 | `plugins` | 5 | `catalog.ts`, `cart.client.ts`, `favorites.client.ts`, `checkout.client.ts`, `firebase.client.ts` |
 | `types` | — | Tüm TypeScript arayüz ve tipleri (`strict: true`, açık `any` yok) |
-| `utils` | — | `format.ts`, `productQuery.ts`, `cart.ts`, `validation.ts`, `firebaseDb.ts`, `labels.ts`, `error.ts`, `site.ts` |
+| `utils` | — | `brand.ts`, `cart.ts`, `firebaseDb.ts`, `format.ts`, `labels.ts`, `pageError.ts`, `productQuery.ts`, `site.ts`, `validation.ts` |
 | `server-api` | 20 uç | Kendi yazdığımız Express 5 + JSON sunucusu ve veri üreticisi (`seed.ts`) |
 | `docs` | 3 belge | [`RAPOR.md`](docs/RAPOR.md) (kısa rapor), [`VIDEO-AKISI.md`](docs/VIDEO-AKISI.md) (7,5 dk sunum akışı), [`FOTOGRAFLAR.md`](docs/FOTOGRAFLAR.md) (görsel lisansları) |
 
@@ -100,6 +100,8 @@ Bağımlılık yönü katı biçimde yukarı doğrudur: **Atom → Molecule → 
 ---
 
 ## 4. Sayfalar ve Render Modları (`nuxt.config.ts` → `routeRules`)
+
+Toplam **28 sayfa**: **7 SSR**, **6 SSG** ve **15 CSR** (`nuxt.config.ts` içinde 9 CSR kural grubuyla tanımlıdır) + kök `error.vue`.
 
 | Grup | Sayfa / Rota | Layout | Render Modu | Seçim Gerekçesi |
 | --- | --- | --- | --- | --- |

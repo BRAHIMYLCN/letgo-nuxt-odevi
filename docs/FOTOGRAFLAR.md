@@ -1,6 +1,6 @@
 # Ürün ve Kategori Fotoğrafları (Lisans ve Kaynaklar)
 
-Bu projedeki tüm görseller eğitim amaçlıdır. İlk 13 ilanın `.webp` fotoğrafları ilk kurulumda eklenmiştir; kalan 87 ilan ve 4 kategori karesinin fotoğrafları **Wikimedia Commons** ve **Openverse** üzerinden serbest lisanslı (CC0 / CC BY / CC BY-SA / Public Domain) olarak gözle seçilip WebP biçimine dönüştürülmüştür.
+Bu projedeki tüm görseller eğitim amaçlıdır. İlk 13 ilanın `.webp` fotoğrafları ilk kurulumdan devralınmıştır (aşağıda ayrı listelenmiştir); kalan 87 ilanın fotoğrafları **Wikimedia Commons** ve **Openverse** üzerinden serbest lisanslı (CC0 / CC BY / CC BY-SA / Public Domain) olarak gözle seçilip WebP biçimine dönüştürülmüştür. 10 `Trend Kategoriler` karesi ve 2 hero vitrin görseli ise proje için özgün üretilmiştir.
 
 ## Yeni Eklenen Serbest Lisanslı Fotoğraflar (87 Ürün)
 
@@ -94,8 +94,8 @@ Bu projedeki tüm görseller eğitim amaçlıdır. İlk 13 ilanın `.webp` foto�
 | Kaykay | `kaykay.webp` | Elwing.co | CC BY-SA 4.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:03A7678-severe-noise.jpg) |
 | Pilates Matı ve Bant Seti | `pilates-mati.webp` | GAlexandrova | CC BY-SA 4.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:014Aa._%D0%A7%D0%B5%D1%85%D0%BE%D0%BB_%D0%B8%D0%B7_%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B8%D0%BB%D1%8F_%D0%B4%D0%BB%D1%8F_%D0%BA%D0%BE%D0%B2%D1%80%D0%B8%D0%BA%D0%B0_(2).jpg) |
 
-## İlk Kurulumdaki Fotoğraflar (13 İlan, 19 Dosya — Kaynak/Lisans Doğrulanacak)
-Aşağıdaki dosyalar projenin ilk kurulumundan devralındı; yazar ve lisans satırları teslim öncesi öğrenci tarafından doğrulanacaktır:
+## İlk Kurulumdaki Fotoğraflar (13 İlan, 19 Dosya — Eğitim Amaçlı Devralınan / Harici Lisansı Doğrulanmamış)
+Aşağıdaki dosyalar ders hocasının eğitim amaçlı ürün görseli izni kapsamında projenin ilk kurulumundan devralınmıştır; harici yazar/lisans bağlantıları doğrulanmadığı için yukarıdaki serbest lisanslı listeden ayrı tutulmuştur:
 
 | İlan | Dosya(lar) | Durum |
 | --- | --- | --- |

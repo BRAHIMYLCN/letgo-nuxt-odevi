@@ -10,7 +10,7 @@
 
 Bu projede **letgo** platformunun ön yüzü ve veri katmanı, **Nuxt 3**, **Vue 3 (`<script setup lang="ts">`)**, **strict TypeScript**, **Pinia 3**, **Express 5** ve **Firebase (Authentication + Cloud Firestore lite)** kullanılarak sıfırdan geliştirilmiştir. Kod tabanı katı bir **Atomic Design** hiyerarşisi izler: **17 atom**, **24 molecule**, **22 organism**, **4 layout** (`default`, `checkout`, `auth`, `account`), **28 sayfa**, **7 Pinia store**, **9 composable** ve **3 route middleware** (`auth`, `guest`, `cart-not-empty`).
 
-Veri sorumlulukları net biçimde ayrılmıştır: herkese açık katalog verisi (100 ilan, 10 kategori, 30 marka, 12 satıcı, 4 banner, 200 yorum) kendi yazdığımız **20 uçlu Express 5 API** üzerinden sunulur; kullanıcıya özel oturum, sepet, favori, adres, sipariş ve yorum verileri **Firebase Auth + 6 Firestore koleksiyonu** ve istemci tarafı Pinia store'larıyla yönetilir. `.env` dosyası boş bırakılsa dahi site çökmeden açılır ve demo test kullanıcısı (`test@letgo-odevi.local` + örnek sipariş `LTG-ORNEK-1001`) ile tüm akışlar incelenebilir. `nuxt.config.ts` içindeki `routeRules` ile **7 SSR** (katalog/ilan/satıcı), **6 SSG** (bilgilendirme sayfaları) ve **9 CSR** (sepet, ödeme, kimlik, hesap, ilan ver, favoriler) rotası açıkça tanımlanmıştır.
+Veri sorumlulukları net biçimde ayrılmıştır: herkese açık katalog verisi (100 ilan, 10 kategori, 30 marka, 12 satıcı, 4 banner, 200 yorum) kendi yazdığımız **20 uçlu Express 5 API** üzerinden sunulur; kullanıcıya özel oturum, sepet, favori, adres, sipariş ve yorum verileri **Firebase Auth + 6 Firestore koleksiyonu** ve istemci tarafı Pinia store'larıyla yönetilir. `.env` dosyası boş bırakılsa dahi site çökmeden açılır ve demo test kullanıcısı (`test@letgo-odevi.local` + örnek sipariş `LTG-ORNEK-1001`) ile tüm akışlar incelenebilir. `nuxt.config.ts` içindeki `routeRules` ile **7 SSR** (katalog/ilan/satıcı), **6 SSG** (bilgilendirme sayfaları) ve **15 CSR** sayfa (**9 CSR** kural grubu: sepet, ödeme, kimlik, hesap, ilan ver, favoriler) açıkça tanımlanmıştır.
 
 ---
 
@@ -23,7 +23,7 @@ Veri sorumlulukları net biçimde ayrılmıştır: herkese açık katalog verisi
    İlk Firebase uygulamasında oturum açılır açılmaz `ready = true` olması nedeniyle `/hesabim` yenilendiğinde kullanıcı `/giris`'e geri atılıyordu; ayrıca yerel sepet ile uzak sepetin her yenilemede toplanması stok sınırına kadar adetleri artırıyor, `register()` sırasında `onAuthStateChanged` dinleyicisi gerçek kullanıcı adını e-posta önekiyle ezebiliyordu. Çözüm için sahip anahtarları (`sepet_sahibi`, `favoriler_sahibi`, `odeme_sahibi`), `sessionEpoch` nesil sayacı, `registering` kilidi, `waitForUserHydration` beklemesi ve sıralı Firestore yazma kuyrukları eklendi; `firestore.rules` alan/tip/değişmez alan denetimleriyle sıkılaştırıldı.
 
 3. **Windows Ortamında Statik Üretim (`nuxt generate`) ve Uzun Yollar:**  
-   `nuxt generate` çalıştırılırken `?sayfa=2` gibi sorgulu adreslerin aynı önbellek dosyasına eşzamanlı yazmaya çalışması Windows'ta `EPERM` hatasına yol açtı. `nitro.prerender.ignore` kuralıyla sorgulu yollar statik önbellekten hariç tutulup **343 rotanın** hatasız üretilmesi sağlandı; git için `core.longpaths true` etkinleştirildi.
+   `nuxt generate` çalıştırılırken `?sayfa=2` gibi sorgulu adreslerin aynı önbellek dosyasına eşzamanlı yazmaya çalışması Windows'ta `EPERM` hatasına yol açtı. `nitro.prerender.ignore` kuralıyla sorgulu yollar statik önbellekten hariç tutulup **341 rotanın** hatasız üretilmesi sağlandı; git için `core.longpaths true` etkinleştirildi.
 
 4. **Varyant Bazlı Stok ve Arayüz Detayları:**  
    Aynı ilanın farklı varyantları sepete eklendiğinde stok sınırının aşılabilmesi `stores/cart.ts` içinde ürün bazlı toplam adet (`quantityOfProduct`) hesabıyla giderildi. Tarayıcı kontrollerinde yakalanan `ProductCard` taksit rozeti sınıf çakışması (`.info` → `.card-body`), Chromium'da `<select>` üzerinde görünen çift ok (`::picker-icon { display: none; }`) ve 375px/600px dar ekran üst çubuk taşmaları giderildi.
@@ -49,4 +49,4 @@ Geliştirme sürecinde kodlama ajanları (`AGENTS.md` kural setiyle sınırlı b
 
 ## 5. Sonuç
 
-Proje tüm asgari gereksinimleri ve hedef site akışlarını karşılayarak `npm run typecheck`, `server-api` TypeScript kontrolü, `npm run build`, `npm run generate` (343 rota) ve temiz klasör kurulum provasından sıfır hatayla geçmiştir.
+Proje tüm asgari gereksinimleri ve hedef site akışlarını karşılayarak `npm run typecheck`, `server-api` TypeScript kontrolü, `npm run build`, `npm run generate` (341 rota) ve temiz klasör kurulum provasından sıfır hatayla geçmiştir.
