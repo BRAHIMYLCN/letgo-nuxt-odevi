@@ -202,14 +202,15 @@ export const useCheckoutStore = defineStore('checkout', () => {
     cardHolder: string
     userId?: string
   }): Order {
+    const ownerId = payload.userId ?? payload.address.userId
     const order: Order = {
       id: createId('LTG'),
-      userId: payload.userId,
+      userId: ownerId,
       createdAt: new Date().toISOString(),
       status: 'hazirlaniyor',
       // Sepet temizlense de sipariş satırları bozulmasın diye kopyalanır
       items: payload.items.map((item) => ({ ...item, variants: [...item.variants] })),
-      address: { ...payload.address },
+      address: { ...payload.address, userId: ownerId },
       shippingOption: { ...payload.shippingOption },
       subtotal: payload.subtotal,
       shippingCost: payload.shippingOption.price,

@@ -76,8 +76,41 @@ export function createSampleOrder(userId: string, address: Address = DEMO_SAMPLE
   }
 }
 
+/** Yerel verilerin hangi kullanıcıya ait olduğunu izlemek için kullanılan anahtarlar */
+export const OWNER_KEYS = {
+  cart: 'sepet_sahibi',
+  favorites: 'favoriler_sahibi',
+  checkout: 'odeme_sahibi',
+} as const
+
+export const GUEST_OWNER = 'misafir'
+
+export function readStorageOwner(key: string): string {
+  if (!import.meta.client) return GUEST_OWNER
+  try {
+    return localStorage.getItem(key) || GUEST_OWNER
+  } catch {
+    return GUEST_OWNER
+  }
+}
+
+export function writeStorageOwner(key: string, owner: string): void {
+  if (!import.meta.client) return
+  try {
+    localStorage.setItem(key, owner)
+  } catch {
+    // Depolama kapalıysa uygulama bellekte devam eder
+  }
+}
+
+export function setAllStorageOwners(owner: string): void {
+  writeStorageOwner(OWNER_KEYS.cart, owner)
+  writeStorageOwner(OWNER_KEYS.favorites, owner)
+  writeStorageOwner(OWNER_KEYS.checkout, owner)
+}
+
 const byNewest = <T extends { createdAt: string }>(a: T, b: T) =>
-  b.createdAt.localeCompare(a.createdAt)
+  String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? ''))
 
 // ---------- Kullanıcı profili (users/{uid}) ----------
 export async function getUserProfile(db: Firestore, uid: string): Promise<UserProfile | null> {

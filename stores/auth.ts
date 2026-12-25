@@ -10,6 +10,12 @@ export const useAuthStore = defineStore('auth', () => {
   const loading = ref(false)
   /** Uzak veriler okunup birleştirilmeden Firestore'a yazmayı önleyen kilit */
   const syncReady = ref(false)
+  /** Aktif kullanıcı hidrasyonu sürüyor mu */
+  const hydrating = ref(false)
+  /** Kayıt akışı sürerken onAuthStateChanged'in varsayılan profil yazmasını önler */
+  const registering = ref(false)
+  /** Son hidrasyon veya eşitleme hatası */
+  const syncError = ref('')
 
   const isAuthenticated = computed(() => user.value !== null)
   const uid = computed(() => user.value?.uid ?? '')
@@ -21,12 +27,14 @@ export const useAuthStore = defineStore('auth', () => {
   })
 
   function waitForReady(): Promise<void> {
-    if (ready.value || !import.meta.client) return Promise.resolve()
+    if ((ready.value && !hydrating.value && !registering.value) || !import.meta.client) {
+      return Promise.resolve()
+    }
     return new Promise((resolve) => {
       const stop = watch(
-        ready,
-        (isReady) => {
-          if (isReady) {
+        [ready, hydrating, registering],
+        ([isReady, isHydrating, isRegistering]) => {
+          if (isReady && !isHydrating && !isRegistering) {
             stop()
             resolve()
           }
@@ -42,6 +50,9 @@ export const useAuthStore = defineStore('auth', () => {
     ready,
     loading,
     syncReady,
+    hydrating,
+    registering,
+    syncError,
     isAuthenticated,
     uid,
     isDemo,

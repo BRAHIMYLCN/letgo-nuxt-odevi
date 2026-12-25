@@ -45,6 +45,31 @@ export function useAuth() {
   const toast = useToast()
   const { $firebase } = useNuxtApp()
 
+  function waitForUserHydration(expectedUid: string): Promise<void> {
+    if (auth.user?.uid === expectedUid && auth.syncReady) return Promise.resolve()
+    return new Promise((resolve) => {
+      let timer: ReturnType<typeof setTimeout> | null = null
+      let settled = false
+      const finish = () => {
+        if (settled) return
+        settled = true
+        if (timer) clearTimeout(timer)
+        stop()
+        resolve()
+      }
+      const stop = watch(
+        [() => auth.user?.uid, () => auth.syncReady, () => auth.hydrating, () => auth.syncError],
+        ([uid, syncReady, hydrating, syncError]) => {
+          if ((uid === expectedUid && syncReady) || (!hydrating && syncError)) {
+            finish()
+          }
+        },
+        { immediate: true },
+      )
+      timer = setTimeout(finish, 10000)
+    })
+  }
+
   async function login(email: string, password: string): Promise<{ ok: boolean; error?: string }> {
     if (!auth.configured || !$firebase.auth) {
       return {
@@ -54,8 +79,17 @@ export function useAuth() {
     }
 
     auth.loading = true
+    auth.syncError = ''
     try {
-      await signInWithEmailAndPassword($firebase.auth, email.trim(), password)
+      const credential = await signInWithEmailAndPassword($firebase.auth, email.trim(), password)
+      // Profil ve uzak veriler yüklenmeden başarılı dönüp /hesabim -> /giris sekmesi olmasın
+      await waitForUserHydration(credential.user.uid)
+      if (!auth.isAuthenticated || auth.user?.uid !== credential.user.uid) {
+        return {
+          ok: false,
+          error: auth.syncError || 'Hesap verileri yüklenemedi. Lütfen tekrar dene.',
+        }
+      }
       toast.show('Tekrar hoş geldin!')
       return { ok: true }
     } catch (error) {
@@ -78,14 +112,17 @@ export function useAuth() {
     }
 
     auth.loading = true
+    auth.registering = true
+    auth.syncError = ''
+    let createdAuthUser = false
     try {
       const credential = await createUserWithEmailAndPassword(
         $firebase.auth,
         email.trim(),
         password,
       )
+      createdAuthUser = true
       const cleanName = displayName.trim()
-      await updateFbProfile(credential.user, { displayName: cleanName })
       const profile: UserProfile = {
         uid: credential.user.uid,
         email: email.trim(),
@@ -94,13 +131,24 @@ export function useAuth() {
         city: '',
         createdAt: new Date().toISOString(),
       }
+      await updateFbProfile(credential.user, { displayName: cleanName })
       await saveUserProfile($firebase.db, profile)
       auth.user = profile
+      auth.registering = false
+      await waitForUserHydration(credential.user.uid)
       toast.show('Hesabın oluşturuldu, hoş geldin!')
       return { ok: true }
     } catch (error) {
+      if (createdAuthUser) {
+        return {
+          ok: false,
+          error:
+            'Hesabın açıldı fakat profil kaydı tamamlanamadı. Giriş yaparak profil bilgilerini güncelleyebilirsin.',
+        }
+      }
       return { ok: false, error: firebaseErrorMessage(error) }
     } finally {
+      auth.registering = false
       auth.loading = false
     }
   }
@@ -164,6 +212,7 @@ export function useAuth() {
     checkout.hydrateFromStorage()
     const profile: UserProfile = { ...DEMO_USER_PROFILE }
     auth.user = profile
+    setAllStorageOwners(profile.uid)
     try {
       localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(profile))
     } catch {
@@ -184,11 +233,13 @@ export function useAuth() {
         // Yok sayılır
       }
       auth.syncReady = false
+      auth.syncError = ''
       auth.user = null
       cart.clear()
-      favorites.ids = []
+      favorites.clear()
       checkout.clearSessionData()
       reviews.clearUserReviews()
+      setAllStorageOwners(GUEST_OWNER)
     }
     toast.show('Çıkış yapıldı', 'info')
   }

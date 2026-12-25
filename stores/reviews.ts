@@ -21,7 +21,15 @@ function writeLocalReviews(reviews: UserReview[]) {
   }
 }
 
-const byNewest = (a: UserReview, b: UserReview) => b.createdAt.localeCompare(a.createdAt)
+const byNewest = (a: UserReview, b: UserReview) =>
+  String(b.createdAt ?? '').localeCompare(String(a.createdAt ?? ''))
+
+function mergeById(primary: UserReview[], secondary: UserReview[]): UserReview[] {
+  const map = new Map<string, UserReview>()
+  for (const item of secondary) map.set(item.id, item)
+  for (const item of primary) map.set(item.id, item)
+  return [...map.values()].sort(byNewest)
+}
 
 /** Kullanıcıların yazdığı ürün yorumları (Firestore reviews/{id} veya yerel demo kaydı) */
 export const useReviewsStore = defineStore('reviews', () => {
@@ -30,6 +38,13 @@ export const useReviewsStore = defineStore('reviews', () => {
   const loadingProduct = ref(false)
   const loadingUser = ref(false)
   const saving = ref(false)
+  const productError = ref('')
+  const userError = ref('')
+
+  const productSeq = new Map<number, number>()
+  const sessionAddedIds = new Set<string>()
+  const sessionRemovedIds = new Set<string>()
+  let userSeq = 0
 
   const forProduct = (productId: number): UserReview[] => byProduct.value[productId] ?? []
 
@@ -41,36 +56,54 @@ export const useReviewsStore = defineStore('reviews', () => {
   }
 
   async function loadForProduct(productId: number) {
+    const seq = (productSeq.get(productId) ?? 0) + 1
+    productSeq.set(productId, seq)
     loadingProduct.value = true
+    productError.value = ''
     try {
       const db = dbIfRemote()
       const list = db
         ? await listProductReviews(db, productId)
         : readLocalReviews().filter((review) => review.productId === productId).sort(byNewest)
-      byProduct.value = { ...byProduct.value, [productId]: list }
+      if (productSeq.get(productId) !== seq) return
+      // Yükleme sürerken eklenmiş yeni yorumların ezilmesini ve silinenlerin geri gelmesini önle
+      const existing = byProduct.value[productId] ?? []
+      const filteredRemote = list.filter((item) => !sessionRemovedIds.has(item.id))
+      const pendingLocal = existing.filter((item) => sessionAddedIds.has(item.id))
+      const merged = db ? mergeById(filteredRemote, pendingLocal) : filteredRemote
+      byProduct.value = { ...byProduct.value, [productId]: merged }
     } catch {
-      // Ek yorumlar alınamazsa ürün sayfasının gerisi açık kalır
+      if (productSeq.get(productId) !== seq) return
+      productError.value = 'Kullanıcı yorumları şu anda alınamadı.'
     } finally {
-      loadingProduct.value = false
+      if (productSeq.get(productId) === seq) loadingProduct.value = false
     }
   }
 
   async function loadForUser(uid: string) {
     if (!uid) {
+      userSeq++
       userReviews.value = []
+      userError.value = ''
+      loadingUser.value = false
       return
     }
+    const seq = ++userSeq
     loadingUser.value = true
+    userError.value = ''
     try {
       const auth = useAuthStore()
       const db = auth.isDemo ? null : dbIfRemote()
-      userReviews.value = db
+      const list = db
         ? await listUserReviews(db, uid)
         : readLocalReviews().filter((review) => review.userId === uid).sort(byNewest)
+      if (seq !== userSeq) return
+      userReviews.value = list
     } catch {
-      userReviews.value = []
+      if (seq !== userSeq) return
+      userError.value = 'Yorumların şu anda yüklenemedi.'
     } finally {
-      loadingUser.value = false
+      if (seq === userSeq) loadingUser.value = false
     }
   }
 
@@ -91,7 +124,7 @@ export const useReviewsStore = defineStore('reviews', () => {
       productSlug: payload.productSlug,
       productTitle: payload.productTitle,
       author: auth.user.displayName || auth.user.email,
-      rating: payload.rating,
+      rating: Math.min(5, Math.max(1, Math.trunc(payload.rating))),
       comment: payload.comment.trim(),
       createdAt: new Date().toISOString(),
     }
@@ -106,8 +139,10 @@ export const useReviewsStore = defineStore('reviews', () => {
       }
 
       const existing = byProduct.value[payload.productId] ?? []
-      byProduct.value = { ...byProduct.value, [payload.productId]: [review, ...existing] }
-      userReviews.value = [review, ...userReviews.value]
+      sessionAddedIds.add(review.id)
+      sessionRemovedIds.delete(review.id)
+      byProduct.value = { ...byProduct.value, [payload.productId]: mergeById([review], existing) }
+      userReviews.value = mergeById([review], userReviews.value)
       return review
     } finally {
       saving.value = false
@@ -124,6 +159,8 @@ export const useReviewsStore = defineStore('reviews', () => {
       writeLocalReviews(readLocalReviews().filter((item) => item.id !== review.id))
     }
 
+    sessionAddedIds.delete(review.id)
+    sessionRemovedIds.add(review.id)
     userReviews.value = userReviews.value.filter((item) => item.id !== review.id)
     const prodList = byProduct.value[review.productId]
     if (prodList) {
@@ -135,7 +172,11 @@ export const useReviewsStore = defineStore('reviews', () => {
   }
 
   function clearUserReviews() {
+    userSeq++
+    sessionAddedIds.clear()
+    sessionRemovedIds.clear()
     userReviews.value = []
+    userError.value = ''
   }
 
   return {
@@ -144,6 +185,8 @@ export const useReviewsStore = defineStore('reviews', () => {
     loadingProduct,
     loadingUser,
     saving,
+    productError,
+    userError,
     forProduct,
     loadForProduct,
     loadForUser,
