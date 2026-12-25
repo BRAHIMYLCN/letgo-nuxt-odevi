@@ -15,6 +15,14 @@ export default defineNuxtConfig({
     public: {
       // NUXT_PUBLIC_API_BASE ile değiştirilebilir
       apiBase: 'http://localhost:3001/api',
+      // Firebase Web ayarları (.env içinden NUXT_PUBLIC_FIREBASE_* ile doldurulur)
+      // Boş bırakılırsa site yine açılır ve demo test modu kullanılabilir
+      firebaseApiKey: '',
+      firebaseAuthDomain: '',
+      firebaseProjectId: '',
+      firebaseStorageBucket: '',
+      firebaseMessagingSenderId: '',
+      firebaseAppId: '',
     },
   },
 
@@ -34,11 +42,16 @@ export default defineNuxtConfig({
     '/gizlilik': { prerender: true },
     '/iade': { prerender: true },
     '/kullanim-kosullari': { prerender: true },
-    // Kullanıcıya özel sepet, ödeme, ilan verme ve favori sayfaları yalnız tarayıcıda çalışır (CSR)
+    // Kullanıcıya özel sepet, ödeme, kimlik, hesap, ilan verme ve favori sayfaları yalnız tarayıcıda çalışır (CSR)
     '/favoriler': { ssr: false },
     '/sepet': { ssr: false },
     '/odeme/**': { ssr: false },
     '/ilan-ver': { ssr: false },
+    '/giris': { ssr: false },
+    '/kayit': { ssr: false },
+    '/sifre-sifirla': { ssr: false },
+    '/hesabim': { ssr: false },
+    '/hesabim/**': { ssr: false },
   },
 
   nitro: {
