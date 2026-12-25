@@ -24,11 +24,18 @@ const model = defineModel<string>({ required: true })
   background: var(--surface)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d11f37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")
     no-repeat right 12px center / 13px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   overflow: hidden;
   font-size: 14px;
+  line-height: 38px;
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.select::picker-icon {
+  display: none;
 }
 </style>

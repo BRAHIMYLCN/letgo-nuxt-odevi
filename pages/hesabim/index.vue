@@ -28,7 +28,12 @@ const form = reactive({
 watch(
   () => auth.user,
   (user) => {
-    if (!user) return
+    if (!user) {
+      form.displayName = ''
+      form.phone = ''
+      form.city = ''
+      return
+    }
     form.displayName = user.displayName
     form.phone = user.phone
     form.city = user.city

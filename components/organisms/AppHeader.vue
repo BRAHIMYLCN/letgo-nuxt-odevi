@@ -112,6 +112,7 @@ const city = computed({
         v-else
         variant="soft"
         class="account"
+        aria-label="Giriş yap"
         @click="ui.loginOpen = true"
       >
         <BaseIcon name="user" :size="18" />
@@ -168,6 +169,7 @@ const city = computed({
   width: 100%;
   height: 44px;
   padding-left: 40px;
+  line-height: 42px;
 }
 
 .top .favorites,
@@ -230,9 +232,7 @@ const city = computed({
     order: 1;
     flex-basis: 100%;
   }
-}
 
-@media (max-width: 680px) {
   .account .text {
     display: none;
   }
@@ -269,6 +269,7 @@ const city = computed({
     height: 40px;
     padding: 0 26px 0 32px;
     font-size: 13px;
+    line-height: 38px;
   }
 
   .city > svg {

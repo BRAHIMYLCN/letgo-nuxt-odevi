@@ -51,18 +51,24 @@ const visible = computed(() =>
 
 async function submitReview() {
   if (!validateAll()) return
-  const created = await reviewsStore.addReview({
-    productId: props.productId,
-    productSlug: props.productSlug,
-    productTitle: props.productTitle,
-    rating: starRating.value,
-    comment: form.comment,
-  })
-  if (created) {
-    form.comment = ''
-    starRating.value = 5
-    resetErrors()
-    toast.show('Yorumun yayınlandı')
+  try {
+    const created = await reviewsStore.addReview({
+      productId: props.productId,
+      productSlug: props.productSlug,
+      productTitle: props.productTitle,
+      rating: starRating.value,
+      comment: form.comment,
+    })
+    if (created) {
+      form.comment = ''
+      starRating.value = 5
+      resetErrors()
+      toast.show('Yorumun yayınlandı')
+    } else {
+      toast.show('Yorum yazmak için giriş yapmalısın', 'info')
+    }
+  } catch {
+    toast.show('Yorum kaydedilemedi. Lütfen tekrar dene.', 'error')
   }
 }
 </script>
@@ -119,8 +125,22 @@ async function submitReview() {
       <BaseButton variant="soft" @click="ui.loginOpen = true">Yorum yazmak için giriş yap</BaseButton>
     </div>
 
+    <div v-if="reviewsStore.loadingProduct" class="loading-reviews">
+      <BaseSpinner size="sm" label="Kullanıcı yorumları kontrol ediliyor" />
+      <span>Kullanıcı yorumları yükleniyor...</span>
+    </div>
+
+    <div v-else-if="reviewsStore.productError" class="review-error" role="alert">
+      <span>{{ reviewsStore.productError }}</span>
+      <BaseButton variant="soft" @click="reviewsStore.loadForProduct(productId)">
+        Tekrar dene
+      </BaseButton>
+    </div>
+
     <ReviewItem v-for="review in visible" :key="`${review.id}-${review.createdAt}`" :review="review" />
-    <p v-if="!mergedReviews.length" class="empty">Bu ilana henüz yorum yazılmamış.</p>
+    <p v-if="!mergedReviews.length && !reviewsStore.loadingProduct && !reviewsStore.productError" class="empty">
+      Bu ilana henüz yorum yazılmamış.
+    </p>
     <BaseButton v-if="mergedReviews.length > FIRST && !showAll" variant="soft" @click="showAll = true">
       Bütün yorumları göster
     </BaseButton>
@@ -214,6 +234,30 @@ async function submitReview() {
   background: var(--field);
   color: var(--muted);
   font-size: 14px;
+}
+
+.loading-reviews,
+.review-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  font-size: 13px;
+}
+
+.loading-reviews {
+  justify-content: flex-start;
+  background: var(--field);
+  color: var(--muted);
+}
+
+.review-error {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
 }
 
 .empty {

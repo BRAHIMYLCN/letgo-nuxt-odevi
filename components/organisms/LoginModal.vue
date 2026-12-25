@@ -18,12 +18,18 @@ const { errors, touch, validateAll, resetErrors } = useFormValidation(form, {
   password: [required('Şifre gerekli.'), minLength(6, 'Şifre en az 6 karakter olmalı.')],
 })
 
+function resetModalState() {
+  form.password = ''
+  showPassword.value = false
+  submitError.value = ''
+  resetErrors()
+}
+
 watch(
   () => ui.loginOpen,
   (open) => {
+    resetModalState()
     if (open) {
-      submitError.value = ''
-      resetErrors()
       dialog.value?.showModal()
     } else {
       dialog.value?.close()
@@ -35,10 +41,11 @@ watch(
 
 watch(
   () => route.path,
-  () => (ui.loginOpen = false),
+  () => close(),
 )
 
 function close() {
+  resetModalState()
   ui.loginOpen = false
 }
 

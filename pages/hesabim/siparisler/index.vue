@@ -30,7 +30,7 @@ onMounted(() => {
 })
 
 function addSampleOrder() {
-  if (!auth.user) return
+  if (!auth.user || !auth.isDemo) return
   checkout.seedDemoOrderIfEmpty(auth.user.uid)
   toast.show('Örnek sipariş eklendi', 'info')
 }
@@ -51,7 +51,9 @@ function addSampleOrder() {
     >
       <div class="empty-actions">
         <BaseButton to="/ara">Alışverişe başla</BaseButton>
-        <BaseButton variant="soft" @click="addSampleOrder">Örnek sipariş oluştur</BaseButton>
+        <BaseButton v-if="auth.isDemo" variant="soft" @click="addSampleOrder">
+          Örnek sipariş oluştur
+        </BaseButton>
       </div>
     </StatusMessage>
 

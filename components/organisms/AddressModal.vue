@@ -8,6 +8,7 @@ const open = defineModel<boolean>({ required: true })
 
 const catalog = useCatalogStore()
 const checkout = useCheckoutStore()
+const auth = useAuthStore()
 const toast = useToast()
 const route = useRoute()
 
@@ -95,6 +96,7 @@ function submit() {
       isDefault: isDefault.value,
     },
     props.address?.id,
+    auth.user?.uid || props.address?.userId,
   )
   toast.show(props.address ? 'Adres güncellendi' : 'Yeni adres eklendi')
   emit('saved', saved)

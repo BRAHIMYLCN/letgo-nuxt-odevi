@@ -18,8 +18,16 @@ onMounted(() => {
 })
 
 async function handleDelete(review: UserReview) {
-  await reviews.removeReview(review)
-  toast.show('Yorumun silindi', 'info')
+  try {
+    await reviews.removeReview(review)
+    toast.show('Yorumun silindi', 'info')
+  } catch {
+    toast.show('Yorum silinemedi. Lütfen tekrar dene.', 'error')
+  }
+}
+
+function retryLoad() {
+  if (auth.user) void reviews.loadForUser(auth.user.uid)
 }
 </script>
 
@@ -33,6 +41,15 @@ async function handleDelete(review: UserReview) {
     <div v-if="reviews.loadingUser" class="loading">
       <BaseSpinner size="lg" label="Yorumlar yükleniyor" />
     </div>
+
+    <StatusMessage
+      v-else-if="reviews.userError"
+      icon="alert"
+      title="Yorumlar yüklenemedi"
+      :text="reviews.userError"
+    >
+      <BaseButton variant="soft" @click="retryLoad">Tekrar dene</BaseButton>
+    </StatusMessage>
 
     <StatusMessage
       v-else-if="!reviews.userReviews.length"

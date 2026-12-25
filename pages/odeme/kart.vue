@@ -3,6 +3,7 @@ definePageMeta({ layout: 'checkout', middleware: 'cart-not-empty' })
 
 const cart = useCartStore()
 const checkout = useCheckoutStore()
+const auth = useAuthStore()
 const toast = useToast()
 
 usePageSeo({
@@ -87,13 +88,15 @@ async function submitOrder() {
   try {
     // Gerçek ödeme yapılmaz; kart numarası saklanmaz, yalnız son 4 hane siparişe yazılır
     const cardLast4 = digitsOnly(form.cardNumber).slice(-4)
+    const userId = auth.user?.uid || undefined
     const order = checkout.placeOrder({
       items: cart.items,
-      address: checkout.selectedAddress,
+      address: { ...checkout.selectedAddress, userId: userId ?? checkout.selectedAddress.userId },
       shippingOption: activeShipping.value,
       subtotal: cart.subtotal,
       cardLast4,
       cardHolder: form.cardHolder,
+      userId,
     })
 
     // Hassas form alanları bellekten hemen temizlenir
