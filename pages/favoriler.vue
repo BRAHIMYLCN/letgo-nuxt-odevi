@@ -4,6 +4,7 @@ import type { ApiResponse, Product } from '~/types'
 // Hesap layout'u kullanılır ama auth middleware konmaz: misafir favorileri bozulmasın
 definePageMeta({ layout: 'account' })
 
+const { auth, retrySync } = useAuth()
 const favorites = useFavoritesStore()
 const api = useApi()
 
@@ -43,7 +44,19 @@ const products = computed(() => data.value?.data.filter((p) => favorites.has(p.i
 <template>
   <div>
     <SectionTitle :level="1" class="heading">Favorilerim</SectionTitle>
+    <div v-if="auth.hydrating" class="loading">
+      <BaseSpinner size="lg" label="Favoriler yükleniyor" />
+    </div>
+    <StatusMessage
+      v-else-if="auth.syncError"
+      icon="alert"
+      title="Favoriler yüklenemedi"
+      :text="auth.syncError"
+    >
+      <BaseButton variant="soft" @click="retrySync()">Tekrar dene</BaseButton>
+    </StatusMessage>
     <ProductGrid
+      v-else
       :products="products"
       :pending="status === 'pending'"
       :failed="Boolean(error)"
@@ -66,5 +79,11 @@ const products = computed(() => data.value?.data.filter((p) => favorites.has(p.i
 <style scoped>
 .heading {
   margin-bottom: 16px;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
 }
 </style>

@@ -4,6 +4,7 @@ import type { OrderStatus } from '~/types'
 definePageMeta({ layout: 'account', middleware: 'auth' })
 
 const route = useRoute()
+const { auth, retrySync } = useAuth()
 const checkout = useCheckoutStore()
 
 const orderId = computed(() => String(route.params.id))
@@ -33,8 +34,21 @@ useSeoMeta({ robots: 'noindex' })
       <BaseIcon name="chevron-left" :size="16" /> Siparişlerime dön
     </NuxtLink>
 
+    <div v-if="auth.hydrating" class="loading">
+      <BaseSpinner size="lg" label="Sipariş detayı yükleniyor" />
+    </div>
+
     <StatusMessage
-      v-if="!order"
+      v-else-if="auth.syncError"
+      icon="alert"
+      title="Sipariş bilgisi yüklenemedi"
+      :text="auth.syncError"
+    >
+      <BaseButton variant="soft" @click="retrySync()">Tekrar dene</BaseButton>
+    </StatusMessage>
+
+    <StatusMessage
+      v-else-if="!order"
       icon="alert"
       title="Sipariş bulunamadı"
       text="Bu sipariş numarası hesabındaki siparişler arasında yer almıyor."
@@ -113,6 +127,12 @@ useSeoMeta({ robots: 'noindex' })
 
 .back:hover {
   color: var(--primary-dark);
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
 }
 
 .head {

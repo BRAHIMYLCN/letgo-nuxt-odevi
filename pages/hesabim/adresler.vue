@@ -3,8 +3,10 @@ import type { Address } from '~/types'
 
 definePageMeta({ layout: 'account', middleware: 'auth' })
 
+const { auth, retrySync } = useAuth()
 const checkout = useCheckoutStore()
 const toast = useToast()
+const syncBlocked = computed(() => auth.hydrating || Boolean(auth.syncError))
 
 usePageSeo({
   title: 'Adreslerim · Hesabım',
@@ -20,21 +22,25 @@ onMounted(() => {
 })
 
 function openCreate() {
+  if (syncBlocked.value) return
   editing.value = null
   modalOpen.value = true
 }
 
 function openEdit(address: Address) {
+  if (syncBlocked.value) return
   editing.value = address
   modalOpen.value = true
 }
 
 function makeDefault(address: Address) {
+  if (syncBlocked.value) return
   checkout.setDefaultAddress(address.id)
   toast.show(`"${address.title}" varsayılan adres yapıldı`)
 }
 
 function removeAddress(address: Address) {
+  if (syncBlocked.value) return
   checkout.deleteAddress(address.id)
   toast.show(`"${address.title}" adresi silindi`, 'info')
 }
@@ -47,13 +53,26 @@ function removeAddress(address: Address) {
         <SectionTitle :level="1">Adreslerim</SectionTitle>
         <p>Ödeme adımlarında hızlı seçim yapmak için adreslerini yönet.</p>
       </div>
-      <BaseButton @click="openCreate">
+      <BaseButton :disabled="syncBlocked" @click="openCreate">
         <BaseIcon name="plus" :size="16" /> Yeni adres ekle
       </BaseButton>
     </header>
 
+    <div v-if="auth.hydrating" class="loading">
+      <BaseSpinner size="lg" label="Adresler yükleniyor" />
+    </div>
+
     <StatusMessage
-      v-if="!checkout.addresses.length"
+      v-else-if="auth.syncError"
+      icon="alert"
+      title="Adresler yüklenemedi"
+      :text="auth.syncError"
+    >
+      <BaseButton variant="soft" @click="retrySync()">Tekrar dene</BaseButton>
+    </StatusMessage>
+
+    <StatusMessage
+      v-else-if="!checkout.addresses.length"
       icon="pin"
       title="Kayıtlı adresin yok"
       text="Hızlı alışveriş için teslimat adresini şimdi ekleyebilirsin."
@@ -115,6 +134,12 @@ function removeAddress(address: Address) {
 .head p {
   color: var(--muted);
   font-size: 14px;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
 }
 
 .grid {

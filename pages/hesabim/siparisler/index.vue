@@ -3,7 +3,7 @@ import type { OrderStatus } from '~/types'
 
 definePageMeta({ layout: 'account', middleware: 'auth' })
 
-const { auth } = useAuth()
+const { auth, retrySync } = useAuth()
 const checkout = useCheckoutStore()
 const toast = useToast()
 
@@ -43,8 +43,21 @@ function addSampleOrder() {
       <p>Verdiğin tüm siparişlerin özeti ve güncel durumları.</p>
     </header>
 
+    <div v-if="auth.hydrating" class="loading">
+      <BaseSpinner size="lg" label="Siparişler yükleniyor" />
+    </div>
+
     <StatusMessage
-      v-if="!checkout.orders.length"
+      v-else-if="auth.syncError"
+      icon="alert"
+      title="Siparişler yüklenemedi"
+      :text="auth.syncError"
+    >
+      <BaseButton variant="soft" @click="retrySync()">Tekrar dene</BaseButton>
+    </StatusMessage>
+
+    <StatusMessage
+      v-else-if="!checkout.orders.length"
       icon="box"
       title="Henüz siparişin yok"
       text="Güvenli ödemeli bir ilanı sepete ekleyip ödeme adımlarını tamamlayabilir veya örnek sipariş oluşturabilirsin."
@@ -111,6 +124,12 @@ function addSampleOrder() {
 .head p {
   color: var(--muted);
   font-size: 14px;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
 }
 
 .empty-actions {

@@ -3,8 +3,10 @@ import type { Address } from '~/types'
 
 definePageMeta({ layout: 'checkout', middleware: 'cart-not-empty' })
 
+const { auth, retrySync } = useAuth()
 const checkout = useCheckoutStore()
 const toast = useToast()
+const syncBlocked = computed(() => auth.hydrating || Boolean(auth.syncError))
 
 usePageSeo({
   title: 'Teslimat adresi · Ödeme',
@@ -16,21 +18,25 @@ const modalOpen = ref(false)
 const editing = ref<Address | null>(null)
 
 function openCreate() {
+  if (syncBlocked.value) return
   editing.value = null
   modalOpen.value = true
 }
 
 function openEdit(address: Address) {
+  if (syncBlocked.value) return
   editing.value = address
   modalOpen.value = true
 }
 
 function removeAddress(address: Address) {
+  if (syncBlocked.value) return
   checkout.deleteAddress(address.id)
   toast.show(`"${address.title}" adresi silindi`, 'info')
 }
 
 function goNext() {
+  if (syncBlocked.value) return
   if (!checkout.selectedAddress) {
     toast.show('Devam etmek için bir teslimat adresi eklemelisin', 'info')
     return
@@ -44,13 +50,26 @@ function goNext() {
     <div class="main-col">
       <div class="head">
         <SectionTitle :level="1">Teslimat adresi</SectionTitle>
-        <BaseButton variant="soft" @click="openCreate">
+        <BaseButton variant="soft" :disabled="syncBlocked" @click="openCreate">
           <BaseIcon name="plus" :size="16" /> Yeni adres ekle
         </BaseButton>
       </div>
 
+      <div v-if="auth.hydrating" class="loading">
+        <BaseSpinner size="lg" label="Adresler yükleniyor" />
+      </div>
+
       <StatusMessage
-        v-if="!checkout.addresses.length"
+        v-else-if="auth.syncError"
+        icon="alert"
+        title="Kayıtlı adresler yüklenemedi"
+        :text="auth.syncError"
+      >
+        <BaseButton variant="soft" @click="retrySync()">Tekrar dene</BaseButton>
+      </StatusMessage>
+
+      <StatusMessage
+        v-else-if="!checkout.addresses.length"
         icon="pin"
         title="Henüz kayıtlı adresin yok"
         text="Teslimat için bir adres ekleyerek ödeme adımlarına devam edebilirsin."
@@ -94,7 +113,7 @@ function goNext() {
 
     <div class="side-col">
       <CheckoutSummary show-items>
-        <BaseButton block :disabled="!checkout.selectedAddress" @click="goNext">
+        <BaseButton block :disabled="syncBlocked || !checkout.selectedAddress" @click="goNext">
           Kargo seçimine geç
         </BaseButton>
         <BaseButton to="/sepet" variant="outline" block>Sepete dön</BaseButton>
@@ -125,6 +144,12 @@ function goNext() {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
 }
 
 .address-list {

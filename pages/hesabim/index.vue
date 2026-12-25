@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'account', middleware: 'auth' })
 
-const { auth, updateProfile } = useAuth()
+const { auth, updateProfile, retrySync } = useAuth()
 const checkout = useCheckoutStore()
 const favorites = useFavoritesStore()
 const reviews = useReviewsStore()
@@ -77,71 +77,86 @@ async function submit() {
       <p>Hesap özetini gör ve iletişim bilgilerini güncel tut.</p>
     </header>
 
-    <div class="stats">
-      <NuxtLink v-for="stat in stats" :key="stat.to" :to="stat.to" class="stat-card">
-        <strong>{{ stat.value }}</strong>
-        <span>{{ stat.label }}</span>
-      </NuxtLink>
+    <div v-if="auth.hydrating" class="loading">
+      <BaseSpinner size="lg" label="Hesap bilgileri yükleniyor" />
     </div>
 
-    <section class="box">
-      <SectionTitle :level="2">Kişisel bilgiler</SectionTitle>
+    <StatusMessage
+      v-else-if="auth.syncError"
+      icon="alert"
+      title="Hesap bilgileri yüklenemedi"
+      :text="auth.syncError"
+    >
+      <BaseButton variant="soft" @click="retrySync()">Tekrar dene</BaseButton>
+    </StatusMessage>
 
-      <form class="form" novalidate @submit.prevent="submit">
-        <div class="row">
-          <FormField label="Ad soyad" for-id="pf-name" :error="errors.displayName" required>
-            <BaseInput
-              id="pf-name"
-              v-model="form.displayName"
-              label="Ad soyad"
-              placeholder="Adın ve soyadın"
-              @blur="touch('displayName')"
-            />
-          </FormField>
+    <template v-else>
+      <div class="stats">
+        <NuxtLink v-for="stat in stats" :key="stat.to" :to="stat.to" class="stat-card">
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+        </NuxtLink>
+      </div>
 
-          <FormField label="E-posta" for-id="pf-email" hint="E-posta adresi değiştirilemez">
-            <input
-              id="pf-email"
-              type="email"
-              class="readonly-input"
-              :value="auth.user?.email ?? ''"
-              disabled
-            />
-          </FormField>
-        </div>
+      <section class="box">
+        <SectionTitle :level="2">Kişisel bilgiler</SectionTitle>
 
-        <div class="row">
-          <FormField label="Telefon" for-id="pf-phone" :error="errors.phone">
-            <BaseInput
-              id="pf-phone"
-              v-model="form.phone"
-              type="tel"
-              inputmode="tel"
-              label="Telefon"
-              placeholder="05XX XXX XX XX"
-              @blur="touch('phone')"
-            />
-          </FormField>
+        <form class="form" novalidate @submit.prevent="submit">
+          <div class="row">
+            <FormField label="Ad soyad" for-id="pf-name" :error="errors.displayName" required>
+              <BaseInput
+                id="pf-name"
+                v-model="form.displayName"
+                label="Ad soyad"
+                placeholder="Adın ve soyadın"
+                @blur="touch('displayName')"
+              />
+            </FormField>
 
-          <FormField label="Şehir" for-id="pf-city">
-            <BaseSelect
-              id="pf-city"
-              v-model="form.city"
-              label="Şehir"
-              :options="cityOptions"
-              class="full-select"
-            />
-          </FormField>
-        </div>
+            <FormField label="E-posta" for-id="pf-email" hint="E-posta adresi değiştirilemez">
+              <input
+                id="pf-email"
+                type="email"
+                class="readonly-input"
+                :value="auth.user?.email ?? ''"
+                disabled
+              />
+            </FormField>
+          </div>
 
-        <div class="actions">
-          <BaseButton type="submit" :disabled="auth.loading">
-            <BaseSpinner v-if="auth.loading" size="sm" label="Kaydediliyor" />
-            <span v-else>Değişiklikleri kaydet</span>
-          </BaseButton>
-        </div>
-      </form>
-    </section>
+          <div class="row">
+            <FormField label="Telefon" for-id="pf-phone" :error="errors.phone">
+              <BaseInput
+                id="pf-phone"
+                v-model="form.phone"
+                type="tel"
+                inputmode="tel"
+                label="Telefon"
+                placeholder="05XX XXX XX XX"
+                @blur="touch('phone')"
+              />
+            </FormField>
+
+            <FormField label="Şehir" for-id="pf-city">
+              <BaseSelect
+                id="pf-city"
+                v-model="form.city"
+                label="Şehir"
+                :options="cityOptions"
+                class="full-select"
+              />
+            </FormField>
+          </div>
+
+          <div class="actions">
+            <BaseButton type="submit" :disabled="auth.loading">
+              <BaseSpinner v-if="auth.loading" size="sm" label="Kaydediliyor" />
+              <span v-else>Değişiklikleri kaydet</span>
+            </BaseButton>
+          </div>
+        </form>
+      </section>
+    </template>
   </div>
 </template>
 
@@ -159,6 +174,12 @@ async function submit() {
 .head p {
   color: var(--muted);
   font-size: 14px;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
 }
 
 .stats {
