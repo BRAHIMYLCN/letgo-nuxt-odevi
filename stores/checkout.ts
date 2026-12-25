@@ -221,6 +221,25 @@ export const useCheckoutStore = defineStore('checkout', () => {
     return order
   }
 
+  function seedDemoOrderIfEmpty(userId: string) {
+    if (!addresses.value.length) {
+      const sampleAddr: Address = { ...DEMO_SAMPLE_ADDRESS, userId }
+      addresses.value = [sampleAddr]
+      selectedAddressId.value = sampleAddr.id
+    }
+    if (!orders.value.length) {
+      const addr = selectedAddress.value ?? { ...DEMO_SAMPLE_ADDRESS, userId }
+      orders.value = [createSampleOrder(userId, addr)]
+    }
+  }
+
+  function clearSessionData() {
+    addresses.value = []
+    orders.value = []
+    selectedAddressId.value = ''
+    selectedShippingId.value = 'standart'
+  }
+
   const findOrder = (id: string) => orders.value.find((order) => order.id === id)
 
   return {
@@ -238,6 +257,8 @@ export const useCheckoutStore = defineStore('checkout', () => {
     deleteAddress,
     setDefaultAddress,
     placeOrder,
+    seedDemoOrderIfEmpty,
+    clearSessionData,
     findOrder,
   }
 })

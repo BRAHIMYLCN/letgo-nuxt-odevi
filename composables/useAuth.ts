@@ -1,0 +1,205 @@
+import {
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile as updateFbProfile,
+} from 'firebase/auth'
+import type { UserProfile } from '~/types'
+
+const DEMO_SESSION_KEY = 'demo_oturum'
+
+function firebaseErrorMessage(error: unknown): string {
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code: unknown }).code)
+      : ''
+
+  switch (code) {
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'E-posta veya şifre hatalı.'
+    case 'auth/invalid-email':
+      return 'Geçerli bir e-posta adresi girin.'
+    case 'auth/email-already-in-use':
+      return 'Bu e-posta adresiyle zaten bir hesap var.'
+    case 'auth/weak-password':
+      return 'Şifre en az 6 karakter olmalı.'
+    case 'auth/too-many-requests':
+      return 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.'
+    case 'auth/network-request-failed':
+      return 'İnternet bağlantısı kurulamadı.'
+    default:
+      return 'İşlem tamamlanamadı. Lütfen bilgilerini kontrol edip tekrar dene.'
+  }
+}
+
+/** Firebase Auth ve profil işlemleri (.env boşken yerel demo test kullanıcısını destekler). */
+export function useAuth() {
+  const auth = useAuthStore()
+  const cart = useCartStore()
+  const favorites = useFavoritesStore()
+  const checkout = useCheckoutStore()
+  const reviews = useReviewsStore()
+  const toast = useToast()
+  const { $firebase } = useNuxtApp()
+
+  async function login(email: string, password: string): Promise<{ ok: boolean; error?: string }> {
+    if (!auth.configured || !$firebase.auth) {
+      return {
+        ok: false,
+        error: 'Firebase ayarları (.env) henüz tanımlanmadı. Aşağıdan demo test kullanıcısıyla devam edebilirsin.',
+      }
+    }
+
+    auth.loading = true
+    try {
+      await signInWithEmailAndPassword($firebase.auth, email.trim(), password)
+      toast.show('Tekrar hoş geldin!')
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: firebaseErrorMessage(error) }
+    } finally {
+      auth.loading = false
+    }
+  }
+
+  async function register(
+    displayName: string,
+    email: string,
+    password: string,
+  ): Promise<{ ok: boolean; error?: string }> {
+    if (!auth.configured || !$firebase.auth || !$firebase.db) {
+      return {
+        ok: false,
+        error: 'Firebase ayarları (.env) henüz tanımlanmadı. Örnek test kullanıcısıyla inceleme yapabilirsin.',
+      }
+    }
+
+    auth.loading = true
+    try {
+      const credential = await createUserWithEmailAndPassword(
+        $firebase.auth,
+        email.trim(),
+        password,
+      )
+      const cleanName = displayName.trim()
+      await updateFbProfile(credential.user, { displayName: cleanName })
+      const profile: UserProfile = {
+        uid: credential.user.uid,
+        email: email.trim(),
+        displayName: cleanName,
+        phone: '',
+        city: '',
+        createdAt: new Date().toISOString(),
+      }
+      await saveUserProfile($firebase.db, profile)
+      auth.user = profile
+      toast.show('Hesabın oluşturuldu, hoş geldin!')
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: firebaseErrorMessage(error) }
+    } finally {
+      auth.loading = false
+    }
+  }
+
+  async function resetPassword(email: string): Promise<{ ok: boolean; error?: string }> {
+    if (!auth.configured || !$firebase.auth) {
+      return {
+        ok: false,
+        error: 'Firebase ayarları (.env) tanımlı olmadığı için e-posta gönderilemiyor.',
+      }
+    }
+
+    auth.loading = true
+    try {
+      await sendPasswordResetEmail($firebase.auth, email.trim())
+      toast.show('Şifre sıfırlama bağlantısı gönderildi')
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: firebaseErrorMessage(error) }
+    } finally {
+      auth.loading = false
+    }
+  }
+
+  async function updateProfile(fields: Pick<UserProfile, 'displayName' | 'phone' | 'city'>) {
+    if (!auth.user) return false
+    const updated: UserProfile = {
+      ...auth.user,
+      displayName: fields.displayName.trim(),
+      phone: fields.phone.trim(),
+      city: fields.city.trim(),
+    }
+
+    auth.loading = true
+    try {
+      if (auth.configured && !auth.isDemo && $firebase.db && $firebase.auth?.currentUser) {
+        await Promise.all([
+          updateFbProfile($firebase.auth.currentUser, { displayName: updated.displayName }),
+          saveUserProfile($firebase.db, updated),
+        ])
+      } else {
+        try {
+          localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(updated))
+        } catch {
+          // Depolama doluysa bellek içi güncelleme kalır
+        }
+      }
+      auth.user = updated
+      toast.show('Profil bilgilerin güncellendi')
+      return true
+    } catch {
+      toast.show('Profil güncellenemedi', 'error')
+      return false
+    } finally {
+      auth.loading = false
+    }
+  }
+
+  /** .env boşken tüm hesap, sipariş, adres ve yorum akışlarını denemek için yerel demo oturumu. */
+  async function loginAsDemoUser() {
+    checkout.hydrateFromStorage()
+    const profile: UserProfile = { ...DEMO_USER_PROFILE }
+    auth.user = profile
+    try {
+      localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(profile))
+    } catch {
+      // Depolama kapalıysa yine bellekte çalışır
+    }
+    checkout.seedDemoOrderIfEmpty(profile.uid)
+    await reviews.loadForUser(profile.uid)
+    toast.show('Demo test kullanıcısıyla giriş yapıldı', 'info')
+  }
+
+  async function logout() {
+    if (auth.configured && !auth.isDemo && $firebase.auth) {
+      await signOut($firebase.auth)
+    } else {
+      try {
+        localStorage.removeItem(DEMO_SESSION_KEY)
+      } catch {
+        // Yok sayılır
+      }
+      auth.syncReady = false
+      auth.user = null
+      cart.clear()
+      favorites.ids = []
+      checkout.clearSessionData()
+      reviews.clearUserReviews()
+    }
+    toast.show('Çıkış yapıldı', 'info')
+  }
+
+  return {
+    auth,
+    login,
+    register,
+    resetPassword,
+    updateProfile,
+    loginAsDemoUser,
+    logout,
+  }
+}
