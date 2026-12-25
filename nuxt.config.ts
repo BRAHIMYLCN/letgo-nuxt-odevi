@@ -19,9 +19,17 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    // Favoriler ve sepet tarayıcıda saklanır, sunucunun gösterecek bir şeyi yoktur (CSR)
+    // Katalog ve ilan sayfaları SEO + hızlı ilk boyama için sunucuda çizilir (SSR)
+    '/': { ssr: true },
+    '/ara': { ssr: true },
+    '/kategori/**': { ssr: true },
+    '/marka/**': { ssr: true },
+    '/kampanya/**': { ssr: true },
+    '/urun/**': { ssr: true },
+    // Kullanıcıya özel sepet, ödeme ve favori sayfaları yalnız tarayıcıda çalışır (CSR)
     '/favoriler': { ssr: false },
     '/sepet': { ssr: false },
+    '/odeme/**': { ssr: false },
   },
 
   nitro: {
