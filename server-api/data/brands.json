@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "mercedes-benz",
+    "name": "Mercedes-Benz"
+  },
+  {
+    "slug": "volkswagen",
+    "name": "Volkswagen"
+  },
+  {
+    "slug": "renault",
+    "name": "Renault"
+  },
+  {
+    "slug": "togg",
+    "name": "Togg"
+  },
+  {
+    "slug": "toyota",
+    "name": "Toyota"
+  },
+  {
+    "slug": "apple",
+    "name": "Apple"
+  },
+  {
+    "slug": "samsung",
+    "name": "Samsung"
+  },
+  {
+    "slug": "xiaomi",
+    "name": "Xiaomi"
+  },
+  {
+    "slug": "asus",
+    "name": "Asus"
+  },
+  {
+    "slug": "sony",
+    "name": "Sony"
+  },
+  {
+    "slug": "lg",
+    "name": "LG"
+  },
+  {
+    "slug": "canon",
+    "name": "Canon"
+  },
+  {
+    "slug": "jbl",
+    "name": "JBL"
+  },
+  {
+    "slug": "ikea",
+    "name": "IKEA"
+  },
+  {
+    "slug": "arcelik",
+    "name": "Arçelik"
+  },
+  {
+    "slug": "philips",
+    "name": "Philips"
+  },
+  {
+    "slug": "dyson",
+    "name": "Dyson"
+  },
+  {
+    "slug": "honda",
+    "name": "Honda"
+  },
+  {
+    "slug": "yamaha",
+    "name": "Yamaha"
+  },
+  {
+    "slug": "vespa",
+    "name": "Vespa"
+  },
+  {
+    "slug": "nike",
+    "name": "Nike"
+  },
+  {
+    "slug": "adidas",
+    "name": "Adidas"
+  },
+  {
+    "slug": "mavi",
+    "name": "Mavi"
+  },
+  {
+    "slug": "casio",
+    "name": "Casio"
+  },
+  {
+    "slug": "chicco",
+    "name": "Chicco"
+  },
+  {
+    "slug": "lego",
+    "name": "LEGO"
+  },
+  {
+    "slug": "royal-canin",
+    "name": "Royal Canin"
+  },
+  {
+    "slug": "bianchi",
+    "name": "Bianchi"
+  },
+  {
+    "slug": "quechua",
+    "name": "Quechua"
+  },
+  {
+    "slug": "diger",
+    "name": "Diğer"
+  }
+]

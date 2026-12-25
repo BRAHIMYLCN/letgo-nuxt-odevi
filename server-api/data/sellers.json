@@ -1,0 +1,86 @@
+[
+  {
+    "id": "s1",
+    "name": "Mehmet K.",
+    "memberSince": 2024,
+    "rating": 4.8,
+    "verified": true
+  },
+  {
+    "id": "s2",
+    "name": "Zeynep A.",
+    "memberSince": 2022,
+    "rating": 4.9,
+    "verified": true
+  },
+  {
+    "id": "s3",
+    "name": "Burak T.",
+    "memberSince": 2025,
+    "rating": 4.2,
+    "verified": false
+  },
+  {
+    "id": "s4",
+    "name": "Elif S.",
+    "memberSince": 2021,
+    "rating": 5,
+    "verified": true
+  },
+  {
+    "id": "s5",
+    "name": "Can Y.",
+    "memberSince": 2023,
+    "rating": 4.5,
+    "verified": false
+  },
+  {
+    "id": "s6",
+    "name": "Derya Ö.",
+    "memberSince": 2020,
+    "rating": 4.7,
+    "verified": true
+  },
+  {
+    "id": "s7",
+    "name": "Kerem D.",
+    "memberSince": 2026,
+    "rating": 4,
+    "verified": false
+  },
+  {
+    "id": "s8",
+    "name": "Selin B.",
+    "memberSince": 2023,
+    "rating": 4.6,
+    "verified": true
+  },
+  {
+    "id": "s9",
+    "name": "Hakan U.",
+    "memberSince": 2019,
+    "rating": 4.4,
+    "verified": true
+  },
+  {
+    "id": "s10",
+    "name": "Ayşe N.",
+    "memberSince": 2024,
+    "rating": 4.9,
+    "verified": false
+  },
+  {
+    "id": "s11",
+    "name": "Oğuz P.",
+    "memberSince": 2022,
+    "rating": 4.3,
+    "verified": false
+  },
+  {
+    "id": "s12",
+    "name": "İrem C.",
+    "memberSince": 2025,
+    "rating": 4.8,
+    "verified": true
+  }
+]

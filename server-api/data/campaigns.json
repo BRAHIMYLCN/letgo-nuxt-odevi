@@ -1,0 +1,55 @@
+[
+  {
+    "slug": "telefon-firsatlari",
+    "title": "Telefonunu yenile",
+    "subtitle": "İndirimli telefon ve aksesuarlar tek yerde",
+    "image": "/images/urunler/iphone-16-pro-max.webp",
+    "colors": [
+      "#ff3f55",
+      "#ff8a5c"
+    ],
+    "filter": {
+      "kategori": "telefon",
+      "indirimli": true
+    }
+  },
+  {
+    "slug": "kargo-bizden",
+    "title": "Kargo bizden",
+    "subtitle": "Ücretsiz kargolu ilanlar kapına gelsin",
+    "image": "/images/urunler/hamur-makinesi.webp",
+    "colors": [
+      "#0f9d8a",
+      "#58cfa9"
+    ],
+    "filter": {
+      "ucretsizKargo": true
+    }
+  },
+  {
+    "slug": "evini-yenile",
+    "title": "Evini baştan yarat",
+    "subtitle": "Koltuktan kahve makinesine ikinci el ev eşyası",
+    "image": "/images/urunler/salon-2.webp",
+    "colors": [
+      "#c0532f",
+      "#f0a45d"
+    ],
+    "filter": {
+      "kategori": "ev-yasam"
+    }
+  },
+  {
+    "slug": "oyun-zamani",
+    "title": "Oyun zamanı",
+    "subtitle": "Konsol, monitör ve oyuncu bilgisayarları",
+    "image": "/images/urunler/asus-rog-1.webp",
+    "colors": [
+      "#4b2bbf",
+      "#a064f5"
+    ],
+    "filter": {
+      "kategori": "elektronik"
+    }
+  }
+]

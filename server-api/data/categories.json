@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "araba",
+    "name": "Araba",
+    "color": "#e1f1ff",
+    "image": "/images/urunler/g63-1.webp"
+  },
+  {
+    "slug": "telefon",
+    "name": "Telefon",
+    "color": "#ffe3e8",
+    "image": "/images/urunler/iphone-16-pro-max.webp"
+  },
+  {
+    "slug": "elektronik",
+    "name": "Elektronik",
+    "color": "#ebe4ff",
+    "image": "/images/urunler/ps5.webp"
+  },
+  {
+    "slug": "ev-yasam",
+    "name": "Ev & Yaşam",
+    "color": "#e2f8f4",
+    "image": "/images/urunler/salon-1.webp"
+  },
+  {
+    "slug": "motosiklet",
+    "name": "Motosiklet",
+    "color": "#ffe7dd",
+    "image": "/images/urunler/motor-naked.svg"
+  },
+  {
+    "slug": "giyim-aksesuar",
+    "name": "Giyim & Aksesuar",
+    "color": "#fff3c4",
+    "image": "/images/urunler/ceket-siyah.svg"
+  },
+  {
+    "slug": "anne-bebek-oyuncak",
+    "name": "Anne & Bebek & Oyuncak",
+    "color": "#ffe9f5",
+    "image": "/images/urunler/bebek-arabasi.webp"
+  },
+  {
+    "slug": "antika",
+    "name": "Antika",
+    "color": "#f3eadb",
+    "image": "/images/urunler/gramofon.svg"
+  },
+  {
+    "slug": "pet-shop",
+    "name": "Pet Shop",
+    "color": "#e8f6dc",
+    "image": "/images/urunler/kedi-evi.svg"
+  },
+  {
+    "slug": "spor-outdoor",
+    "name": "Spor & Outdoor",
+    "color": "#dff3ee",
+    "image": "/images/urunler/bisiklet.webp"
+  }
+]
