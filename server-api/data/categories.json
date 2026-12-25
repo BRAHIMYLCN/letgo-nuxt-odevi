@@ -3,60 +3,240 @@
     "slug": "araba",
     "name": "Araba",
     "color": "#e1f1ff",
-    "image": "/images/urunler/g63-1.webp"
+    "image": "/images/urunler/g63-1.webp",
+    "subcategories": [
+      {
+        "slug": "suv",
+        "name": "SUV"
+      },
+      {
+        "slug": "hatchback",
+        "name": "Hatchback"
+      },
+      {
+        "slug": "sedan",
+        "name": "Sedan"
+      },
+      {
+        "slug": "klasik-arac",
+        "name": "Klasik Araç"
+      }
+    ]
   },
   {
     "slug": "telefon",
     "name": "Telefon",
     "color": "#ffe3e8",
-    "image": "/images/urunler/iphone-16-pro-max.webp"
+    "image": "/images/urunler/iphone-16-pro-max.webp",
+    "subcategories": [
+      {
+        "slug": "cep-telefonu",
+        "name": "Cep Telefonu"
+      },
+      {
+        "slug": "kilif-koruyucu",
+        "name": "Kılıf & Koruyucu"
+      },
+      {
+        "slug": "sarj-kablo",
+        "name": "Şarj & Kablo"
+      }
+    ]
   },
   {
     "slug": "elektronik",
     "name": "Elektronik",
     "color": "#ebe4ff",
-    "image": "/images/urunler/ps5.webp"
+    "image": "/images/urunler/ps5.webp",
+    "subcategories": [
+      {
+        "slug": "bilgisayar-tablet",
+        "name": "Bilgisayar & Tablet"
+      },
+      {
+        "slug": "oyun-konsol",
+        "name": "Oyun & Konsol"
+      },
+      {
+        "slug": "ses-sistemleri",
+        "name": "Ses Sistemleri"
+      },
+      {
+        "slug": "televizyon-monitor",
+        "name": "Televizyon & Monitör"
+      },
+      {
+        "slug": "fotograf-kamera",
+        "name": "Fotoğraf & Kamera"
+      }
+    ]
   },
   {
     "slug": "ev-yasam",
     "name": "Ev & Yaşam",
     "color": "#e2f8f4",
-    "image": "/images/urunler/salon-1.webp"
+    "image": "/images/urunler/salon-1.webp",
+    "subcategories": [
+      {
+        "slug": "mobilya",
+        "name": "Mobilya"
+      },
+      {
+        "slug": "kucuk-ev-aletleri",
+        "name": "Küçük Ev Aletleri"
+      },
+      {
+        "slug": "kisisel-bakim",
+        "name": "Kişisel Bakım"
+      },
+      {
+        "slug": "beyaz-esya",
+        "name": "Beyaz Eşya"
+      },
+      {
+        "slug": "aydinlatma",
+        "name": "Aydınlatma"
+      }
+    ]
   },
   {
     "slug": "motosiklet",
     "name": "Motosiklet",
     "color": "#ffe7dd",
-    "image": "/images/urunler/motor-naked.svg"
+    "image": "/images/urunler/motor-naked.svg",
+    "subcategories": [
+      {
+        "slug": "scooter",
+        "name": "Scooter"
+      },
+      {
+        "slug": "yol-arazi-motoru",
+        "name": "Yol & Arazi Motoru"
+      },
+      {
+        "slug": "kask-ekipman",
+        "name": "Kask & Ekipman"
+      }
+    ]
   },
   {
     "slug": "giyim-aksesuar",
     "name": "Giyim & Aksesuar",
     "color": "#fff3c4",
-    "image": "/images/urunler/ceket-siyah.svg"
+    "image": "/images/urunler/ceket-siyah.svg",
+    "subcategories": [
+      {
+        "slug": "ayakkabi",
+        "name": "Ayakkabı"
+      },
+      {
+        "slug": "giyim",
+        "name": "Giyim"
+      },
+      {
+        "slug": "saat-gozluk",
+        "name": "Saat & Gözlük"
+      },
+      {
+        "slug": "canta",
+        "name": "Çanta"
+      }
+    ]
   },
   {
     "slug": "anne-bebek-oyuncak",
     "name": "Anne & Bebek & Oyuncak",
     "color": "#ffe9f5",
-    "image": "/images/urunler/bebek-arabasi.webp"
+    "image": "/images/urunler/bebek-arabasi.webp",
+    "subcategories": [
+      {
+        "slug": "bebek-arabasi",
+        "name": "Bebek Arabası"
+      },
+      {
+        "slug": "bebek-odasi",
+        "name": "Bebek Odası"
+      },
+      {
+        "slug": "oyuncak",
+        "name": "Oyuncak"
+      }
+    ]
   },
   {
     "slug": "antika",
     "name": "Antika",
     "color": "#f3eadb",
-    "image": "/images/urunler/gramofon.svg"
+    "image": "/images/urunler/gramofon.svg",
+    "subcategories": [
+      {
+        "slug": "muzik-radyo",
+        "name": "Müzik & Radyo"
+      },
+      {
+        "slug": "saat-dekor",
+        "name": "Saat & Dekor"
+      },
+      {
+        "slug": "koleksiyon",
+        "name": "Koleksiyon"
+      },
+      {
+        "slug": "eski-ev-esyasi",
+        "name": "Eski Ev Eşyası"
+      }
+    ]
   },
   {
     "slug": "pet-shop",
     "name": "Pet Shop",
     "color": "#e8f6dc",
-    "image": "/images/urunler/kedi-evi.svg"
+    "image": "/images/urunler/kedi-evi.svg",
+    "subcategories": [
+      {
+        "slug": "yuva-kafes",
+        "name": "Yuva & Kafes"
+      },
+      {
+        "slug": "akvaryum",
+        "name": "Akvaryum"
+      },
+      {
+        "slug": "mama-mama-kabi",
+        "name": "Mama & Mama Kabı"
+      },
+      {
+        "slug": "tasma-tasima",
+        "name": "Tasma & Taşıma"
+      },
+      {
+        "slug": "evcil-oyuncagi",
+        "name": "Evcil Oyuncağı"
+      }
+    ]
   },
   {
     "slug": "spor-outdoor",
     "name": "Spor & Outdoor",
     "color": "#dff3ee",
-    "image": "/images/urunler/bisiklet.webp"
+    "image": "/images/urunler/bisiklet.webp",
+    "subcategories": [
+      {
+        "slug": "bisiklet-kaykay",
+        "name": "Bisiklet & Kaykay"
+      },
+      {
+        "slug": "fitness",
+        "name": "Fitness"
+      },
+      {
+        "slug": "kamp-doga",
+        "name": "Kamp & Doğa"
+      },
+      {
+        "slug": "top-raket",
+        "name": "Top & Raket"
+      }
+    ]
   }
 ]

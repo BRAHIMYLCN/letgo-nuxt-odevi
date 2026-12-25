@@ -2,6 +2,7 @@
   {
     "id": "s1",
     "name": "Mehmet K.",
+    "kind": "bireysel",
     "memberSince": 2024,
     "rating": 4.8,
     "verified": true
@@ -9,20 +10,23 @@
   {
     "id": "s2",
     "name": "Zeynep A.",
+    "kind": "plus",
     "memberSince": 2022,
     "rating": 4.9,
     "verified": true
   },
   {
     "id": "s3",
-    "name": "Burak T.",
+    "name": "Çınar Pazarlama",
+    "kind": "kurumsal",
     "memberSince": 2025,
     "rating": 4.2,
-    "verified": false
+    "verified": true
   },
   {
     "id": "s4",
     "name": "Elif S.",
+    "kind": "plus",
     "memberSince": 2021,
     "rating": 5,
     "verified": true
@@ -30,6 +34,7 @@
   {
     "id": "s5",
     "name": "Can Y.",
+    "kind": "bireysel",
     "memberSince": 2023,
     "rating": 4.5,
     "verified": false
@@ -37,20 +42,23 @@
   {
     "id": "s6",
     "name": "Derya Ö.",
+    "kind": "bireysel",
     "memberSince": 2020,
     "rating": 4.7,
     "verified": true
   },
   {
     "id": "s7",
-    "name": "Kerem D.",
+    "name": "Akasya Mağaza",
+    "kind": "kurumsal",
     "memberSince": 2026,
     "rating": 4,
-    "verified": false
+    "verified": true
   },
   {
     "id": "s8",
     "name": "Selin B.",
+    "kind": "bireysel",
     "memberSince": 2023,
     "rating": 4.6,
     "verified": true
@@ -58,6 +66,7 @@
   {
     "id": "s9",
     "name": "Hakan U.",
+    "kind": "bireysel",
     "memberSince": 2019,
     "rating": 4.4,
     "verified": true
@@ -65,20 +74,23 @@
   {
     "id": "s10",
     "name": "Ayşe N.",
+    "kind": "bireysel",
     "memberSince": 2024,
     "rating": 4.9,
     "verified": false
   },
   {
     "id": "s11",
-    "name": "Oğuz P.",
+    "name": "Deniz Ticaret",
+    "kind": "kurumsal",
     "memberSince": 2022,
     "rating": 4.3,
-    "verified": false
+    "verified": true
   },
   {
     "id": "s12",
     "name": "İrem C.",
+    "kind": "plus",
     "memberSince": 2025,
     "rating": 4.8,
     "verified": true

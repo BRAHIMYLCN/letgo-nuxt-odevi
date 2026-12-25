@@ -63,7 +63,7 @@ app.get('/api/products/:slug', (req, res: Response<ApiResponse<ProductDetail>>) 
       ...product,
       category: findOr404(categories, (c) => c.slug === product.categorySlug, 'Kategori'),
       brand: findOr404(brands, (b) => b.slug === product.brandSlug, 'Marka'),
-      seller: findOr404(sellers, (s) => s.id === product.sellerId, 'Satıcı'),
+      seller: findOr404(sellers, (s) => s.id === product.seller.id, 'Satıcı'),
       rating: own.length ? Math.round((total / own.length) * 10) / 10 : 0,
       reviewCount: own.length,
     },
@@ -124,6 +124,11 @@ app.get('/api/campaigns/:slug', (req, res: Response<ApiResponse<Campaign>>) => {
 
 app.get('/api/sellers/:id', (req, res: Response<ApiResponse<Seller>>) => {
   res.json({ data: findOr404(sellers, (s) => s.id === req.params.id, 'Satıcı') })
+})
+
+app.get('/api/sellers/:id/products', (req, res: Response<PaginatedResponse<Product>>) => {
+  const seller = findOr404(sellers, (s) => s.id === req.params.id, 'Satıcı')
+  res.json(runQuery(products.filter((p) => p.seller.id === seller.id), parseQuery(req.query)))
 })
 
 app.get('/api/cities', (_req, res: Response<ApiResponse<string[]>>) => {

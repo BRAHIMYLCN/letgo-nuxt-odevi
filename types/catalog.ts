@@ -2,6 +2,18 @@
 
 export type ProductCondition = 'sifir' | 'yeni-gibi' | 'iyi' | 'orta'
 
+/** Satıcının üyelik türü; "bireysel" rozetsiz görünür. */
+export type SellerKind = 'bireysel' | 'plus' | 'kurumsal'
+
+/** Kargoda para güvencede bekler ya da elden teslimde kart geçer. */
+export type PaymentKind = 'guvenli' | 'kartla'
+
+export interface Subcategory {
+  slug: string
+  name: string
+  productCount: number
+}
+
 export interface Category {
   slug: string
   name: string
@@ -9,6 +21,7 @@ export interface Category {
   color: string
   image: string
   productCount: number
+  subcategories: Subcategory[]
 }
 
 export interface Brand {
@@ -20,10 +33,14 @@ export interface Brand {
 export interface Seller {
   id: string
   name: string
+  kind: SellerKind
   memberSince: number
   rating: number
   verified: boolean
 }
+
+/** İlan kartında görünen kadarı */
+export type SellerSummary = Pick<Seller, 'id' | 'name' | 'kind' | 'rating'>
 
 export interface ProductVariant {
   id: string
@@ -41,16 +58,22 @@ export interface Product {
   title: string
   description: string
   categorySlug: string
+  subcategory: Pick<Subcategory, 'slug' | 'name'>
   brandSlug: string
   price: number
   /** Doluysa ürün indirimdedir */
   oldPrice: number | null
   condition: ProductCondition
   city: string
+  district: string
   images: string[]
   variants: ProductVariant[]
-  sellerId: string
+  seller: SellerSummary
   freeShipping: boolean
+  /** Boşsa ödeme alıcıyla satıcı arasındadır */
+  payment: PaymentKind | null
+  /** Kaç taksit yapılabildiği; 0 = taksit yok */
+  installments: number
   featured: boolean
   createdAt: string
 }
@@ -84,17 +107,25 @@ export interface Campaign {
   filter: ProductFilters
 }
 
-export type SortOption = 'yeni' | 'fiyat-artan' | 'fiyat-azalan' | 'indirim'
+export type SortOption = 'onerilen' | 'yeni' | 'fiyat-artan' | 'fiyat-azalan' | 'indirim'
 
 export interface ProductFilters {
   kategori?: string
+  altKategori?: string
   marka?: string[]
   sehir?: string
+  ilce?: string
   durum?: ProductCondition[]
   min?: number
   max?: number
   indirimli?: boolean
   ucretsizKargo?: boolean
+  satici?: SellerKind[]
+  odeme?: PaymentKind[]
+  /** Son kaç günde eklendiği */
+  gun?: number
+  /** En düşük satıcı puanı */
+  puan?: number
 }
 
 export interface ProductQuery extends ProductFilters {
@@ -112,4 +143,7 @@ export interface FacetOption {
 }
 
 /** Alan adları filtre adlarıyla aynıdır. */
-export type Facets = Record<'kategori' | 'marka' | 'sehir' | 'durum', FacetOption[]>
+export type Facets = Record<
+  'kategori' | 'altKategori' | 'marka' | 'sehir' | 'ilce' | 'durum',
+  FacetOption[]
+>

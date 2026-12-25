@@ -1,6 +1,6 @@
 import type { LocationQuery } from 'vue-router'
 import type { ProductQuery } from '../types'
-import { isCondition, isSort } from './labels'
+import { DEFAULT_SORT, isCondition, isPayment, isSellerKind, isSort } from './labels'
 
 type QueryValue = LocationQuery[string] | undefined
 
@@ -19,6 +19,12 @@ function whole(value: QueryValue, least: number) {
   return Number.isInteger(n) && n >= least ? n : undefined
 }
 
+/** Satıcı puanı küsuratlı olabilir (4.5). */
+function rating(value: QueryValue) {
+  const n = Number(text(value))
+  return n > 0 && n <= 5 ? n : undefined
+}
+
 /**
  * Adres çubuğu → sorgu. Elle bozulmuş değer (?sirala=xyz) hata vermez, yok sayılır.
  */
@@ -31,14 +37,20 @@ export function parseProductQuery(query: LocationQuery): ProductQuery {
   return {
     q: text(query.q),
     kategori: text(query.kategori),
+    altKategori: text(query.altKategori),
     marka: list(query.marka),
     sehir: text(query.sehir),
+    ilce: text(query.ilce),
     durum: list(query.durum).filter(isCondition),
     min: validRange ? min : undefined,
     max: validRange ? max : undefined,
     indirimli: text(query.indirimli) === 'true',
     ucretsizKargo: text(query.ucretsizKargo) === 'true',
-    sirala: sort && isSort(sort) ? sort : 'yeni',
+    satici: list(query.satici).filter(isSellerKind),
+    odeme: list(query.odeme).filter(isPayment),
+    gun: whole(query.gun, 1),
+    puan: rating(query.puan),
+    sirala: sort && isSort(sort) ? sort : DEFAULT_SORT,
     sayfa: whole(query.sayfa, 1) ?? 1,
   }
 }
@@ -49,7 +61,7 @@ export function toQueryParams(query: ProductQuery): Record<string, string> {
   for (const [key, value] of Object.entries(query)) {
     const written = Array.isArray(value) ? value.join(',') : String(value ?? '')
     const isDefault =
-      value === false || (key === 'sirala' && value === 'yeni') || (key === 'sayfa' && value === 1)
+      value === false || (key === 'sirala' && value === DEFAULT_SORT) || (key === 'sayfa' && value === 1)
     if (written && !isDefault) params[key] = written
   }
   return params
