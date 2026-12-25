@@ -15,10 +15,11 @@ Gezinme tarafı bitti: ana sayfa, arama, kategori, marka, kampanya, ürün ve ha
 | SSR / SSG / CSR | 6 / 0 / 0 | 6 / 4 / 2 |
 Ayrıntılı liste: `hafiza/KONTROL-LISTESI.md`. letgo ile farklar: `hafiza/HEDEF-SITE.md`.
 ## Son yapılan
-- 2026-12-25 Codex incelemesi: doğrulanan hatalar düzeltildi (filtre, arama, yorum tarihleri, ürün sayfası), sayfa geçişi eklendi
+- 2026-12-25 Codex ve Antigravity ayrı ayrı inceledi; doğrulanan bütün hatalar düzeltildi (ayrıntı AI-LOG 10 ve 11)
+- 2026-12-25 Hata sayfasından dönünce başlığın ve `noindex`'in kalması düzeltildi
 - 2026-12-25 letgo'nun bugünkü sitesine bakıldı; sepeti olduğu görüldü, belgelerdeki yanlış düzeltildi
 ## Sıradaki
-1. Tasarımı bugünkü letgo'ya yaklaştırma: üst çubuk, kategori satırı, ilan kartı, filtre kutuları, ürün sayfası
+1. Tasarımı bugünkü letgo'ya yaklaştırma: üst çubuk, kategori satırı, ilan kartı, filtre kutuları, ürün sayfası (onay bekliyor). Aynı aşamada: 1200 kırılımı, `BaseToggle` atomu, `CategoryGrid` organism'i, paylaşım görseli
 2. Sepet: store, mini sepet, sepet sayfası, "Sepete ekle"
 3. Statik bilgi sayfaları (SSG) ve `routeRules`; sonra Firebase ile giriş, hesap, ödeme
 ## Açık sorular

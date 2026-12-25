@@ -36,3 +36,7 @@ Biçim: YYYY-MM-DD · karar · neden · reddedilen alternatif (ve neden)
 - 2026-12-25 · Sayfa geçişi 0,15 saniyelik saydamlık · ödev geçiş istiyor, hareketi azalt ayarında kapanır · kaydırmalı geçiş
 - 2026-12-25 · İki kırılım (600, 900) yeterli · üç düzen verir: mobil, tablet, masaüstü · üçüncü kırılım eklemek
 - 2026-12-25 · `NuxtLink` atomda kullanılabilir · çatının kendi bileşeni, store ya da API değil · link düğmesini molecule yapmak
+- 2026-12-25 · İlan ve marka adresi `definePageMeta` içindeki `validate` ile denetlenir · bozuk adres API'ye hiç gitmesin, kural tek yerde dursun · `encodeURIComponent` (`/urun/featured` sorununu çözmez), API uçlarını taşımak
+- 2026-12-25 · API'de sayı bekleyen parametre tam sayı değilse 400 döner · sessizce yanlış sonuç vermesin · aşağı yuvarlamak
+- 2026-12-25 · Katalog yalnız boş kalan listeyi yeniden ister, "Tekrar dene" bunu da çağırır · bir liste gelmeyince ötekiler etkilenmesin · her liste için ayrı durum alanı
+- 2026-12-25 · Üçüncü kırılım (1200) tasarım aşamasında eklenir; yukarıdaki "iki kırılım yeterli" kararının yerine geçer · iki bağımsız inceleme de eksik saydı, geniş ekranda letgo'ya da daha çok benzer · iki kırılımda kalmak

@@ -63,3 +63,8 @@ Her kayıtta araç, istek, çıkan sonucun değerlendirmesi ve düzeltmeler yaz�
 - **İstek:** Projeyi başka bir yapay zekâ bağımsız incelesin: hatalar, ödev isteklerine uyum, letgo'ya benzerlik.
 - **Değerlendirme:** Her iddia kodda ya da çalışan sitede denendi. Doğru çıkanlar düzeltildi: adreste iki kez yazılan marka filtresi, 0 TL üst sınırı, yalnız virgülden oluşan arama, ilandan önce yazılmış görünen 82 yorum, fiyat kutusunda eksi sayı, yorum gelmeyince kapanan ürün sayfası, `types/` dışında kalan dört tip. Kabul edilmeyenler: statik sürümde filtrenin çalışmadığı (denendi, çalışıyor), üçüncü kırılımın eksik olduğu, `NuxtLink`'in atomda kullanılamayacağı.
 - **Öğrencinin düzeltmesi:** —
+## 11 · 2026-12-25 · Antigravity'ye inceletme
+- **Araç:** Antigravity (Gemini, kod inceleme), Claude Code (Opus 5.6, doğrulama ve düzeltme)
+- **İstek:** Codex'in cevabını görmeden projeyi aynı sorularla ikinci bir yapay zekâ incelesin.
+- **Değerlendirme:** Sekiz bulgunun altısı çalışan sitede ya da kodda doğrulandı ve düzeltildi: `/urun/featured` adresinin 500 vermesi, API'nin `sayfa=1.9` gibi değerleri sessizce kabul etmesi, fiyat kutusunun `1..2` yazınca tahmin yürütmesi, geri tuşunda açık kalan mobil menü, boş aramanın hiçbir şey yapmaması, eksik listeleri yeniden istemeyen "Tekrar dene". Hızlı marka değişiminde sonuçların karıştığı iddiası denendi, doğru çıkmadı. Yüzde sıfır rozeti bugünkü veride görülmüyor, yine de önlendi. Denemeler sırasında iki aracın da görmediği bir hata bulundu: hata sayfasından dönünce sekme başlığı ve `noindex` etiketi ana sayfada kalıyordu.
+- **Öğrencinin düzeltmesi:** —

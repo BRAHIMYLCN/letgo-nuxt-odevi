@@ -18,3 +18,6 @@ Biçim: - <konu>: <ne oldu> → <ne yapmalı>
 - `if (value)` ile yazılan filtre 0'ı da atar (`max=0`) → boşluğu `undefined` ile denetle.
 - Geç gelen eski istek yeni sonucu ezebilir; hata dalında da olur → `catch` içinde de isteğin güncel olduğuna bak (`AppHeader.vue`).
 - `Promise.all` içinde bir istek hata verirse öteki sonuçlar da gider → ayrı ayrı yakala (`stores/catalog.ts`).
+- API'de sabit uç ile `:slug` yan yanaysa (`/products/featured`) o kelime ilan adresi gibi açılabilir → sayfada `validate` ile adres biçimini denetle.
+- `pageTransition` açıkken Nuxt başlık kaydını çıkış animasyonu bitince siler; hata ekranından dönerken çıkan sayfa yoktur, başlık ve `noindex` kalır → `error.vue` kapanırken `head.patch({})`.
+- Açık çekmece geri tuşuyla kapanmaz → `route.fullPath` izlenip kapatılır (`MobileMenu.vue`); mini sepet ve filtre panelinde de aynısı gerekir.
