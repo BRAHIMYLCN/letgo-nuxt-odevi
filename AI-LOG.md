@@ -27,3 +27,27 @@ Her kayıtta araç, istek, çıkan sonucun değerlendirmesi ve düzeltmeler yaz�
 - **İstek:** Filtre, sıralama ve sayfalama yapan, tutarlı hata dönen Express sunucusu.
 - **Değerlendirme:** Denemede "ışık" araması bisiklet ilanlarını getirdi (b-ısık-let). Arama, kelime başından eşleşecek şekilde değiştirildi.
 - **Öğrencinin düzeltmesi:** —
+
+## 5 · 2026-12-25 · Bileşenler ve yerleşim
+- **Araç:** Claude Code (Opus 5.6)
+- **İstek:** Eski tasarımı Atomic Design katmanlarıyla yeniden kur; header, footer ve mobil menü.
+- **Değerlendirme:** Atomların stilini üst bileşenden ezen kurallar sıraya göre çalışıp çalışmıyordu. Seçiciler güçlendirildi, bütün sayfalar üç ekran genişliğinde kontrol edildi.
+- **Öğrencinin düzeltmesi:** —
+
+## 6 · 2026-12-25 · Filtreli liste ve arama
+- **Araç:** Claude Code (Opus 5.6)
+- **İstek:** Kategori, arama, marka ve kampanya sayfaları aynı filtreli listeyi kullansın.
+- **Değerlendirme:** Sayfa numarasına basınca ekran altta kalıyordu; olmayan sayfa numarasında "uygun ilan yok" yazıyordu, oysa ilan vardı. İkisi de düzeltildi.
+- **Öğrencinin düzeltmesi:** —
+
+## 7 · 2026-12-25 · Ürün sayfası
+- **Araç:** Claude Code (Opus 5.6)
+- **İstek:** Galeri, varyant, yorumlar ve benzer ürünler.
+- **Değerlendirme:** Mobilde galeri birkaç piksel taşıyordu ve açıklama fiyattan önce geliyordu. Sıra galeri, fiyat, açıklama olarak değiştirildi.
+- **Öğrencinin düzeltmesi:** —
+
+## 8 · 2026-12-25 · Üretim denemesi
+- **Araç:** Claude Code (Opus 5.6)
+- **İstek:** `build` ve `generate` hatasız çalışsın; API kapalıyken site çökmesin.
+- **Değerlendirme:** `generate`, `/ara?sayfa=2` adresinde dosya yazma hatası verdi. Sorgulu adresler ayrı dosya olamadığı için üretimden çıkarıldı. API kapalıyken footer'da altı boş başlıklar kalıyordu, düzeltildi.
+- **Öğrencinin düzeltmesi:** —
