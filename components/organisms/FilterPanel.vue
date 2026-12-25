@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { FacetOption, Facets, PaymentKind, ProductFilters, ProductQuery, SellerKind } from '~/types'
 
-/** Gerçek letgo düzeninde ayrı kutulu filtre paneli: açık alt kategori listesi, il/ilçe, fiyat, anahtarlar. */
+/** Gerçek letgo düzeninde ayrı kutulu filtre paneli: açık alt kategori listesi, il/ilçe, Yeni rozetli toggle kartları ve Temizle/Uygula çubuğu. */
 const props = withDefaults(
   defineProps<{
     query: ProductQuery
@@ -12,7 +12,7 @@ const props = withDefaults(
   }>(),
   { facets: undefined, hasActiveFilters: false },
 )
-const emit = defineEmits<{ change: [patch: ProductFilters]; clear: [] }>()
+const emit = defineEmits<{ change: [patch: ProductFilters]; clear: []; apply: [] }>()
 
 const shows = (field: keyof ProductFilters) => !props.locked.includes(field)
 
@@ -27,13 +27,13 @@ const districtOptions = computed(() =>
     : [{ value: '', label: 'İlçe seçin' }],
 )
 
-const SELLER_OPTIONS: FacetOption[] = (Object.entries(SELLER_LABELS) as [SellerKind, string][]).map(
-  ([value, label]) => ({ value, label, count: 0 }),
-)
-
 const PAYMENT_OPTIONS: FacetOption[] = (Object.entries(PAYMENT_LABELS) as [PaymentKind, string][]).map(
   ([value, label]) => ({ value, label, count: 0 }),
 )
+
+function hasSeller(kind: SellerKind) {
+  return (props.query.satici ?? []).includes(kind)
+}
 
 function toggleSeller(kind: SellerKind, checked: boolean) {
   const current = props.query.satici ?? []
@@ -63,7 +63,6 @@ function togglePayment(kind: PaymentKind, checked: boolean) {
         @update:model-value="emit('change', { kategori: $event || undefined, altKategori: undefined })"
       />
 
-      <!-- Alt kategoriler gerçek letgo'daki gibi adetleriyle doğrudan tıklanabilir liste olarak görünür -->
       <ul v-if="shows('altKategori') && facets?.altKategori.length" class="sub-list">
         <li>
           <button
@@ -109,21 +108,63 @@ function togglePayment(kind: PaymentKind, checked: boolean) {
       />
     </section>
 
-    <section v-if="shows('indirimli') || shows('ucretsizKargo')" class="box">
-      <SectionTitle :level="3">Hızlı filtreler</SectionTitle>
-      <div v-if="shows('indirimli')" class="toggle-row">
+    <!-- Gerçek letgo'daki iç çerçeveli + Yeni rozetli toggle satırları ve Temizle/Uygula düğmeleri -->
+    <section
+      v-if="shows('satici') || shows('indirimli') || shows('ucretsizKargo')"
+      class="box toggles-box"
+    >
+      <div v-if="shows('satici')" class="toggle-card">
+        <span class="toggle-title">Plus İlanlar <BaseBadge tone="new">Yeni</BaseBadge></span>
         <BaseToggle
-          label="İndirimli ilanlar"
+          label="Plus İlanlar"
+          class="compact-toggle"
+          :model-value="hasSeller('plus')"
+          @update:model-value="toggleSeller('plus', $event)"
+        />
+      </div>
+
+      <div v-if="shows('satici')" class="toggle-card">
+        <span class="toggle-title">Kurumsal Satıcı <BaseBadge tone="new">Yeni</BaseBadge></span>
+        <BaseToggle
+          label="Kurumsal Satıcı"
+          class="compact-toggle"
+          :model-value="hasSeller('kurumsal')"
+          @update:model-value="toggleSeller('kurumsal', $event)"
+        />
+      </div>
+
+      <div v-if="shows('indirimli')" class="toggle-card">
+        <span class="toggle-title">İndirimli İlanlar</span>
+        <BaseToggle
+          label="İndirimli İlanlar"
+          class="compact-toggle"
           :model-value="query.indirimli ?? false"
           @update:model-value="emit('change', { indirimli: $event })"
         />
       </div>
-      <div v-if="shows('ucretsizKargo')" class="toggle-row">
+
+      <div v-if="shows('ucretsizKargo')" class="toggle-card">
+        <span class="toggle-title">Ücretsiz Kargo</span>
         <BaseToggle
-          label="Ücretsiz kargo"
+          label="Ücretsiz Kargo"
+          class="compact-toggle"
           :model-value="query.ucretsizKargo ?? false"
           @update:model-value="emit('change', { ucretsizKargo: $event })"
         />
+      </div>
+
+      <div class="dual-actions">
+        <BaseButton
+          variant="outline"
+          class="dual-btn clear-pill"
+          :disabled="!hasActiveFilters"
+          @click="emit('clear')"
+        >
+          Temizle
+        </BaseButton>
+        <BaseButton class="dual-btn" @click="emit('apply')">
+          Uygula
+        </BaseButton>
       </div>
     </section>
 
@@ -146,17 +187,6 @@ function togglePayment(kind: PaymentKind, checked: boolean) {
         :options="facets.durum"
         :model-value="query.durum ?? []"
         @update:model-value="emit('change', { durum: $event.filter(isCondition) })"
-      />
-    </section>
-
-    <section v-if="shows('satici')" class="box">
-      <SectionTitle :level="3">Satıcı türü</SectionTitle>
-      <BaseCheckbox
-        v-for="option in SELLER_OPTIONS"
-        :key="option.value"
-        :label="option.label"
-        :model-value="(query.satici ?? []).includes(option.value as SellerKind)"
-        @update:model-value="toggleSeller(option.value as SellerKind, $event)"
       />
     </section>
 
@@ -188,10 +218,6 @@ function togglePayment(kind: PaymentKind, checked: boolean) {
         @update:model-value="emit('change', { puan: $event ? Number($event) : undefined })"
       />
     </section>
-
-    <BaseButton v-if="hasActiveFilters" variant="outline" block class="clear-btn" @click="emit('clear')">
-      Filtreleri temizle
-    </BaseButton>
   </div>
 </template>
 
@@ -208,6 +234,62 @@ function togglePayment(kind: PaymentKind, checked: boolean) {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+}
+
+.toggles-box {
+  gap: 8px;
+}
+
+.toggle-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.toggle-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* BaseToggle etiket metni zaten soldaki başlıkta gösterildiğinden yalnız switch kalır */
+.compact-toggle {
+  width: auto;
+  flex: none;
+}
+
+.compact-toggle :deep(.label) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dual-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.dual-actions .dual-btn {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.dual-actions .clear-pill {
+  border-color: var(--primary-dark);
+  color: var(--primary-dark);
 }
 
 .box :deep(.select) {
@@ -259,11 +341,6 @@ function togglePayment(kind: PaymentKind, checked: boolean) {
 }
 
 .sub-btn.active .sub-count {
-  color: var(--primary-dark);
-}
-
-.clear-btn {
-  border-color: var(--primary-dark);
   color: var(--primary-dark);
 }
 </style>

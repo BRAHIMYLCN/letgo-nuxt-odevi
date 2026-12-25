@@ -67,6 +67,26 @@ usePageSeo({ description, image: catalog.banners[0]?.image ?? catalog.campaigns[
         <BaseButton to="/ara" variant="soft" class="more">Tüm ilanlara bak</BaseButton>
       </section>
     </template>
+
+    <section class="editorial" aria-label="Platform bilgisi">
+      <div class="editorial-item">
+        <SectionTitle :level="2">İkinci Elde Güvenli Alışveriş</SectionTitle>
+        <p>
+          Telefon, elektronik, ev eşyası, motosiklet ve spor kategorilerinde doğrulanmış satıcıların
+          ilanlarını filtreleyerek karşılaştırabilir; <strong>Güvenli Ödeme</strong> ve
+          <strong>Elden Teslim, Kartla Öde</strong> destekli ürünlerde taksit ve alıcı korumasıyla
+          sipariş oluşturabilirsin.
+        </p>
+      </div>
+      <div class="editorial-item">
+        <SectionTitle :level="2">Hızlı Arama ve Kolay İlan Yönetimi</SectionTitle>
+        <p>
+          İl, ilçe, marka, ürün durumu ve fiyat aralığına göre saniyeler içinde aradığın ilana ulaş;
+          beğendiklerini favorilerine ekle, sepetini cihazlar arasında eşitle ve kullanmadığın
+          eşyalarını <NuxtLink to="/ilan-ver">hemen ilan ver</NuxtLink> ekranından vitrine taşı.
+        </p>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -89,6 +109,31 @@ usePageSeo({ description, image: catalog.banners[0]?.image ?? catalog.campaigns[
   display: flex;
   width: fit-content;
   margin: 20px auto 0;
+}
+
+.editorial {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.editorial-item {
+  display: grid;
+  gap: 6px;
+}
+
+.editorial-item p {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.editorial-item a {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 @media (max-width: 600px) {

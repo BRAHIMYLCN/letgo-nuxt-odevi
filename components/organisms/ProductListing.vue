@@ -107,6 +107,15 @@ function removeChip({ field, value }: FilterChip) {
   if (field === 'kategori') return change({ kategori: undefined, altKategori: undefined })
   return change({ [field]: undefined })
 }
+
+const plusHighlights = computed(() =>
+  (props.result?.data ?? []).filter((item) => item.seller.kind === 'plus').slice(0, 6),
+)
+
+function applyFromPanel() {
+  ui.filtersOpen = false
+  if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -119,6 +128,7 @@ function removeChip({ field, value }: FilterChip) {
         :has-active-filters="chips.length > 0"
         @change="change"
         @clear="change(CLEARED)"
+        @apply="applyFromPanel"
       />
     </aside>
 
@@ -146,6 +156,9 @@ function removeChip({ field, value }: FilterChip) {
       </div>
 
       <FilterChips :chips="chips" @remove="removeChip" @clear="change(CLEARED)" />
+
+      <!-- Kategori ve arama sayfalarında Plus ilanlar varsa gerçek letgo'daki kompakt Plus şeridi -->
+      <PlusStrip v-if="plusHighlights.length && !pending" :products="plusHighlights" compact />
 
       <h2 class="sr-only">İlan listesi</h2>
       <ProductGrid
@@ -184,6 +197,7 @@ function removeChip({ field, value }: FilterChip) {
         :has-active-filters="chips.length > 0"
         @change="change"
         @clear="change(CLEARED)"
+        @apply="applyFromPanel"
       />
       <template #footer>
         <BaseButton block @click="ui.filtersOpen = false">

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ProductDetail } from '~/types'
 
-/** Ürün sayfası sol ana bilgi kartı (güncel letgo düzeni): büyük siyah fiyat, başlık, konum/tarih, ödeme avantajı, 2 sütunlu özellikler ve açıklama. */
+/** Ürün sayfası sol ana bilgi kartı (güncel letgo düzeni): büyük siyah fiyat, başlık, konum/tarih, yeşil/beyaz avantaj şeritleri, kopyalanabilir İlan No, 2 sütunlu özellikler ve açıklama. */
 const props = withDefaults(
   defineProps<{
     product: ProductDetail
@@ -13,6 +13,7 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{ select: [group: string, variantId: string] }>()
+const toast = useToast()
 
 const groups = computed(() => [...new Set(props.product.variants.map((v) => v.group))])
 const variantsOf = (group: string) => props.product.variants.filter((v) => v.group === group)
@@ -27,6 +28,16 @@ const discount = computed(() => discountPercent(price.value, oldPrice.value))
 
 const shownRating = computed(() => props.rating ?? props.product.rating)
 const shownReviewCount = computed(() => props.reviewCount ?? props.product.reviewCount)
+
+async function copyListingId() {
+  if (!import.meta.client) return
+  try {
+    await navigator.clipboard.writeText(String(props.product.id))
+    toast.show(`İlan no (#${props.product.id}) kopyalandı`, 'info')
+  } catch {
+    toast.show(`İlan no: #${props.product.id}`, 'info')
+  }
+}
 </script>
 
 <template>
@@ -53,22 +64,34 @@ const shownReviewCount = computed(() => props.reviewCount ?? props.product.revie
       </div>
     </header>
 
-    <div v-if="product.payment" class="promo-strip">
-      <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="18" />
-      <div class="promo-text">
-        <strong>{{ PAYMENT_LABELS[product.payment] }} ile güvenli alışveriş!</strong>
-        <span>
-          <template v-if="product.installments">{{ product.installments }} taksit imkânı</template>
-          <template v-if="product.installments && product.freeShipping"> · </template>
-          <template v-if="product.freeShipping">Ücretsiz kargo avantajı</template>
-          <template v-if="!product.installments && !product.freeShipping">
-            Alıcı korumalı hızlı teslimat
-          </template>
+    <div class="promo-stack">
+      <a v-if="product.payment" href="#satici" class="promo-green">
+        <span class="promo-icon green-icon">
+          <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="18" />
         </span>
-      </div>
-      <BaseBadge v-if="product.seller.kind !== 'bireysel'" tone="plus">
-        {{ SELLER_LABELS[product.seller.kind] }}
-      </BaseBadge>
+        <span class="promo-body">
+          <strong>Banka veya kredi kartı ile ödeme avantajı!</strong>
+          <span class="promo-pill-row">
+            <span class="red-cta-pill">{{ PAYMENT_LABELS[product.payment] }}</span>
+            <span v-if="product.installments" class="promo-sub">
+              {{ product.installments }} taksit imkânı
+            </span>
+          </span>
+        </span>
+        <BaseIcon name="chevron-right" :size="16" class="promo-arrow" />
+      </a>
+
+      <NuxtLink to="/iade" class="promo-white">
+        <span class="promo-icon neutral-icon">
+          <BaseIcon name="shield" :size="18" />
+        </span>
+        <span class="promo-body">
+          <strong>Alıcı Koruması ve Kolay İade</strong>
+          <span class="promo-sub">Teslimat onayına kadar güvence ve iade koşullarını incele</span>
+        </span>
+        <BaseBadge tone="new">Yeni</BaseBadge>
+        <BaseIcon name="chevron-right" :size="16" class="promo-arrow" />
+      </NuxtLink>
     </div>
 
     <div v-if="groups.length" class="variants">
@@ -85,7 +108,20 @@ const shownReviewCount = computed(() => props.reviewCount ?? props.product.revie
     <section class="section">
       <SectionTitle :level="2">İlan Özellikleri</SectionTitle>
       <dl class="specs">
-        <div><dt>İlan No</dt><dd>#{{ product.id }}</dd></div>
+        <div>
+          <dt>İlan No</dt>
+          <dd>
+            <button
+              type="button"
+              class="copy-id"
+              :aria-label="`İlan numarası ${product.id} kopyala`"
+              @click="copyListingId"
+            >
+              <BaseIcon name="box" :size="14" />
+              <span>{{ product.id }}</span>
+            </button>
+          </dd>
+        </div>
         <div><dt>Durum</dt><dd>{{ CONDITION_LABELS[product.condition] }}</dd></div>
         <div>
           <dt>Marka</dt>
@@ -146,9 +182,9 @@ const shownReviewCount = computed(() => props.reviewCount ?? props.product.revie
 }
 
 .title {
+  color: var(--text);
   font-size: 18px;
   font-weight: 600;
-  color: var(--text);
 }
 
 .meta-col {
@@ -175,31 +211,94 @@ const shownReviewCount = computed(() => props.reviewCount ?? props.product.revie
   font-weight: 600;
 }
 
-.promo-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+.promo-stack {
+  display: grid;
   gap: 10px;
+}
+
+.promo-green,
+.promo-white {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 12px 14px;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, filter 0.15s;
+}
+
+.promo-green {
   background: var(--success-soft);
+}
+
+.promo-green:hover {
+  filter: brightness(0.98);
+}
+
+.promo-white {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.promo-white:hover {
+  border-color: var(--primary);
+}
+
+.promo-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: var(--radius-small);
+}
+
+.green-icon {
+  background: rgb(20 122 70 / 12%);
   color: var(--success);
 }
 
-.promo-strip > svg {
-  flex: none;
+.neutral-icon {
+  background: var(--field);
+  color: var(--text);
 }
 
-.promo-text {
+.promo-body {
   display: grid;
   flex: 1;
+  gap: 4px;
   min-width: 0;
-  font-size: 13px;
 }
 
-.promo-text strong {
+.promo-body strong {
   color: var(--text);
   font-size: 13.5px;
+  font-weight: 700;
+}
+
+.promo-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.red-cta-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--primary-btn);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.promo-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.promo-arrow {
+  flex: none;
+  color: var(--muted);
 }
 
 .variants {
@@ -218,15 +317,16 @@ const shownReviewCount = computed(() => props.reviewCount ?? props.product.revie
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 28px;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .specs div {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding-block: 10px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #f0f2f5;
 }
 
 .specs dt {
@@ -241,6 +341,23 @@ const shownReviewCount = computed(() => props.reviewCount ?? props.product.revie
 .specs dd a {
   color: var(--primary-dark);
   text-decoration: underline;
+}
+
+.copy-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.copy-id:hover {
+  background: var(--field);
+  color: var(--primary-dark);
 }
 
 .description {
