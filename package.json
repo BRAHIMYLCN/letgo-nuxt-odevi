@@ -1,0 +1,37 @@
+{
+  "name": "elden-ikinci-el",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "api": "tsx --tsconfig server-api/tsconfig.json server-api/index.ts",
+    "seed": "tsx --tsconfig server-api/tsconfig.json server-api/seed.ts",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@pinia/nuxt": "^0.11.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "nuxt": "~3.21.11",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vue-tsc": "^3.4.4"
+  }
+}

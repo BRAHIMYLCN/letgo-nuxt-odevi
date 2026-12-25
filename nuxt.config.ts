@@ -1,0 +1,31 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: false },
+  telemetry: false,
+
+  modules: ['@pinia/nuxt'],
+  css: ['@fontsource-variable/rubik', '~/assets/css/main.css'],
+
+  // Dosya adı neyse bileşen adı odur: molecules/ProductCard.vue → <ProductCard>
+  components: [{ path: '~/components', pathPrefix: false }],
+
+  typescript: { strict: true },
+
+  runtimeConfig: {
+    public: {
+      // NUXT_PUBLIC_API_BASE ile değiştirilebilir
+      apiBase: 'http://localhost:3001/api',
+    },
+  },
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'tr' },
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#ff3f55' },
+      ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    },
+  },
+})

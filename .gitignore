@@ -1,0 +1,16 @@
+node_modules
+.nuxt
+.output
+.data
+.cache
+dist
+*.log
+.DS_Store
+
+# Gizli değerler repoya girmez
+.env
+.env.*
+!.env.example
+
+# Kişisel araç ayarları
+.claude
