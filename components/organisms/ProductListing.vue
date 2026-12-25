@@ -17,7 +17,12 @@ const props = withDefaults(
 defineEmits<{ retry: [] }>()
 
 const ui = useUiStore()
+const route = useRoute()
 onBeforeUnmount(() => (ui.filtersOpen = false))
+watch(
+  () => route.fullPath,
+  () => (ui.filtersOpen = false),
+)
 
 // Yeni sayfa baştan okunur; filtre değişince ise ekran yerinde kalır
 watch(
@@ -32,40 +37,74 @@ function linkTo(patch: ProductQuery) {
   return { query: toQueryParams(next) }
 }
 
-// Filtre değişince ilk sayfaya dönülür
-const change = (patch: ProductQuery) => navigateTo(linkTo({ ...patch, sayfa: 1 }))
+// Filtre değişince ilk sayfaya dönülür; şehir/kategori değişince bağlı alt filtre temizlenir
+function change(patch: ProductQuery) {
+  const normalized: ProductQuery = { ...patch, sayfa: 1 }
+  if ('sehir' in patch && patch.sehir !== props.query.sehir && !('ilce' in patch)) {
+    normalized.ilce = undefined
+  }
+  if ('kategori' in patch && patch.kategori !== props.query.kategori && !('altKategori' in patch)) {
+    normalized.altKategori = undefined
+  }
+  return navigateTo(linkTo(normalized))
+}
 
 const CLEARED: ProductFilters = {
   kategori: undefined,
+  altKategori: undefined,
   marka: [],
   sehir: undefined,
+  ilce: undefined,
   durum: [],
   min: undefined,
   max: undefined,
   indirimli: false,
   ucretsizKargo: false,
+  satici: [],
+  odeme: [],
+  gun: undefined,
+  puan: undefined,
 }
 
 const chips = computed<FilterChip[]>(() => {
   const { query, result } = props
-  const named = (['kategori', 'sehir', 'marka', 'durum'] as const).flatMap((field) =>
-    [query[field] ?? []].flat().map((value) => ({
-      field,
-      value,
-      label: result?.facets[field].find((o) => o.value === value)?.label ?? value,
-    })),
+  const named = (['kategori', 'altKategori', 'sehir', 'ilce', 'marka', 'durum'] as const).flatMap(
+    (field) =>
+      [query[field] ?? []].flat().map((value) => ({
+        field,
+        value,
+        label: result?.facets[field].find((o) => o.value === value)?.label ?? value,
+      })),
   )
   const others: FilterChip[] = []
+  for (const kind of query.satici ?? []) {
+    others.push({ field: 'satici', value: kind, label: SELLER_LABELS[kind] })
+  }
+  for (const kind of query.odeme ?? []) {
+    others.push({ field: 'odeme', value: kind, label: PAYMENT_LABELS[kind] })
+  }
   if (query.min !== undefined) others.push({ field: 'min', value: '', label: `En az ${formatPrice(query.min)}` })
   if (query.max !== undefined) others.push({ field: 'max', value: '', label: `En çok ${formatPrice(query.max)}` })
   if (query.indirimli) others.push({ field: 'indirimli', value: '', label: 'İndirimdekiler' })
   if (query.ucretsizKargo) others.push({ field: 'ucretsizKargo', value: '', label: 'Ücretsiz kargo' })
+  if (query.gun !== undefined) {
+    const label = DAY_OPTIONS.find((o) => o.value === String(query.gun))?.label ?? `Son ${query.gun} gün`
+    others.push({ field: 'gun', value: String(query.gun), label })
+  }
+  if (query.puan !== undefined) {
+    const label = RATING_OPTIONS.find((o) => o.value === String(query.puan))?.label ?? `${query.puan}+ puan`
+    others.push({ field: 'puan', value: String(query.puan), label })
+  }
   return [...named, ...others].filter((chip) => !props.locked.includes(chip.field))
 })
 
 function removeChip({ field, value }: FilterChip) {
   if (field === 'marka') return change({ marka: props.query.marka?.filter((v) => v !== value) })
   if (field === 'durum') return change({ durum: props.query.durum?.filter((v) => v !== value) })
+  if (field === 'satici') return change({ satici: props.query.satici?.filter((v) => v !== value) })
+  if (field === 'odeme') return change({ odeme: props.query.odeme?.filter((v) => v !== value) })
+  if (field === 'sehir') return change({ sehir: undefined, ilce: undefined })
+  if (field === 'kategori') return change({ kategori: undefined, altKategori: undefined })
   return change({ [field]: undefined })
 }
 </script>
@@ -73,7 +112,14 @@ function removeChip({ field, value }: FilterChip) {
 <template>
   <div class="listing">
     <aside class="sidebar" aria-label="Filtreler">
-      <FilterPanel :query="query" :facets="result?.facets" :locked="locked" @change="change" />
+      <FilterPanel
+        :query="query"
+        :facets="result?.facets"
+        :locked="locked"
+        :has-active-filters="chips.length > 0"
+        @change="change"
+        @clear="change(CLEARED)"
+      />
     </aside>
 
     <section class="results">
@@ -90,7 +136,7 @@ function removeChip({ field, value }: FilterChip) {
         <BaseSelect
           label="Sıralama"
           :options="SORT_OPTIONS"
-          :model-value="query.sirala ?? 'yeni'"
+          :model-value="query.sirala ?? DEFAULT_SORT"
           @update:model-value="isSort($event) && change({ sirala: $event })"
         />
       </div>
@@ -125,7 +171,14 @@ function removeChip({ field, value }: FilterChip) {
     </section>
 
     <SideDrawer v-model="ui.filtersOpen" title="Filtrele" side="right">
-      <FilterPanel :query="query" :facets="result?.facets" :locked="locked" @change="change" />
+      <FilterPanel
+        :query="query"
+        :facets="result?.facets"
+        :locked="locked"
+        :has-active-filters="chips.length > 0"
+        @change="change"
+        @clear="change(CLEARED)"
+      />
       <template #footer>
         <BaseButton block @click="ui.filtersOpen = false">
           {{ result ? `${formatNumber(result.pagination.total)} ilanı göster` : 'İlanları göster' }}
@@ -138,16 +191,9 @@ function removeChip({ field, value }: FilterChip) {
 <style scoped>
 .listing {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 290px minmax(0, 1fr);
   align-items: start;
   gap: 24px;
-}
-
-.sidebar {
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
 }
 
 .results {
@@ -173,6 +219,13 @@ function removeChip({ field, value }: FilterChip) {
 
 .toolbar .filter-button {
   display: none;
+}
+
+@media (max-width: 1200px) {
+  .listing {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 18px;
+  }
 }
 
 @media (max-width: 900px) {
