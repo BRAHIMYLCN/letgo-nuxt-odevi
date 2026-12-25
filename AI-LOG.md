@@ -86,3 +86,9 @@ Her kayıtta araç, istek, çıkan sonucun değerlendirmesi ve düzeltmeler yaz�
 - **İstek:** `/hakkimizda`, `/sss`, `/iletisim`, `/gizlilik`, `/iade`, `/kullanim-kosullari` sayfalarını özgün metinlerle ve `prerender: true` ile yaz, `FaqItem` molecule'ünü ekle, `AppFooter` ve `MobileMenu`'yu bu bağlantılarla tamamla.
 - **Değerlendirme:** `npm run build` çıktısında 6 sayfanın tamamının `.output/public/<rota>/index.html` olarak statik üretildiği doğrulandı; `npm run preview` üretim sunucusunda 6 sayfa, SSS akordeonu, iletişim form doğrulaması ve yeni 5 sütunlu footer `1440/1200/768/375px` genişliklerde 0 konsol/ağ hatasıyla geçti, `generate` 311 rotayı hatasız üretti.
 - **Öğrencinin düzeltmesi:** —
+
+## 15 · 2026-12-25 · Aşama 3: Gerçek fotoğraflar ve güncel letgo görünüm paketi
+- **Araç:** Antigravity (Gemini)
+- **İstek:** 87 SVG ürün ve 4 kategori görselini serbest lisanslı gerçek WebP fotoğraflarla değiştirip `docs/FOTOGRAFLAR.md`'ye kaydet; `QuickViewModal`, `/satici/[id]`, kırmızı `+ Sat` (`/ilan-ver`), letgo düzeninde ürün sayfası (`ProductSummary` + `ProductPurchaseBox`) ve ayrı kutulu `BaseToggle` filtre panelini ekle.
+- **Değerlendirme:** Wikimedia Commons ve Openverse adayları etiketli tablolarla gözle seçilip yüz/plaka içermeyen 87 gerçek fotoğraf WebP yapıldı (100/100 ilan ve 10/10 kategori gerçek fotoğraf). Önceki ekran görüntüsünde yakalanan `ProductCard` içindeki `.info` sınıf çakışması (taksit rozetini genişletiyordu) `.card-body` ile düzeltildi; `ProductListing`'de `DEFAULT_SORT`, tam `CLEARED` ve bağlı il/ilçe + kategori/alt kategori temizliği tamamlandı. `typecheck`, `build`, `generate` (336 rota) ve 1440/1200/768/375px tarayıcı testleri 0 hatayla geçti.
+- **Öğrencinin düzeltmesi:** —
