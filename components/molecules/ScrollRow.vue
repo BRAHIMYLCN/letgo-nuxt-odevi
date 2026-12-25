@@ -46,6 +46,7 @@ const slide = (direction: 1 | -1) => {
   margin-inline: -4px;
   padding: 10px 4px 20px;
   overflow-x: auto;
+  scroll-padding-inline: 4px;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
 }

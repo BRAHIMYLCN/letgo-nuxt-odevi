@@ -127,24 +127,40 @@ li {
   scroll-snap-align: start;
 }
 
-.compact .promo {
-  flex-basis: 148px;
-  height: 168px;
-}
+@media (min-width: 601px) {
+  .compact .promo {
+    flex-basis: 148px;
+    height: 168px;
+  }
 
-.compact .promo-art {
-  width: 84px;
-  height: 66px;
-}
+  .compact .promo-art {
+    width: 84px;
+    height: 66px;
+  }
 
-.compact li {
-  flex-basis: 168px;
-  height: 168px;
+  .compact li {
+    flex-basis: 168px;
+    height: 168px;
+  }
 }
 
 @media (max-width: 600px) {
   .strip {
     padding: 14px;
+  }
+
+  .head {
+    gap: 8px;
+  }
+
+  .head :deep(.title) {
+    font-size: 16px;
+  }
+
+  .all {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
   }
 
   .row {
