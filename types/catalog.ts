@@ -64,6 +64,8 @@ export interface Product {
   price: number
   /** Doluysa ürün indirimdedir */
   oldPrice: number | null
+  /** Kalan stok adedi; sıfır ilanlarda birden fazla olabilir */
+  stock: number
   condition: ProductCondition
   city: string
   district: string

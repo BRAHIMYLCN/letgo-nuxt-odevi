@@ -242,6 +242,7 @@ const products: StoredProduct[] = Object.entries(rows).flatMap(([categorySlug, l
       brandSlug: slugify(brand),
       price,
       oldPrice: oldPrice || null,
+      stock: state === 'sifir' ? 5 : 1,
       condition: state,
       city,
       district: districts[order % districts.length]!,
