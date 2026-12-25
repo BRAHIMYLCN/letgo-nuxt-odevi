@@ -15,6 +15,7 @@
 | SSR / SSG / CSR | 7 / 6 / 9 | 6 / 4 / 2 |
 Ayrıntılı liste: `hafiza/KONTROL-LISTESI.md`. Ödev belgesinin tamamı: `hafiza/ODEV-METNI.txt`.
 ## Son yapılan
+- 2026-12-25 Aşama 4 Claude (Opus) + Codex denetiminden geçti; gerçek Firebase oturum/hidrasyon yarışı, sahip bazlı sepet/favori/ödeme eşitlemesi, A→B izolasyonu, `firestore.rules` şema/değişmez alan doğrulamaları, yorum hata durumları ve `LoginModal`/`AppHeader`/`BaseSelect` bulguları düzeltildi (AI-LOG 18)
 - 2026-12-25 Aşama 4 tamamlandı: `firebase` (`auth` + `firestore/lite`), boş yer tutuculu `.env.example`, `firestore.rules`, `utils/firebaseDb.ts`, `stores/auth.ts`, `stores/reviews.ts`, `plugins/firebase.client.ts` (`.env` boşken çökmez, `nuxtApp.payload.serverRendered` ile SSR hidrasyon/CSR middleware ayrımı), `useAuth`, `auth`/`guest` middleware, `layouts/auth.vue`, `layouts/account.vue`, `AccountSidebar`, `LoginModal` + üst çubuk pembe `Giriş`/`Deniz`, `/giris`, `/kayit`, `/sifre-sifirla`, `/hesabim/**`, misafir uyumlu `/favoriler`, ürün detayında yorum yazma ve demo test kullanıcısı + örnek sipariş (`LTG-ORNEK-1001`)
 - 2026-12-25 Aşama 3 Claude (Opus) + Codex denetiminden geçti ve 9 gerçek hata düzeltildi (AI-LOG 16)
 - 2026-12-25 Aşama 1–3 tamamlandı (sepet, ödeme, 6 SSG bilgi sayfası, 5 sütunlu footer, 100/100 gerçek WebP fotoğraf, `QuickViewModal`, `/satici/[id]`, `+ Sat`, letgo ürün/filtre düzeni)
