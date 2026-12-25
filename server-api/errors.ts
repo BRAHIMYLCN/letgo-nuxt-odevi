@@ -19,13 +19,16 @@ export const unknownRoute: RequestHandler = () => {
   throw notFound('Adres')
 }
 
+function toApiError(err: unknown) {
+  if (err instanceof ApiError) return err
+  // Express bozuk JSON gövdesinde SyntaxError, bozuk adreste (%E0%A4%A) URIError fırlatır
+  if (err instanceof SyntaxError) return invalid('Gönderilen JSON okunamadı.')
+  if (err instanceof URIError) return invalid('Adres okunamadı.')
+  return new ApiError(500, 'INTERNAL_ERROR', 'Beklenmeyen bir hata oluştu.')
+}
+
 export const errorHandler: ErrorRequestHandler = (err: unknown, _req, res, _next) => {
-  // Express'in JSON ayrıştırıcısı bozuk gövdede SyntaxError fırlatır
-  const known = err instanceof SyntaxError ? invalid('Gönderilen JSON okunamadı.') : err
-  const apiError =
-    known instanceof ApiError
-      ? known
-      : new ApiError(500, 'INTERNAL_ERROR', 'Beklenmeyen bir hata oluştu.')
+  const apiError = toApiError(err)
   if (apiError.status === 500) console.error(err)
 
   const body: ApiErrorResponse = { error: { code: apiError.code, message: apiError.message } }
