@@ -55,8 +55,8 @@ const chips = computed<FilterChip[]>(() => {
     })),
   )
   const others: FilterChip[] = []
-  if (query.min) others.push({ field: 'min', value: '', label: `En az ${formatPrice(query.min)}` })
-  if (query.max) others.push({ field: 'max', value: '', label: `En çok ${formatPrice(query.max)}` })
+  if (query.min !== undefined) others.push({ field: 'min', value: '', label: `En az ${formatPrice(query.min)}` })
+  if (query.max !== undefined) others.push({ field: 'max', value: '', label: `En çok ${formatPrice(query.max)}` })
   if (query.indirimli) others.push({ field: 'indirimli', value: '', label: 'İndirimdekiler' })
   if (query.ucretsizKargo) others.push({ field: 'ucretsizKargo', value: '', label: 'Ücretsiz kargo' })
   return [...named, ...others].filter((chip) => !props.locked.includes(chip.field))

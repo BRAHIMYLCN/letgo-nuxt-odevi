@@ -2,24 +2,29 @@ import type { LocationQuery } from 'vue-router'
 import type { ProductQuery } from '../types'
 import { isCondition, isSort } from './labels'
 
-/** Adres çubuğundaki değeri tek metne çevirir; yoksa undefined. */
-const text = (value: LocationQuery[string] | undefined) =>
-  (Array.isArray(value) ? value[0] : value)?.trim() || undefined
+type QueryValue = LocationQuery[string] | undefined
 
-const list = (value: LocationQuery[string] | undefined) =>
-  text(value)?.split(',').filter(Boolean) ?? []
+/** "?marka=apple,samsung" ve "?marka=apple&marka=samsung" aynı listeyi verir. */
+const list = (value: QueryValue) => {
+  const parts = [value].flat().flatMap((v) => v?.split(',') ?? [])
+  return [...new Set(parts.map((v) => v.trim()).filter(Boolean))]
+}
 
-function positive(value: LocationQuery[string] | undefined) {
+/** Tek değer beklenen alanlar; yoksa undefined. */
+const text = (value: QueryValue) => [value].flat()[0]?.trim() || undefined
+
+/** `least` ya da daha büyük tam sayı; değilse undefined. */
+function whole(value: QueryValue, least: number) {
   const n = Number(text(value))
-  return Number.isInteger(n) && n > 0 ? n : undefined
+  return Number.isInteger(n) && n >= least ? n : undefined
 }
 
 /**
  * Adres çubuğu → sorgu. Elle bozulmuş değer (?sirala=xyz) hata vermez, yok sayılır.
  */
 export function parseProductQuery(query: LocationQuery): ProductQuery {
-  const min = positive(query.min)
-  const max = positive(query.max)
+  const min = whole(query.min, 0)
+  const max = whole(query.max, 0)
   const validRange = min === undefined || max === undefined || min <= max
   const sort = text(query.sirala)
 
@@ -34,7 +39,7 @@ export function parseProductQuery(query: LocationQuery): ProductQuery {
     indirimli: text(query.indirimli) === 'true',
     ucretsizKargo: text(query.ucretsizKargo) === 'true',
     sirala: sort && isSort(sort) ? sort : 'yeni',
-    sayfa: positive(query.sayfa) ?? 1,
+    sayfa: whole(query.sayfa, 1) ?? 1,
   }
 }
 
@@ -42,8 +47,9 @@ export function parseProductQuery(query: LocationQuery): ProductQuery {
 export function toQueryParams(query: ProductQuery): Record<string, string> {
   const params: Record<string, string> = {}
   for (const [key, value] of Object.entries(query)) {
-    const written = Array.isArray(value) ? value.join(',') : String(value || '')
-    const isDefault = (key === 'sirala' && value === 'yeni') || (key === 'sayfa' && value === 1)
+    const written = Array.isArray(value) ? value.join(',') : String(value ?? '')
+    const isDefault =
+      value === false || (key === 'sirala' && value === 'yeni') || (key === 'sayfa' && value === 1)
     if (written && !isDefault) params[key] = written
   }
   return params
