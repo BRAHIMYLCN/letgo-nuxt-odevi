@@ -9,7 +9,10 @@ defineProps<{ title: string; links: LinkItem[] }>()
     <SectionTitle :level="2" class="heading">{{ title }}</SectionTitle>
     <ul>
       <li v-for="link in links" :key="link.to">
-        <NuxtLink :to="link.to">{{ link.label }}</NuxtLink>
+        <!-- Filtreli link (/ara?indirimli=true), /ara sayfasında "buradasın" diye okunmasın -->
+        <NuxtLink :to="link.to" :aria-current-value="link.to.includes('?') ? 'false' : 'page'">
+          {{ link.label }}
+        </NuxtLink>
       </li>
     </ul>
   </nav>

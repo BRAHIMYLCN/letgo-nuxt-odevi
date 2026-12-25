@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { ApiResponse } from '~/types'
 
+/** Yapışık üst satır: logo, arama, konum, favoriler. */
 const catalog = useCatalogStore()
+const favorites = useFavoritesStore()
 const ui = useUiStore()
 const route = useRoute()
 const api = useApi()
@@ -51,7 +53,7 @@ const city = computed({
     const onListing = LISTING_ROUTES.includes(String(route.name))
     return navigateTo(
       onListing
-        ? { query: toQueryParams({ ...parseProductQuery(route.query), sehir, sayfa: 1 }) }
+        ? { query: toQueryParams({ ...parseProductQuery(route.query), sehir, ilce: '', sayfa: 1 }) }
         : { path: '/ara', query: toQueryParams({ sehir }) },
     )
   },
@@ -67,19 +69,17 @@ const city = computed({
       <AppLogo />
       <SearchBar v-model="searchText" class="search-box" :suggestions="suggestions" @search="search" />
       <div class="city">
-        <BaseIcon name="pin" :size="16" />
+        <BaseIcon name="pin" :size="18" />
         <BaseSelect v-model="city" label="Konum" :options="cityOptions" />
       </div>
+      <BaseButton to="/favoriler" variant="soft" class="favorites">
+        <BaseIcon name="heart" :size="18" />
+        <span class="text">Favorilerim</span>
+        <span v-if="favorites.ids.length" class="count">
+          {{ favorites.ids.length }}<span class="sr-only"> ilan</span>
+        </span>
+      </BaseButton>
     </div>
-    <nav class="container categories" aria-label="Kategoriler">
-      <NuxtLink
-        v-for="category in catalog.categories"
-        :key="category.slug"
-        :to="`/kategori/${category.slug}`"
-      >
-        {{ category.name }}
-      </NuxtLink>
-    </nav>
   </header>
 </template>
 
@@ -88,15 +88,15 @@ const city = computed({
   position: sticky;
   top: 0;
   z-index: 10;
+  border-bottom: 1px solid var(--line);
   background: var(--surface);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 5%);
 }
 
 .top {
   display: flex;
   align-items: center;
-  gap: 20px;
-  height: 70px;
+  gap: 16px;
+  height: 72px;
 }
 
 .top .menu-button {
@@ -108,41 +108,44 @@ const city = computed({
 }
 
 .city {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--primary-dark);
+  position: relative;
+  flex: none;
+  width: 220px;
+}
+
+.city > svg {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  color: var(--primary);
+  pointer-events: none;
 }
 
 .city :deep(.select) {
-  max-width: 150px;
-  color: var(--text);
+  width: 100%;
+  height: 44px;
+  padding-left: 40px;
 }
 
-.categories {
-  display: flex;
-  gap: 8px;
-  padding-bottom: 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
+.top .favorites {
+  height: 44px;
 }
 
-.categories a {
-  flex: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background: var(--field);
-  font-size: 13px;
+.count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
 }
 
-.categories a:hover,
-.categories .router-link-active {
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
-.categories .router-link-active {
-  font-weight: 600;
+@media (max-width: 1200px) {
+  .city {
+    width: 170px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -166,8 +169,29 @@ const city = computed({
     order: 1;
     flex-basis: 100%;
   }
+}
 
-  .categories {
+@media (max-width: 600px) {
+  .city {
+    width: 136px;
+  }
+
+  .city :deep(.select) {
+    height: 40px;
+    padding: 0 28px 0 36px;
+  }
+
+  .city > svg {
+    top: 11px;
+    left: 12px;
+  }
+
+  .top .favorites {
+    height: 40px;
+    padding: 0 11px;
+  }
+
+  .favorites .text {
     display: none;
   }
 }

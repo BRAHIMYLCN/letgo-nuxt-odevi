@@ -26,8 +26,8 @@ function onFocusOut(event: FocusEvent) {
     @focusout="onFocusOut"
     @keydown.esc="open = false"
   >
-    <BaseInput v-model="model" type="search" label="İlan ara" placeholder="Ne aramıştın?" />
     <IconButton type="submit" class="submit" label="Ara"><BaseIcon name="search" /></IconButton>
+    <BaseInput v-model="model" type="search" label="İlan ara" placeholder="Ne aramıştın?" />
 
     <ul v-if="open && suggestions.length" class="suggestions" aria-label="Öneriler">
       <li v-for="text in suggestions" :key="text">
@@ -44,20 +44,17 @@ function onFocusOut(event: FocusEvent) {
 }
 
 .search :deep(.input) {
-  padding-right: 48px;
-}
-
-/* Tarayıcının kendi silme çarpısı arama düğmesinin altında kalmasın */
-.search :deep(.input::-webkit-search-cancel-button) {
-  display: none;
+  height: 44px;
+  padding-left: 46px;
+  border-radius: 999px;
 }
 
 .search .submit {
   position: absolute;
-  top: 0;
-  right: 2px;
+  top: 2px;
+  left: 4px;
   background: transparent;
-  color: var(--muted);
+  color: var(--primary);
 }
 
 .suggestions {

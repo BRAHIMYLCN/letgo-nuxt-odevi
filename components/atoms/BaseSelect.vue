@@ -17,11 +17,16 @@ const model = defineModel<string>({ required: true })
 .select {
   height: 40px;
   max-width: 100%;
-  padding: 0 12px;
+  padding: 0 34px 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--surface);
+  /* Tarayıcının oku yerine kendi kırmızı okumuz; renk --primary-dark ile aynı */
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d11f37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")
+    no-repeat right 12px center / 13px;
+  appearance: none;
   font-size: 14px;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 </style>

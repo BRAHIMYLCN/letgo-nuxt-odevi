@@ -2,9 +2,11 @@
   <div class="layout">
     <a href="#icerik" class="skip">İçeriğe geç</a>
     <AppHeader />
+    <CategoryBar />
     <main id="icerik" class="container main" tabindex="-1"><slot /></main>
     <AppFooter />
     <MobileMenu />
+    <ToastList />
   </div>
 </template>
 
