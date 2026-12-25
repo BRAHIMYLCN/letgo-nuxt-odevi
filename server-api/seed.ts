@@ -34,16 +34,16 @@ const CONDITION_TEXT: Record<ProductCondition, string> = {
 }
 
 const CATEGORIES: Omit<StoredCategory, 'subcategories'>[] = [
-  { slug: 'araba', name: 'Araba', color: '#e1f1ff', image: 'g63-1.webp' },
-  { slug: 'telefon', name: 'Telefon', color: '#ffe3e8', image: 'iphone-16-pro-max.webp' },
-  { slug: 'elektronik', name: 'Elektronik', color: '#ebe4ff', image: 'ps5.webp' },
-  { slug: 'ev-yasam', name: 'Ev & Yaşam', color: '#e2f8f4', image: 'salon-1.webp' },
-  { slug: 'motosiklet', name: 'Motosiklet', color: '#ffe7dd', image: 'yamaha-mt-07.webp' },
-  { slug: 'giyim-aksesuar', name: 'Giyim & Aksesuar', color: '#fff3c4', image: 'siyah-deri-ceket.webp' },
-  { slug: 'anne-bebek-oyuncak', name: 'Anne & Bebek & Oyuncak', color: '#ffe9f5', image: 'bebek-arabasi.webp' },
-  { slug: 'antika', name: 'Antika', color: '#f3eadb', image: 'gramofon.webp' },
-  { slug: 'pet-shop', name: 'Pet Shop', color: '#e8f6dc', image: 'kedi-evi.webp' },
-  { slug: 'spor-outdoor', name: 'Spor & Outdoor', color: '#dff3ee', image: 'bisiklet.webp' },
+  { slug: 'araba', name: 'Araba', color: '#b81622', image: '/images/kategoriler/trend-araba.webp' },
+  { slug: 'telefon', name: 'Telefon', color: '#b81622', image: '/images/kategoriler/trend-telefon.webp' },
+  { slug: 'elektronik', name: 'Elektronik', color: '#b81622', image: '/images/kategoriler/trend-elektronik.webp' },
+  { slug: 'ev-yasam', name: 'Ev & Yaşam', color: '#b81622', image: '/images/kategoriler/trend-ev-yasam.webp' },
+  { slug: 'motosiklet', name: 'Motosiklet', color: '#b81622', image: '/images/kategoriler/trend-motosiklet.webp' },
+  { slug: 'giyim-aksesuar', name: 'Giyim & Aksesuar', color: '#b81622', image: '/images/kategoriler/trend-giyim-aksesuar.webp' },
+  { slug: 'anne-bebek-oyuncak', name: 'Anne & Bebek & Oyuncak', color: '#b81622', image: '/images/kategoriler/trend-anne-bebek-oyuncak.webp' },
+  { slug: 'antika', name: 'Antika', color: '#b81622', image: '/images/kategoriler/trend-antika.webp' },
+  { slug: 'pet-shop', name: 'Pet Shop', color: '#b81622', image: '/images/kategoriler/trend-pet-shop.webp' },
+  { slug: 'spor-outdoor', name: 'Spor & Outdoor', color: '#b81622', image: '/images/kategoriler/trend-spor-outdoor.webp' },
 ]
 
 const brandNames = [
@@ -275,7 +275,7 @@ const categories = CATEGORIES.map((c): StoredCategory => {
   const own = products.filter((p) => p.categorySlug === c.slug).map((p) => p.subcategory)
   return {
     ...c,
-    image: `/images/urunler/${c.image}`,
+    image: c.image.startsWith('/') ? c.image : `/images/urunler/${c.image}`,
     subcategories: [...new Map(own.map((s) => [s.slug, s])).values()],
   }
 })
@@ -319,39 +319,43 @@ const campaigns = CAMPAIGNS.map((c) => ({ ...c, image: `/images/urunler/${c.imag
 const banners: Banner[] = [
   {
     id: 'b1',
-    title: 'Telefonunu yenile',
-    subtitle: 'İndirimli telefon ve aksesuarlar güvenli ödemeyle kapında',
-    ctaLabel: 'Fırsatları gör',
-    to: '/kampanya/telefon-firsatlari',
-    image: '/images/urunler/iphone-16-pro-max.webp',
-    colors: ['#e0293f', '#ff8a5c'],
+    kicker: 'aracının alıcısı',
+    title: 'ikinci elde hazır!',
+    subtitle: 'İlan beklemeden, doğrulanmış satıcılarla güvenli araç ilanlarını hemen keşfet.',
+    ctaLabel: 'hemen keşfet',
+    to: '/kategori/araba',
+    image: '/images/kampanya/hero-araba.webp',
+    colors: ['#0c1b2e', '#ff3f55'],
   },
   {
     id: 'b2',
-    title: 'Kargo bizden',
-    subtitle: 'Ücretsiz kargolu ilanları ek ücret ödemeden hemen al',
-    ctaLabel: 'İlanlara bak',
-    to: '/kampanya/kargo-bizden',
-    image: '/images/urunler/hamur-makinesi.webp',
-    colors: ['#0b7d6e', '#58cfa9'],
+    kicker: 'telefonunu yenile',
+    title: 'güvenle kapında!',
+    subtitle: 'İndirimli telefon ve aksesuarlar taksit ve alıcı korumasıyla seni bekliyor.',
+    ctaLabel: 'fırsatları gör',
+    to: '/kampanya/telefon-firsatlari',
+    image: '/images/kampanya/hero-telefon.webp',
+    colors: ['#0c1b2e', '#d6243b'],
   },
   {
     id: 'b3',
-    title: 'Evini baştan yarat',
-    subtitle: 'Koltuktan kahve makinesine temiz ikinci el ev eşyaları',
-    ctaLabel: 'Keşfet',
+    kicker: 'evini baştan yarat',
+    title: 'temiz fırsatlar!',
+    subtitle: 'Koltuktan kahve makinesine seçili ikinci el ev eşyalarını incele.',
+    ctaLabel: 'keşfet',
     to: '/kampanya/evini-yenile',
     image: '/images/urunler/salon-2.webp',
-    colors: ['#c0532f', '#f0a45d'],
+    colors: ['#0c1b2e', '#c0532f'],
   },
   {
     id: 'b4',
-    title: 'Oyun zamanı',
-    subtitle: 'Konsol, monitör ve oyuncu bilgisayarlarında seçili ilanlar',
-    ctaLabel: 'İncele',
+    kicker: 'oyun zamanı',
+    title: 'kurulumunu güçlendir!',
+    subtitle: 'Konsol, monitör ve oyuncu bilgisayarlarında seçili ilanlar tek yerde.',
+    ctaLabel: 'incele',
     to: '/kampanya/oyun-zamani',
     image: '/images/urunler/asus-rog-1.webp',
-    colors: ['#4b2bbf', '#a064f5'],
+    colors: ['#0c1b2e', '#4b2bbf'],
   },
 ]
 

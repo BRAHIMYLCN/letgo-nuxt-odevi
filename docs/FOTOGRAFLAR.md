@@ -121,9 +121,5 @@ Hocanın mesajına göre ürün tipine uygun benzer fotoğraf kullanılabilir; a
 - `mama-sandalyesi.webp` (Stokke Tripp Trapp mama sandalyesi görseli)
 - `kopek-mamasi.webp` (Beneful/Pedigree köpek maması görseli)
 
-## Kategori Görselleri
-- `motosiklet`: `yamaha-mt-07.webp`
-- `giyim-aksesuar`: `siyah-deri-ceket.webp`
-- `antika`: `gramofon.webp`
-- `pet-shop`: `kedi-evi.webp`
-- Diğer 6 kategori ilk kurulumdaki `.webp` fotoğraflarını kullanır.
+## Kategori ve Kampanya Vitrin Görselleri (Özgün Yapay Zekâ Stüdyo Çizimleri)
+Ana sayfa üst banner'ındaki 2 vitrin görseli (`public/images/kampanya/hero-araba.webp`, `hero-telefon.webp`) ve `Trend Kategoriler` şeridindeki 10 kategori kartı (`public/images/kategoriler/trend-*.webp`) telifsiz, marka logosuz ve sıfırdan özgün stüdyo kompozisyonu olarak proje için üretilmiştir (hiçbir siteden indirilmemiştir).

@@ -116,6 +116,8 @@ export interface Campaign {
 /** Ana sayfa üst slider banner'ı (/api/banners) */
 export interface Banner {
   id: string
+  /** İlk satır mercan-kırmızı vurgu başlığı (isteğe bağlı) */
+  kicker?: string
   title: string
   subtitle: string
   ctaLabel: string

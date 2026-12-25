@@ -1,50 +1,54 @@
 [
   {
     "id": "b1",
-    "title": "Telefonunu yenile",
-    "subtitle": "İndirimli telefon ve aksesuarlar güvenli ödemeyle kapında",
-    "ctaLabel": "Fırsatları gör",
-    "to": "/kampanya/telefon-firsatlari",
-    "image": "/images/urunler/iphone-16-pro-max.webp",
+    "kicker": "aracının alıcısı",
+    "title": "ikinci elde hazır!",
+    "subtitle": "İlan beklemeden, doğrulanmış satıcılarla güvenli araç ilanlarını hemen keşfet.",
+    "ctaLabel": "hemen keşfet",
+    "to": "/kategori/araba",
+    "image": "/images/kampanya/hero-araba.webp",
     "colors": [
-      "#e0293f",
-      "#ff8a5c"
+      "#0c1b2e",
+      "#ff3f55"
     ]
   },
   {
     "id": "b2",
-    "title": "Kargo bizden",
-    "subtitle": "Ücretsiz kargolu ilanları ek ücret ödemeden hemen al",
-    "ctaLabel": "İlanlara bak",
-    "to": "/kampanya/kargo-bizden",
-    "image": "/images/urunler/hamur-makinesi.webp",
+    "kicker": "telefonunu yenile",
+    "title": "güvenle kapında!",
+    "subtitle": "İndirimli telefon ve aksesuarlar taksit ve alıcı korumasıyla seni bekliyor.",
+    "ctaLabel": "fırsatları gör",
+    "to": "/kampanya/telefon-firsatlari",
+    "image": "/images/kampanya/hero-telefon.webp",
     "colors": [
-      "#0b7d6e",
-      "#58cfa9"
+      "#0c1b2e",
+      "#d6243b"
     ]
   },
   {
     "id": "b3",
-    "title": "Evini baştan yarat",
-    "subtitle": "Koltuktan kahve makinesine temiz ikinci el ev eşyaları",
-    "ctaLabel": "Keşfet",
+    "kicker": "evini baştan yarat",
+    "title": "temiz fırsatlar!",
+    "subtitle": "Koltuktan kahve makinesine seçili ikinci el ev eşyalarını incele.",
+    "ctaLabel": "keşfet",
     "to": "/kampanya/evini-yenile",
     "image": "/images/urunler/salon-2.webp",
     "colors": [
-      "#c0532f",
-      "#f0a45d"
+      "#0c1b2e",
+      "#c0532f"
     ]
   },
   {
     "id": "b4",
-    "title": "Oyun zamanı",
-    "subtitle": "Konsol, monitör ve oyuncu bilgisayarlarında seçili ilanlar",
-    "ctaLabel": "İncele",
+    "kicker": "oyun zamanı",
+    "title": "kurulumunu güçlendir!",
+    "subtitle": "Konsol, monitör ve oyuncu bilgisayarlarında seçili ilanlar tek yerde.",
+    "ctaLabel": "incele",
     "to": "/kampanya/oyun-zamani",
     "image": "/images/urunler/asus-rog-1.webp",
     "colors": [
-      "#4b2bbf",
-      "#a064f5"
+      "#0c1b2e",
+      "#4b2bbf"
     ]
   }
 ]

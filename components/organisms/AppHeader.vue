@@ -127,8 +127,8 @@ const city = computed({
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  border-bottom: 1px solid rgb(186 214 247 / 60%);
+  background: var(--snow-pattern), var(--winter-top);
 }
 
 .top {
@@ -171,6 +171,10 @@ const city = computed({
   width: 100%;
   height: 44px;
   padding-left: 40px;
+  border-color: rgb(255 255 255 / 92%);
+  background-color: var(--surface);
+  box-shadow: 0 2px 10px rgb(30 64 120 / 7%);
+  font-weight: 600;
   line-height: 42px;
 }
 
@@ -187,9 +191,10 @@ const city = computed({
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--line);
+  border: 1px solid rgb(255 255 255 / 92%);
   border-radius: 50%;
   background: var(--surface);
+  box-shadow: 0 2px 8px rgb(30 64 120 / 7%);
   color: var(--text);
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }

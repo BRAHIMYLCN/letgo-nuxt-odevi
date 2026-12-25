@@ -19,8 +19,12 @@
   --info-soft: #e8f3fe;
   --cyan-soft: #eaf8fc;
   --cyan-text: #0a6882;
-  --hero-navy: #0e1c2f;
+  --hero-navy: #0c1b2e;
   --gallery-bg: #3b3c3f;
+  /* Güncel letgo kış/mavi üst bant arka planı ve kar tanesi dokusu */
+  --winter-top: linear-gradient(180deg, #cbe2fc 0%, #dfeefc 64%, #edf5fe 100%);
+  --winter-sub: linear-gradient(180deg, #ecf5fe 0%, #f8fbff 60%, #ffffff 100%);
+  --snow-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110' viewBox='0 0 220 110'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M36 16v24M24 28h24M28 20l16 16M44 20L28 36'/%3E%3Cpath d='M168 44v18M159 53h18M162 47l12 12M174 47l-12 12'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.55'%3E%3Ccircle cx='96' cy='22' r='3'/%3E%3Ccircle cx='130' cy='72' r='2.5'/%3E%3Ccircle cx='14' cy='76' r='2'/%3E%3Ccircle cx='204' cy='26' r='3'/%3E%3Ccircle cx='72' cy='86' r='2'/%3E%3C/g%3E%3C/svg%3E");
   /* Plus ve kurumsal satıcıların rozeti, kart çerçevesi ve ana sayfa şeridi */
   --plus: linear-gradient(95deg, #e7ecff 0%, #ede6ff 52%, #fde7f3 100%);
   --plus-text: #27318f;

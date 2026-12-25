@@ -6,7 +6,7 @@ defineProps<{ category: Category }>()
 
 <template>
   <NuxtLink :to="`/kategori/${category.slug}`" class="tile">
-    <span class="photo" :style="{ '--cat-tint': category.color }">
+    <span class="photo">
       <ProductImage :src="category.image" alt="" />
     </span>
     <span class="label">{{ category.name }}</span>
@@ -26,31 +26,29 @@ defineProps<{ category: Category }>()
   color: var(--primary-dark);
 }
 
-/* Gerçek letgo Trend Kategoriler dilinde tek tip 2:1 mercan-kırmızı çerçeveli kart */
+/* Gerçek letgo Trend Kategoriler: tam alan derin kırmızı stüdyo kartı, iç çerçeve yok */
 .photo {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  padding: 5px;
   border-radius: var(--radius);
-  background: linear-gradient(135deg, #c61a31 0%, #921225 100%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+  background: linear-gradient(135deg, #b81622 0%, #7a0c15 100%);
+  box-shadow: 0 2px 8px rgb(122 12 21 / 16%);
 }
 
 .photo :deep(.image) {
-  border-radius: 7px;
-  background: var(--surface);
-  transition: transform 0.2s;
+  transition: transform 0.22s;
 }
 
 .tile:hover .photo :deep(.image) {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .label {
   overflow: hidden;
-  color: var(--text);
+  color: var(--muted);
+  font-weight: 600;
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;

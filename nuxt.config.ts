@@ -4,7 +4,11 @@ export default defineNuxtConfig({
   telemetry: false,
 
   modules: ['@pinia/nuxt'],
-  css: ['@fontsource-variable/rubik', '~/assets/css/main.css'],
+  css: [
+    '@fontsource-variable/rubik',
+    '@fontsource/lobster-two/700-italic.css',
+    '~/assets/css/main.css',
+  ],
 
   // Dosya adı neyse bileşen adı odur: molecules/ProductCard.vue → <ProductCard>
   components: [{ path: '~/components', pathPrefix: false }],

@@ -6,11 +6,12 @@
 .logo {
   display: inline-block;
   color: var(--primary);
-  font-size: 33px;
-  font-weight: 900;
+  font-family: 'Lobster Two', Georgia, cursive;
+  font-size: 40px;
+  font-weight: 700;
   font-style: italic;
-  line-height: 0.95;
-  letter-spacing: -1.8px;
-  transform: skewX(-4deg);
+  line-height: 0.9;
+  letter-spacing: -0.5px;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 60%);
 }
 </style>

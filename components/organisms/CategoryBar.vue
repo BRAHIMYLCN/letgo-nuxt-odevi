@@ -102,7 +102,7 @@ watch(
 <style scoped>
 .bar-wrap {
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--snow-pattern), var(--winter-sub);
 }
 
 .bar {
@@ -123,11 +123,12 @@ watch(
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
-  padding: 0 12px;
-  border: 0;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgb(220 232 248 / 90%);
   border-radius: 999px;
-  background: var(--field);
+  background: var(--surface);
+  box-shadow: 0 1px 6px rgb(30 64 120 / 6%);
   font-size: 13.5px;
   font-weight: 600;
 }
