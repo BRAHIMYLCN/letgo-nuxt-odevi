@@ -1,5 +1,8 @@
+import type { MaybeRefOrGetter } from 'vue'
+
 interface PageSeo {
-  title: string
+  /** Arama sayfasında başlık kelimeyle değişir, o yüzden ref de olabilir */
+  title: MaybeRefOrGetter<string>
   description: string
   /** Sitedeki yol: /images/... */
   image?: string
