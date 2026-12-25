@@ -1,10 +1,10 @@
 <script setup lang="ts">
 /** Yazısı olmayan yuvarlak düğme; label ekran okuyucuya okunur. */
-defineProps<{ label: string }>()
+withDefaults(defineProps<{ label: string; type?: 'button' | 'submit' }>(), { type: 'button' })
 </script>
 
 <template>
-  <button type="button" class="icon-button" :aria-label="label">
+  <button :type="type" class="icon-button" :aria-label="label">
     <slot />
   </button>
 </template>
