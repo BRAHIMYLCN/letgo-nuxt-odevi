@@ -10,7 +10,10 @@ defineProps<{ banner: Banner; eager?: boolean }>()
     :style="{ '--from': banner.colors[0], '--to': banner.colors[1] }"
   >
     <div class="copy">
-      <h2>{{ banner.title }}</h2>
+      <h2>
+        <span v-if="banner.kicker" class="kicker">{{ banner.kicker }}</span>
+        <span>{{ banner.title }}</span>
+      </h2>
       <p>{{ banner.subtitle }}</p>
       <NuxtLink :to="banner.to" class="link">{{ banner.ctaLabel }}</NuxtLink>
     </div>
@@ -24,9 +27,11 @@ defineProps<{ banner: Banner; eager?: boolean }>()
 .slide {
   position: relative;
   display: grid;
-  grid-template-columns: 54% 46%;
+  grid-template-columns: 45% 55%;
   align-items: stretch;
-  min-height: 260px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 268px;
   overflow: hidden;
   background: var(--hero-navy);
   color: #fff;
@@ -39,45 +44,52 @@ defineProps<{ banner: Banner; eager?: boolean }>()
   align-content: center;
   justify-items: start;
   gap: 10px;
-  padding: 28px 40px 36px 48px;
+  min-width: 0;
+  padding: 26px 26px 34px 44px;
   background: var(--hero-navy);
 }
 
-/* Gerçek letgo hero'sundaki dikişsiz koyu lacivert çapraz ayrım */
+/* Gerçek letgo hero'sundaki dikişsiz koyu lacivert ok ucu */
 .copy::after {
   content: '';
   position: absolute;
   top: 0;
-  right: -36px;
+  right: -46px;
   bottom: 0;
   z-index: -1;
-  width: 72px;
+  width: 92px;
   background: var(--hero-navy);
   clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%);
   pointer-events: none;
 }
 
 .copy h2 {
+  display: grid;
+  gap: 2px;
   font-size: 32px;
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.4px;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+}
+
+.kicker {
+  color: var(--primary);
 }
 
 .copy p {
-  max-width: 44ch;
-  color: rgb(255 255 255 / 86%);
-  font-size: 15px;
-  line-height: 1.45;
+  max-width: 36ch;
+  color: rgb(255 255 255 / 88%);
+  font-size: 14.5px;
+  line-height: 1.4;
 }
 
 .link {
   margin-top: 6px;
-  padding: 10px 22px;
+  padding: 11px 28px;
   border-radius: 999px;
   background: var(--primary-btn);
   color: #fff;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   transition: filter 0.15s;
 }
@@ -88,9 +100,10 @@ defineProps<{ banner: Banner; eager?: boolean }>()
 
 .photo {
   position: relative;
-  height: 260px;
+  min-width: 0;
+  height: 268px;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--from), var(--to));
+  background: var(--hero-navy);
 }
 
 .photo :deep(.image) {
@@ -100,12 +113,12 @@ defineProps<{ banner: Banner; eager?: boolean }>()
 
 @media (max-width: 900px) {
   .slide {
-    grid-template-columns: 58% 42%;
-    min-height: 230px;
+    grid-template-columns: 52% 48%;
+    min-height: 236px;
   }
 
   .copy {
-    padding: 22px 24px 36px 26px;
+    padding: 22px 22px 36px 24px;
   }
 
   .copy h2 {
@@ -119,14 +132,13 @@ defineProps<{ banner: Banner; eager?: boolean }>()
 
 @media (max-width: 600px) {
   .slide {
-    grid-template-columns: 1fr 38%;
-    min-height: 216px;
+    grid-template-columns: 58% 42%;
+    min-height: 218px;
   }
 
   .copy {
     gap: 6px;
-    /* Alttaki slider noktalarıyla düğme çakışmasın ve metin kenara değmesin */
-    padding: 18px 22px 42px 16px;
+    padding: 18px 20px 42px 16px;
   }
 
   .copy::after {
@@ -135,17 +147,17 @@ defineProps<{ banner: Banner; eager?: boolean }>()
   }
 
   .copy h2 {
-    font-size: 19px;
+    font-size: 18.5px;
   }
 
   .copy p {
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.35;
   }
 
   .link {
     margin-top: 4px;
-    padding: 7px 14px;
+    padding: 7px 16px;
     font-size: 12.5px;
   }
 }

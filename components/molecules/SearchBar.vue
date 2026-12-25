@@ -22,9 +22,9 @@ function onFocusOut(event: FocusEvent) {
     class="search"
     role="search"
     @submit.prevent="submit(model)"
-    @input="open = true"
+    @input="open = model.trim().length >= 2"
     @focusout="onFocusOut"
-    @keydown.esc="open = false"
+    @keydown.esc.prevent="open = false"
   >
     <IconButton type="submit" class="submit" label="Ara"><BaseIcon name="search" /></IconButton>
     <BaseInput
@@ -51,7 +51,10 @@ function onFocusOut(event: FocusEvent) {
 .search :deep(.input) {
   height: 44px;
   padding-left: 46px;
+  border: 1px solid rgb(255 255 255 / 92%);
   border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgb(30 64 120 / 7%);
 }
 
 .search .submit {

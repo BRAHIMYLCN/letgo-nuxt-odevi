@@ -127,7 +127,7 @@ async function handleDemo() {
               <button
                 type="button"
                 class="toggle-pass"
-                :aria-label="showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'"
+                :aria-label="showPassword ? 'Parola görünürlüğünü gizle' : 'Parola görünürlüğünü aç'"
                 @click="showPassword = !showPassword"
               >
                 <BaseIcon name="eye" :size="18" />

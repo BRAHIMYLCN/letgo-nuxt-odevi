@@ -17,7 +17,7 @@ const model = defineModel<string>({ required: true })
 .select {
   height: 40px;
   max-width: 100%;
-  padding: 0 34px 0 14px;
+  padding: 0 38px 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   /* Tarayıcının oku yerine kendi kırmızı okumuz; renk --primary-dark ile aynı */
@@ -33,6 +33,13 @@ const model = defineModel<string>({ required: true })
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .select {
+    padding: 0 34px 0 12px;
+    font-size: 13px;
+  }
 }
 
 .select::picker-icon {

@@ -62,7 +62,7 @@ async function shareListing() {
         <BaseButton v-if="product.stock <= 0" block disabled>Stokta yok</BaseButton>
         <BaseButton v-else-if="!hasValidSelection" block disabled>Seçenek tükendi</BaseButton>
         <BaseButton v-else-if="atStockLimit" variant="soft" block @click="openMiniCart">
-          <BaseIcon name="check" :size="18" /> Sepette · Sepeti Gör
+          <BaseIcon name="check" :size="18" /> Stok sınırı sepette ({{ totalInCart }}/{{ product.stock }}) · Sepeti Gör
         </BaseButton>
         <template v-else>
           <BaseButton block @click="addToCart">

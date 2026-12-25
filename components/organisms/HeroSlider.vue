@@ -34,7 +34,7 @@ onBeforeUnmount(() => clearInterval(timer))
         :key="banner.id"
         class="slide"
         :banner="banner"
-        :eager="index === 0"
+        eager
         :inert="index !== active"
       />
     </div>
@@ -49,6 +49,7 @@ onBeforeUnmount(() => clearInterval(timer))
         @click="active = index"
       />
     </div>
+    <span v-if="count > 1" class="slide-count" aria-hidden="true">{{ active + 1 }}/{{ count }}</span>
   </section>
 </template>
 
@@ -61,11 +62,15 @@ onBeforeUnmount(() => clearInterval(timer))
 
 .track {
   display: flex;
+  width: 100%;
   transition: transform 0.45s ease;
 }
 
-.track .slide {
+.track > * {
   flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .dots {
@@ -99,5 +104,18 @@ onBeforeUnmount(() => clearInterval(timer))
 .dots .active::before {
   width: 20px;
   background: #fff;
+}
+
+.slide-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgb(12 27 46 / 74%);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
 }
 </style>

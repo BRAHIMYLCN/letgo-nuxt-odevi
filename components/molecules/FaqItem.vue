@@ -6,7 +6,7 @@ withDefaults(defineProps<{ question: string; answer: string; open?: boolean }>()
 </script>
 
 <template>
-  <details class="faq" :open="open">
+  <details class="faq" :open="open || undefined">
     <summary class="question">
       <span>{{ question }}</span>
       <BaseIcon name="chevron-down" :size="18" class="arrow" />
