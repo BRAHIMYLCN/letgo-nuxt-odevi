@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { ApiResponse, Product, ProductDetail, Review } from '~/types'
 
+// İlan adresi hep numarayla biter. Uymayan adres API'ye hiç sorulmaz; yoksa
+// /urun/featured, API'nin /products/featured ucuna denk gelip sayfayı bozardı.
+definePageMeta({ validate: (route) => /^[a-z0-9-]+-\d+$/.test(String(route.params.slug)) })
+
 const slug = String(useRoute().params.slug)
 const api = useApi()
 const path = `/products/${slug}`

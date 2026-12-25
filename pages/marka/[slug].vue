@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import type { ApiResponse, Brand } from '~/types'
 
+// "..%2Fhealth" gibi bir adres API'de başka uca gitmesin
+definePageMeta({ validate: (route) => /^[a-z0-9-]+$/.test(String(route.params.slug)) })
+
 const slug = String(useRoute().params.slug)
 const api = useApi()
 
