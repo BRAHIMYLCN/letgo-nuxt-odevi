@@ -20,7 +20,7 @@ const ui = useUiStore()
 const route = useRoute()
 onBeforeUnmount(() => (ui.filtersOpen = false))
 watch(
-  () => route.fullPath,
+  () => route.path,
   () => (ui.filtersOpen = false),
 )
 

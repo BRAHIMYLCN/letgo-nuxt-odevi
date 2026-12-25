@@ -29,6 +29,13 @@ if (!sellerRequest.data.value) throw pageError(sellerRequest.error.value?.status
 const seller = computed(() => sellerRequest.data.value!.data)
 const result = computed(() => productsRequest.data.value)
 
+watch(
+  () => query.value.sayfa,
+  () => {
+    if (import.meta.client) window.scrollTo({ top: 0 })
+  },
+)
+
 function changeSort(sirala: string) {
   if (!isSort(sirala)) return
   return navigateTo({ query: toQueryParams({ ...query.value, sirala, sayfa: 1 }) })
@@ -91,6 +98,14 @@ usePageSeo({
     >
       <template #empty>
         <StatusMessage
+          v-if="result?.pagination.total"
+          title="Bu sayfada ilan yok"
+          text="Liste daha kısa."
+        >
+          <BaseButton :to="linkToPage(1)">İlk sayfaya dön</BaseButton>
+        </StatusMessage>
+        <StatusMessage
+          v-else
           title="Bu satıcının aktif ilanı yok"
           text="Diğer ikinci el ilanlara göz atabilirsin."
         >

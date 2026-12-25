@@ -65,9 +65,10 @@ function togglePayment(kind: PaymentKind, checked: boolean) {
       />
     </section>
 
-    <section v-if="shows('sehir')" class="box">
+    <section v-if="shows('sehir') || (shows('ilce') && facets?.ilce.length)" class="box">
       <SectionTitle :level="3">Konum</SectionTitle>
       <BaseSelect
+        v-if="shows('sehir')"
         label="Şehir"
         :options="withAll('Tüm şehirler', facets?.sehir)"
         :model-value="query.sehir ?? ''"

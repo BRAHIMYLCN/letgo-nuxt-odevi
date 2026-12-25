@@ -31,6 +31,15 @@ const CONDITION_OPTIONS = [
   { value: 'orta', label: 'Orta (kullanım izli)' },
 ]
 
+// PriceRange.vue ile aynı Türkçe fiyat kalıbı: düz sayı ya da üçerli grup, sonda kuruş olabilir
+const PRICE_PATTERN = /^(\d+|\d{1,3}([.,]\d{3})+)([.,]\d{1,2})?$/
+
+function parsePriceInput(text: string): number {
+  const plain = text.replace(/\s|TL|₺/gi, '')
+  if (!plain || !PRICE_PATTERN.test(plain)) return Number.NaN
+  return Number(plain.replace(/[.,]\d{1,2}$/, '').replace(/\D/g, ''))
+}
+
 const form = reactive({
   title: '',
   categorySlug: '',
@@ -43,6 +52,7 @@ const form = reactive({
 const freeShipping = ref(true)
 const safePayment = ref(true)
 const publishedTitle = ref('')
+const savedLocally = ref(true)
 
 const { errors, touch, validateAll, resetErrors } = useFormValidation(form, {
   title: [required('İlan başlığı gerekli.'), minLength(5, 'Başlık en az 5 karakter olmalı.')],
@@ -50,7 +60,8 @@ const { errors, touch, validateAll, resetErrors } = useFormValidation(form, {
   price: [
     required('Fiyat gerekli.'),
     (value) => {
-      const n = Number(digitsOnly(value))
+      const n = parsePriceInput(value)
+      if (Number.isNaN(n)) return 'Fiyatı 12500 ya da 12.500 gibi pozitif bir sayı olarak yaz.'
       return n >= 50 ? '' : 'Fiyat en az 50 TL olmalı.'
     },
   ],
@@ -64,8 +75,12 @@ const selectedCategory = computed(() =>
 )
 
 const previewProduct = computed<Product>(() => {
-  const numericPrice = Number(digitsOnly(form.price)) || 0
+  const parsed = parsePriceInput(form.price)
+  const numericPrice = Number.isNaN(parsed) ? 0 : parsed
   const condition = isCondition(form.condition) ? (form.condition as ProductCondition) : 'yeni-gibi'
+  // seed.ts ile aynı kurallar: 90.000 TL ve üstünde ödeme siteden alınmaz; taksit 1.000–4.999 arası 3, üstü 6
+  const payment = safePayment.value && numericPrice < 90000 ? 'guvenli' : null
+  const installments = !payment || numericPrice < 1000 ? 0 : numericPrice < 5000 ? 3 : 6
   return {
     id: 9999,
     slug: 'onizleme-9999',
@@ -88,8 +103,8 @@ const previewProduct = computed<Product>(() => {
     variants: [],
     seller: { id: 's1', name: 'Senin hesabın', kind: 'bireysel', rating: 5 },
     freeShipping: freeShipping.value,
-    payment: safePayment.value ? 'guvenli' : null,
-    installments: safePayment.value && numericPrice >= 1000 ? 6 : 0,
+    payment,
+    installments,
     featured: false,
     createdAt: new Date().toISOString(),
   }
@@ -97,15 +112,23 @@ const previewProduct = computed<Product>(() => {
 
 function submit() {
   if (!validateAll()) return
+  let ok = false
   try {
     const existing: unknown = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? '[]')
     const list = Array.isArray(existing) ? existing : []
     localStorage.setItem(DRAFT_KEY, JSON.stringify([previewProduct.value, ...list].slice(0, 10)))
+    ok = true
   } catch {
-    // Depolama hatası akışı kesmesin
+    ok = false
   }
+  savedLocally.value = ok
   publishedTitle.value = form.title.trim()
-  toast.show('İlan taslağın oluşturuldu (simülasyon)')
+  toast.show(
+    ok
+      ? 'İlan taslağın oluşturuldu (simülasyon)'
+      : 'Taslak hazırlandı ama tarayıcı depolamasına yazılamadı',
+    ok ? 'success' : 'info',
+  )
 }
 
 function startNew() {
@@ -119,6 +142,7 @@ function startNew() {
   freeShipping.value = true
   safePayment.value = true
   publishedTitle.value = ''
+  savedLocally.value = true
   resetErrors()
 }
 </script>
@@ -134,9 +158,13 @@ function startNew() {
 
     <StatusMessage
       v-if="publishedTitle"
-      icon="check"
+      :icon="savedLocally ? 'check' : 'alert'"
       title="İlanın yayına hazır (simülasyon)"
-      :text="`&quot;${publishedTitle}&quot; taslağı tarayıcına kaydedildi. Eğitim projesi olduğundan herkese açık kataloğa eklenmez.`"
+      :text="
+        savedLocally
+          ? `&quot;${publishedTitle}&quot; taslağı tarayıcına kaydedildi. Eğitim projesi olduğundan herkese açık kataloğa eklenmez.`
+          : `&quot;${publishedTitle}&quot; hazırlandı ancak tarayıcı depolamasına kaydedilemedi. Eğitim projesi olduğundan herkese açık kataloğa eklenmez.`
+      "
     >
       <div class="done-actions">
         <BaseButton @click="startNew">Yeni ilan hazırla</BaseButton>
@@ -241,7 +269,7 @@ function startNew() {
         <div class="box">
           <SectionTitle :level="2">Canlı kart önizlemesi</SectionTitle>
           <p class="preview-hint">İlanın vitrinde alıcılara bu şekilde görünür:</p>
-          <div class="preview-card">
+          <div class="preview-card" inert>
             <ProductCard :product="previewProduct" :favorite="false" />
           </div>
         </div>
