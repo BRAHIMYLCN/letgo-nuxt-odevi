@@ -16,7 +16,7 @@ Gezinme tarafı bitti: ana sayfa, arama, kategori, marka, kampanya, ürün ve ha
 Ayrıntılı liste: `hafiza/KONTROL-LISTESI.md`. letgo ile farklar: `hafiza/HEDEF-SITE.md`.
 ## Son yapılan
 - 2026-12-25 Codex ve Antigravity ayrı ayrı inceledi; doğrulanan bütün hatalar düzeltildi (ayrıntı AI-LOG 10 ve 11)
-- 2026-12-25 Hata sayfasından dönünce başlığın ve `noindex`'in kalması düzeltildi
+- 2026-12-25 Hata sayfasından dönünce eski başlığın kalması ve sayfanın başa kaymaması düzeltildi
 - 2026-12-25 letgo'nun bugünkü sitesine bakıldı; sepeti olduğu görüldü, belgelerdeki yanlış düzeltildi
 ## Sıradaki
 1. Tasarımı bugünkü letgo'ya yaklaştırma: üst çubuk, kategori satırı, ilan kartı, filtre kutuları, ürün sayfası (onay bekliyor). Aynı aşamada: 1200 kırılımı, `BaseToggle` atomu, `CategoryGrid` organism'i, paylaşım görseli

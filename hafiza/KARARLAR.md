@@ -40,3 +40,4 @@ Biçim: YYYY-MM-DD · karar · neden · reddedilen alternatif (ve neden)
 - 2026-12-25 · API'de sayı bekleyen parametre tam sayı değilse 400 döner · sessizce yanlış sonuç vermesin · aşağı yuvarlamak
 - 2026-12-25 · Katalog yalnız boş kalan listeyi yeniden ister, "Tekrar dene" bunu da çağırır · bir liste gelmeyince ötekiler etkilenmesin · her liste için ayrı durum alanı
 - 2026-12-25 · Üçüncü kırılım (1200) tasarım aşamasında eklenir; yukarıdaki "iki kırılım yeterli" kararının yerine geçer · iki bağımsız inceleme de eksik saydı, geniş ekranda letgo'ya da daha çok benzer · iki kırılımda kalmak
+- 2026-12-25 · Hata ekranı kapanırken Nuxt'ın yarım kalan sayfa geçişi `error.vue` içinde bitirilir · başlık ve kaydırma aynı bitişi bekliyor, tek yerden ikisi de düzelir · yalnız başlığı boşaltmak (denendi, yarım çözdü), sayfa geçişini kaldırmak (ödevde isteniyor), dönüşte sayfayı baştan yüklemek
