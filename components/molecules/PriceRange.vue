@@ -17,9 +17,9 @@ watch(
   { immediate: true },
 )
 
-/** "10.000 TL" → 10000, boş kutu → undefined */
+/** "10.000 TL" → 10000, "999,99" → 999 (kuruş atılır), boş kutu → undefined */
 function toNumber(text: string) {
-  const digits = text.replace(/\D/g, '')
+  const digits = text.replace(/[.,]\d{0,2}(?!\d)/, '').replace(/\D/g, '')
   return digits ? Number(digits) : undefined
 }
 
