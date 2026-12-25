@@ -17,6 +17,7 @@ withDefaults(
 )
 defineEmits<{ retry: [] }>()
 const { has, toggle } = useFavorites()
+const ui = useUiStore()
 </script>
 
 <template>
@@ -48,6 +49,7 @@ const { has, toggle } = useFavorites()
         :eager="eager && index < 4"
         :favorite="has(product.id)"
         @toggle-favorite="toggle(product.id)"
+        @quick-view="ui.quickViewProduct = product"
       />
     </li>
   </ul>

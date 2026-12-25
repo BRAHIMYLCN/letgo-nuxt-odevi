@@ -73,24 +73,33 @@ const city = computed({
         <BaseIcon name="pin" :size="18" />
         <BaseSelect v-model="city" label="Konum" :options="cityOptions" />
       </div>
-      <BaseButton to="/favoriler" variant="soft" class="favorites">
+      <BaseButton
+        to="/favoriler"
+        variant="soft"
+        class="favorites"
+        :aria-label="favorites.ids.length ? `Favorilerim, ${favorites.ids.length} ilan` : 'Favorilerim'"
+      >
         <BaseIcon name="heart" :size="18" />
-        <span class="text">Favorilerim</span>
+        <span class="text">Favoriler</span>
         <span v-if="favorites.ids.length" class="count">
           {{ favorites.ids.length }}<span class="sr-only"> ilan</span>
         </span>
       </BaseButton>
       <BaseButton
-        variant="primary"
+        variant="outline"
         class="cart"
         :aria-label="cart.totalItems ? `Sepetim, ${cart.totalItems} ürün` : 'Sepetim'"
         @click="ui.cartOpen = true"
       >
         <BaseIcon name="cart" :size="18" />
-        <span class="text">Sepetim</span>
+        <span class="text">Sepet</span>
         <span v-if="cart.totalItems" class="count">
           {{ cart.totalItems }}<span class="sr-only"> ürün</span>
         </span>
+      </BaseButton>
+      <BaseButton to="/ilan-ver" variant="primary" class="sell">
+        <BaseIcon name="plus" :size="18" />
+        <span>Sat</span>
       </BaseButton>
     </div>
   </header>
@@ -108,7 +117,7 @@ const city = computed({
 .top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   height: 72px;
 }
 
@@ -124,7 +133,7 @@ const city = computed({
 .city {
   position: relative;
   flex: none;
-  width: 210px;
+  width: 196px;
 }
 
 .city > svg {
@@ -142,9 +151,14 @@ const city = computed({
 }
 
 .top .favorites,
-.top .cart {
+.top .cart,
+.top .sell {
   height: 44px;
-  padding-inline: 16px;
+  padding-inline: 14px;
+}
+
+.top .sell {
+  padding-inline: 18px;
 }
 
 .count {
@@ -158,14 +172,19 @@ const city = computed({
   text-align: center;
 }
 
-.cart .count {
-  background: var(--surface);
-  color: var(--primary-dark);
-}
-
 @media (max-width: 1200px) {
   .city {
-    width: 164px;
+    width: 156px;
+  }
+
+  .favorites .text,
+  .cart .text {
+    display: none;
+  }
+
+  .top .favorites,
+  .top .cart {
+    padding-inline: 12px;
   }
 }
 
@@ -192,25 +211,14 @@ const city = computed({
   }
 }
 
-@media (max-width: 680px) {
-  .top .favorites,
-  .top .cart {
-    padding: 0 12px;
-  }
-
-  .favorites .text,
-  .cart .text {
-    display: none;
-  }
-}
-
 @media (max-width: 600px) {
-  /* Dar ekranda favoriler mobil menüye taşınır; üstte menü, logo, konum ve sepet kalır */
+  /* Dar ekranda favoriler ve Sat mobil menüye taşınır; üstte menü, logo, konum ve sepet kalır */
   .top {
     gap: 6px;
   }
 
-  .top .favorites {
+  .top .favorites,
+  .top .sell {
     display: none;
   }
 
