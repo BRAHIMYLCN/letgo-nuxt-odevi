@@ -58,9 +58,9 @@ const ui = useUiStore()
 <style scoped>
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--card-width, 260px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-width, 245px), 1fr));
   grid-auto-flow: dense; /* geniş kartın yanında boşluk kalırsa sonraki ilan doldurur */
-  gap: 14px;
+  gap: 16px;
   transition: opacity 0.15s;
 }
 
@@ -78,7 +78,7 @@ const ui = useUiStore()
 
 @media (max-width: 600px) {
   .grid {
-    --card-photo: 150px;
+    --card-photo: 160px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }

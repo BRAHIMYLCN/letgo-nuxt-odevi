@@ -7,6 +7,7 @@ definePageMeta({ validate: (route) => /^[a-z0-9-]+-\d+$/.test(String(route.param
 
 const slug = String(useRoute().params.slug)
 const api = useApi()
+const reviewsStore = useReviewsStore()
 const path = `/products/${slug}`
 
 // Üçü aynı anda istenir. Yalnız ilanın kendisi zorunlu; yorumlar ya da
@@ -25,7 +26,7 @@ if (!detail.value) throw pageError(error.value?.statusCode)
 
 const product = detail.value.data
 const { data: reviews, refresh: retryReviews } = reviewRequest
-const { data: similar } = similarRequest
+const { data: similar, error: similarError, refresh: retrySimilar } = similarRequest
 
 const groups = [...new Set(product.variants.map((v) => v.group))]
 const selected = reactive<Record<string, string>>(
@@ -45,6 +46,21 @@ function onSelectVariant(group: string, variantId: string) {
   selected[group] = variantId
 }
 
+// Üst özet ile alt yorum listesi aynı toplam puan ve yorum sayısını göstersin
+const liveReviewStats = computed(() => {
+  const apiList = reviews.value?.data ?? []
+  const userList = reviewsStore.forProduct(product.id)
+  const totalCount = apiList.length + userList.length
+  if (!totalCount) return { rating: product.rating, count: product.reviewCount }
+  const sum =
+    apiList.reduce((acc, item) => acc + item.rating, 0) +
+    userList.reduce((acc, item) => acc + item.rating, 0)
+  return {
+    rating: Math.round((sum / totalCount) * 10) / 10,
+    count: totalCount,
+  }
+})
+
 const links = [
   { label: 'Ana sayfa', to: '/' },
   { label: product.category.name, to: `/kategori/${product.category.slug}` },
@@ -61,20 +77,17 @@ usePageSeo({
   <div class="page">
     <BreadcrumbNav :links="links" :current="product.title" />
 
-    <!-- Güncel letgo düzeni: solda galeri + başlık/özellik/açıklama, sağda sabit satın alma + satıcı kutusu -->
+    <!-- Güncel letgo düzeni: solda (%65) koyu galeri + fiyat/özellik/açıklama kartı, sağda (%35) sabit satıcı + eylem kutusu -->
     <div class="columns">
       <div class="main-col">
         <ImageGallery :images="product.images" :title="product.title" />
         <ProductSummary
-          class="box"
           :product="product"
           :selected="selected"
+          :rating="liveReviewStats.rating"
+          :review-count="liveReviewStats.count"
           @select="onSelectVariant"
         />
-        <section class="box">
-          <SectionTitle>Açıklama</SectionTitle>
-          <p class="description">{{ product.description }}</p>
-        </section>
       </div>
 
       <div class="side-col">
@@ -98,14 +111,18 @@ usePageSeo({
     <StatusMessage v-else title="Yorumlar yüklenemedi" icon="alert">
       <BaseButton @click="retryReviews()">Tekrar dene</BaseButton>
     </StatusMessage>
-    <ProductSlider v-if="similar" title="Benzer ilanlar" :products="similar.data" />
+
+    <ProductSlider v-if="similar" title="İlgini çekebilecek diğer ilanlar" :products="similar.data" />
+    <StatusMessage v-else-if="similarError" title="Benzer ilanlar yüklenemedi" icon="alert">
+      <BaseButton variant="soft" @click="retrySimilar()">Tekrar dene</BaseButton>
+    </StatusMessage>
   </div>
 </template>
 
 <style scoped>
 .page {
   display: grid;
-  gap: 20px;
+  gap: 18px;
 }
 
 .page > * {
@@ -114,9 +131,9 @@ usePageSeo({
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 370px);
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 380px);
   align-items: start;
-  gap: 24px;
+  gap: 20px;
 }
 
 .main-col {
@@ -127,26 +144,21 @@ usePageSeo({
 
 .side-col {
   position: sticky;
-  top: 90px;
+  top: 86px;
   min-width: 0;
 }
 
 .box {
-  padding: 18px;
+  padding: 20px 22px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
-.description {
-  margin-top: 8px;
-  line-height: 1.65;
-}
-
 @media (max-width: 1200px) {
   .columns {
-    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 320px);
-    gap: 18px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(270px, 320px);
+    gap: 16px;
   }
 }
 

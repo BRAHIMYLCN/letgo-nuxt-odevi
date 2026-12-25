@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ApiResponse } from '~/types'
 
-/** Yapışık üst satır: logo, arama, konum, favoriler, sepet, giriş, sat. */
+/** Yapışık üst satır (güncel letgo düzeni): logo, arama, konum, favori/sepet simgeleri, pembe Giriş ve kırmızı Sat. */
 const catalog = useCatalogStore()
 const favorites = useFavoritesStore()
 const cart = useCartStore()
@@ -25,10 +25,8 @@ watch(typed, async (q) => {
   }
   try {
     const { data } = await api<ApiResponse<string[]>>('/search/suggestions', { query: { q } })
-    // Geç gelen eski yanıt, yeni yazılanın önerilerini ezmesin
     if (q === typed.value) suggestions.value = data
   } catch {
-    // Öneri gelmezse arama yine çalışır; eski isteğin hatası da yeni önerileri silmez
     if (q === typed.value) suggestions.value = []
   }
 })
@@ -68,60 +66,58 @@ const city = computed({
       <IconButton class="menu-button" label="Menüyü aç" @click="ui.menuOpen = true">
         <BaseIcon name="menu" />
       </IconButton>
-      <AppLogo />
+      <AppLogo class="brand" />
       <SearchBar v-model="searchText" class="search-box" :suggestions="suggestions" @search="search" />
       <div class="city">
         <BaseIcon name="pin" :size="18" />
         <BaseSelect v-model="city" label="Konum" :options="cityOptions" />
       </div>
-      <BaseButton
-        to="/favoriler"
-        variant="soft"
-        class="favorites"
-        :aria-label="favorites.ids.length ? `Favorilerim, ${favorites.ids.length} ilan` : 'Favorilerim'"
-      >
-        <BaseIcon name="heart" :size="18" />
-        <span class="text">Favoriler</span>
-        <span v-if="favorites.ids.length" class="count">
-          {{ favorites.ids.length }}<span class="sr-only"> ilan</span>
-        </span>
-      </BaseButton>
-      <BaseButton
-        variant="outline"
-        class="cart"
-        :aria-label="cart.totalItems ? `Sepetim, ${cart.totalItems} ürün` : 'Sepetim'"
-        @click="ui.cartOpen = true"
-      >
-        <BaseIcon name="cart" :size="18" />
-        <span class="text">Sepet</span>
-        <span v-if="cart.totalItems" class="count">
-          {{ cart.totalItems }}<span class="sr-only"> ürün</span>
-        </span>
-      </BaseButton>
-      <BaseButton
-        v-if="auth.isAuthenticated"
-        to="/hesabim"
-        variant="soft"
-        class="account"
-        :aria-label="`Hesabım, ${auth.shortName}`"
-      >
-        <BaseIcon name="user" :size="18" />
-        <span class="text">{{ auth.shortName }}</span>
-      </BaseButton>
-      <BaseButton
-        v-else
-        variant="soft"
-        class="account"
-        aria-label="Giriş yap"
-        @click="ui.loginOpen = true"
-      >
-        <BaseIcon name="user" :size="18" />
-        <span class="text">Giriş</span>
-      </BaseButton>
-      <BaseButton to="/ilan-ver" variant="primary" class="sell">
-        <BaseIcon name="plus" :size="18" />
-        <span>Sat</span>
-      </BaseButton>
+
+      <div class="actions">
+        <NuxtLink
+          to="/favoriler"
+          class="icon-pill favorites"
+          :aria-label="favorites.ids.length ? `Favorilerim, ${favorites.ids.length} ilan` : 'Favorilerim'"
+        >
+          <BaseIcon name="heart" :size="19" />
+          <span v-if="favorites.ids.length" class="badge">{{ favorites.ids.length }}</span>
+        </NuxtLink>
+
+        <button
+          type="button"
+          class="icon-pill cart"
+          :aria-label="cart.totalItems ? `Sepetim, ${cart.totalItems} ürün` : 'Sepetim'"
+          @click="ui.cartOpen = true"
+        >
+          <BaseIcon name="cart" :size="19" />
+          <span v-if="cart.totalItems" class="badge">{{ cart.totalItems }}</span>
+        </button>
+
+        <BaseButton
+          v-if="auth.isAuthenticated"
+          to="/hesabim"
+          variant="soft"
+          class="account"
+          :aria-label="`Hesabım, ${auth.shortName}`"
+        >
+          <BaseIcon name="user" :size="17" />
+          <span class="text">{{ auth.shortName }}</span>
+        </BaseButton>
+        <BaseButton
+          v-else
+          variant="soft"
+          class="account"
+          aria-label="Giriş yap"
+          @click="ui.loginOpen = true"
+        >
+          <span class="text">Giriş</span>
+        </BaseButton>
+
+        <BaseButton to="/ilan-ver" variant="primary" class="sell">
+          <BaseIcon name="camera" :size="17" />
+          <span>Sat</span>
+        </BaseButton>
+      </div>
     </div>
   </header>
 </template>
@@ -138,23 +134,29 @@ const city = computed({
 .top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 72px;
+  gap: 14px;
+  height: 70px;
 }
 
 .top .menu-button {
   display: none;
 }
 
+.brand {
+  flex: none;
+  margin-right: 6px;
+}
+
 .top .search-box {
   flex: 1;
+  max-width: 440px;
   min-width: 0;
 }
 
 .city {
   position: relative;
   flex: none;
-  width: 180px;
+  width: 205px;
 }
 
 .city > svg {
@@ -172,42 +174,70 @@ const city = computed({
   line-height: 42px;
 }
 
-.top .favorites,
-.top .cart,
-.top .account,
-.top .sell {
-  height: 44px;
-  padding-inline: 13px;
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
 }
 
-.top .sell {
-  padding-inline: 16px;
+.icon-pill {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
-.count {
-  min-width: 20px;
-  padding: 0 6px;
+.icon-pill:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  padding: 0 5px;
   border-radius: 999px;
-  background: var(--primary-dark);
+  background: var(--primary-btn);
   color: #fff;
-  font-size: 12px;
-  line-height: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
   text-align: center;
 }
 
+.actions .account,
+.actions .sell {
+  height: 42px;
+  padding-inline: 20px;
+  font-size: 14px;
+}
+
+.actions .sell {
+  padding-inline: 22px;
+}
+
 @media (max-width: 1200px) {
+  .top {
+    gap: 10px;
+  }
+
   .city {
-    width: 152px;
+    width: 170px;
   }
 
-  .favorites .text,
-  .cart .text {
-    display: none;
-  }
-
-  .top .favorites,
-  .top .cart {
-    padding-inline: 11px;
+  .actions .account,
+  .actions .sell {
+    padding-inline: 15px;
   }
 }
 
@@ -224,21 +254,19 @@ const city = computed({
     margin-left: -8px;
   }
 
+  .top .search-box {
+    order: 2;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
   .city {
     margin-left: auto;
+    width: 164px;
   }
 
-  .top .search-box {
-    order: 1;
-    flex-basis: 100%;
-  }
-
-  .account .text {
-    display: none;
-  }
-
-  .top .account {
-    padding-inline: 11px;
+  .actions {
+    margin-left: 0;
   }
 }
 
@@ -248,21 +276,22 @@ const city = computed({
     gap: 6px;
   }
 
-  .top .favorites,
-  .top .account,
-  .top .sell {
-    display: none;
+  .brand {
+    margin-right: 0;
+    font-size: 28px;
   }
 
-  .top :deep(.logo) {
-    font-size: 28px;
+  .actions .favorites,
+  .actions .account,
+  .actions .sell {
+    display: none;
   }
 
   .city {
     flex: 1;
     width: auto;
     min-width: 0;
-    max-width: 164px;
+    max-width: 168px;
   }
 
   .city :deep(.select) {
@@ -277,10 +306,9 @@ const city = computed({
     left: 10px;
   }
 
-  .top .cart {
-    gap: 5px;
+  .icon-pill {
+    width: 40px;
     height: 40px;
-    padding: 0 10px;
   }
 }
 </style>

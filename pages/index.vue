@@ -73,7 +73,7 @@ usePageSeo({ description, image: catalog.banners[0]?.image ?? catalog.campaigns[
 <style scoped>
 .home {
   display: grid;
-  gap: 28px;
+  gap: 20px;
 }
 
 /* Izgara çocukları içeriği kadar genişleyip sayfayı taşırmasın */
@@ -89,5 +89,11 @@ usePageSeo({ description, image: catalog.banners[0]?.image ?? catalog.campaigns[
   display: flex;
   width: fit-content;
   margin: 20px auto 0;
+}
+
+@media (max-width: 600px) {
+  .home {
+    gap: 16px;
+  }
 }
 </style>

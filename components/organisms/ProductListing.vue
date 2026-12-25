@@ -123,13 +123,17 @@ function removeChip({ field, value }: FilterChip) {
     </aside>
 
     <section class="results">
+      <div class="toolbar-head">
+        <SectionTitle :level="titleLevel">{{ title }}</SectionTitle>
+      </div>
+
       <div class="toolbar">
-        <div>
-          <SectionTitle :level="titleLevel">{{ title }}</SectionTitle>
-          <p class="total" aria-live="polite">
-            {{ result ? `${formatNumber(result.pagination.total)} ilan` : '\u00a0' }}
-          </p>
-        </div>
+        <p class="total" aria-live="polite">
+          <template v-if="result">
+            <strong>{{ formatNumber(result.pagination.total) }}</strong> ilan bulundu
+          </template>
+          <template v-else>&nbsp;</template>
+        </p>
         <BaseButton class="filter-button" variant="outline" @click="ui.filtersOpen = true">
           <BaseIcon name="filter" :size="18" /> Filtrele
         </BaseButton>
@@ -145,9 +149,11 @@ function removeChip({ field, value }: FilterChip) {
 
       <h2 class="sr-only">İlan listesi</h2>
       <ProductGrid
+        class="listing-grid"
         :products="result?.data"
         :pending="pending"
         :failed="failed"
+        highlight
         eager
         @retry="$emit('retry')"
       >
@@ -191,40 +197,63 @@ function removeChip({ field, value }: FilterChip) {
 <style scoped>
 .listing {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   align-items: start;
-  gap: 24px;
+  gap: 20px;
 }
 
 .results {
   display: grid;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
 }
 
+.toolbar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Gerçek letgo kategori üst özet kutusu */
 .toolbar {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.toolbar > :first-child {
-  flex: 1;
-  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .total {
+  flex: 1;
+  min-width: 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+.total strong {
+  color: var(--text);
 }
 
 .toolbar .filter-button {
   display: none;
 }
 
+/* 1440px masaüstünde sağ sütunda 4 standart kart + öne çıkanlarda 2 sütun */
+.listing-grid {
+  --card-width: 222px;
+  --card-photo: 215px;
+}
+
 @media (max-width: 1200px) {
   .listing {
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 18px;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .listing-grid {
+    --card-width: 210px;
   }
 }
 
@@ -246,13 +275,14 @@ function removeChip({ field, value }: FilterChip) {
 @media (max-width: 600px) {
   .toolbar {
     flex-wrap: wrap;
+    padding: 10px 12px;
   }
 
-  .toolbar > :first-child {
+  .total {
     flex-basis: 100%;
   }
 
-  .toolbar > :not(:first-child) {
+  .toolbar > :not(.total) {
     flex: 1;
   }
 }

@@ -29,7 +29,9 @@ withDefaults(
 }
 
 .large {
-  color: var(--primary-dark);
-  font-size: 26px;
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
 }
 </style>

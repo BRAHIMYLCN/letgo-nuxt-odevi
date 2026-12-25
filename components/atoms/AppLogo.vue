@@ -4,10 +4,13 @@
 
 <style scoped>
 .logo {
+  display: inline-block;
   color: var(--primary);
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -1.5px;
+  font-size: 33px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -1.8px;
+  transform: skewX(-4deg);
 }
 </style>

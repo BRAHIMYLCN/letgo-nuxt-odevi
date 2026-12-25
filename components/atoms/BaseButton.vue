@@ -48,7 +48,7 @@ withDefaults(
 }
 
 .primary {
-  background: var(--primary);
+  background: var(--primary-btn);
   color: #fff;
 }
 

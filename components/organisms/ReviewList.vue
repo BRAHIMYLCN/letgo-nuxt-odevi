@@ -23,6 +23,9 @@ const { errors, touch, validateAll, resetErrors } = useFormValidation(form, {
   comment: [required('Yorum metni gerekli.'), minLength(10, 'En az 10 karakter yazın.')],
 })
 
+const isLoading = computed(() => reviewsStore.isLoadingProduct(props.productId))
+const loadError = computed(() => reviewsStore.errorForProduct(props.productId))
+
 onMounted(() => {
   void reviewsStore.loadForProduct(props.productId)
 })
@@ -85,22 +88,26 @@ async function submitReview() {
     <div v-if="auth.isAuthenticated" class="write-box">
       <SectionTitle :level="3">Değerlendirme yaz</SectionTitle>
       <form class="write-form" novalidate @submit.prevent="submitReview">
-        <div class="stars-picker" role="radiogroup" aria-label="Puanın">
-          <span class="picker-label">Puan:</span>
-          <button
+        <fieldset class="stars-picker">
+          <legend class="picker-label">Puan:</legend>
+          <label
             v-for="n in 5"
             :key="n"
-            type="button"
             class="star-btn"
             :class="{ active: n <= starRating }"
-            :aria-label="`${n} yıldız`"
-            :aria-pressed="n === starRating"
-            @click="starRating = n"
           >
-            ★
-          </button>
+            <input
+              v-model.number="starRating"
+              type="radio"
+              name="review-rating"
+              :value="n"
+              class="sr-only"
+              :aria-label="`${n} yıldız`"
+            />
+            <span aria-hidden="true">★</span>
+          </label>
           <span class="score">{{ starRating }}/5</span>
-        </div>
+        </fieldset>
 
         <FormField label="Yorumun" for-id="rev-comment" :error="errors.comment" required>
           <textarea
@@ -125,20 +132,20 @@ async function submitReview() {
       <BaseButton variant="soft" @click="ui.loginOpen = true">Yorum yazmak için giriş yap</BaseButton>
     </div>
 
-    <div v-if="reviewsStore.loadingProduct" class="loading-reviews">
+    <div v-if="isLoading" class="loading-reviews">
       <BaseSpinner size="sm" label="Kullanıcı yorumları kontrol ediliyor" />
       <span>Kullanıcı yorumları yükleniyor...</span>
     </div>
 
-    <div v-else-if="reviewsStore.productError" class="review-error" role="alert">
-      <span>{{ reviewsStore.productError }}</span>
+    <div v-else-if="loadError" class="review-error" role="alert">
+      <span>{{ loadError }}</span>
       <BaseButton variant="soft" @click="reviewsStore.loadForProduct(productId)">
         Tekrar dene
       </BaseButton>
     </div>
 
     <ReviewItem v-for="review in visible" :key="`${review.id}-${review.createdAt}`" :review="review" />
-    <p v-if="!mergedReviews.length && !reviewsStore.loadingProduct && !reviewsStore.productError" class="empty">
+    <p v-if="!mergedReviews.length && !isLoading && !loadError" class="empty">
       Bu ilana henüz yorum yazılmamış.
     </p>
     <BaseButton v-if="mergedReviews.length > FIRST && !showAll" variant="soft" @click="showAll = true">
@@ -181,18 +188,26 @@ async function submitReview() {
 }
 
 .picker-label {
-  margin-right: 4px;
+  float: left;
+  margin-right: 6px;
   font-size: 14px;
   font-weight: 600;
 }
 
 .star-btn {
+  display: inline-grid;
+  place-items: center;
   padding: 0 2px;
-  border: 0;
-  background: transparent;
+  border-radius: 4px;
   color: #ccc;
   font-size: 24px;
   line-height: 1;
+  cursor: pointer;
+}
+
+.star-btn:has(input:focus-visible) {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
 }
 
 .star-btn.active {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ProductDetail, ProductVariant } from '~/types'
 
-/** Ürün sayfası sağ sütunu (letgo düzeni): satıcı bilgisi, ödeme koruması ve satın alma düğmeleri. */
+/** Ürün sayfası sağ sütunu (güncel letgo düzeni): üstte satıcı bilgisi, hemen altında eylem ve satın alma düğmeleri. */
 const props = defineProps<{
   product: ProductDetail
   selectedVariants: ProductVariant[]
@@ -11,10 +11,6 @@ const props = defineProps<{
 const { store: cart, add, openMiniCart } = useCart()
 const favorites = useFavorites()
 const toast = useToast()
-
-const extra = computed(() => props.selectedVariants.reduce((sum, v) => sum + v.priceDiff, 0))
-const price = computed(() => props.product.price + extra.value)
-const oldPrice = computed(() => props.product.oldPrice && props.product.oldPrice + extra.value)
 
 const totalInCart = computed(() => cart.quantityOfProduct(props.product.id))
 const atStockLimit = computed(() => totalInCart.value >= props.product.stock)
@@ -34,7 +30,6 @@ async function shareListing() {
     await navigator.clipboard.writeText(url)
     toast.show('İlan bağlantısı kopyalandı', 'info')
   } catch (err) {
-    // Kullanıcı paylaşım penceresini kendi kapattıysa hata gösterilmez
     if (err instanceof DOMException && err.name === 'AbortError') return
     toast.show('Bağlantı paylaşılamadı', 'info')
   }
@@ -43,80 +38,71 @@ async function shareListing() {
 
 <template>
   <aside class="purchase-col">
-    <section class="box action-box">
-      <div class="price-head">
-        <PriceTag :price="price" :old-price="oldPrice" size="large" />
-        <BaseBadge v-if="product.installments" tone="info">
-          {{ product.installments }} taksit
-        </BaseBadge>
+    <section id="satici" class="box seller-action-box">
+      <SellerCard :seller="product.seller" :linkable="false" />
+
+      <div class="secondary">
+        <BaseButton
+          variant="outline"
+          class="sec-btn fav-btn"
+          :class="{ active: favorites.has(product.id) }"
+          :aria-pressed="favorites.has(product.id)"
+          @click="favorites.toggle(product.id)"
+        >
+          <BaseIcon name="heart" :size="16" :filled="favorites.has(product.id)" />
+          <span>{{ favorites.has(product.id) ? 'Favoride' : 'Favorile' }}</span>
+        </BaseButton>
+        <BaseButton variant="soft" class="sec-btn" @click="shareListing">
+          <BaseIcon name="share" :size="16" />
+          <span>Paylaş</span>
+        </BaseButton>
       </div>
 
       <div v-if="product.payment" class="purchase">
-        <p class="payment-info">
-          <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="16" />
-          <span>
-            {{ PAYMENT_LABELS[product.payment] }}
-            <template v-if="product.freeShipping"> · Ücretsiz kargo</template>
-          </span>
-        </p>
-
         <BaseButton v-if="product.stock <= 0" block disabled>Stokta yok</BaseButton>
         <BaseButton v-else-if="!hasValidSelection" block disabled>Seçenek tükendi</BaseButton>
         <BaseButton v-else-if="atStockLimit" variant="soft" block @click="openMiniCart">
-          <BaseIcon name="check" :size="18" /> Sepette · Sepeti gör
+          <BaseIcon name="check" :size="18" /> Sepette · Sepeti Gör
         </BaseButton>
         <template v-else>
           <BaseButton block @click="addToCart">
-            <BaseIcon name="cart" :size="18" />
-            <span v-if="totalInCart">Sepete ekle ({{ totalInCart }}/{{ product.stock }})</span>
-            <span v-else>Hemen Al · Sepete ekle</span>
+            <BaseIcon name="shield" :size="18" />
+            <span v-if="totalInCart">Sepete Ekle ({{ totalInCart }}/{{ product.stock }})</span>
+            <span v-else>Güvenli Ödeme ile Sepete Ekle</span>
           </BaseButton>
           <BaseButton v-if="totalInCart" variant="soft" block @click="openMiniCart">
-            Sepeti gör
+            Sepeti Gör
           </BaseButton>
         </template>
       </div>
 
       <div v-else class="direct-payment">
         <p class="direct-title">
-          <BaseIcon name="alert" :size="18" />
-          <span>Bu ilanda ödeme siteden alınmıyor</span>
+          <BaseIcon name="alert" :size="17" />
+          <span>Doğrudan satıcı ile elden teslim</span>
         </p>
         <p class="direct-text">
-          Araç ve yüksek tutarlı ilanlarda teslimat ile ödeme satıcıyla doğrudan yapılır.
+          Araç ve yüksek tutarlı ilanlarda ödeme satıcıyla doğrudan gerçekleştirilir.
         </p>
-        <BaseButton :to="`/satici/${product.seller.id}`" variant="soft" block>
-          <BaseIcon name="user" :size="16" /> Satıcı profiline git
-        </BaseButton>
       </div>
 
-      <div class="secondary">
-        <BaseButton
-          variant="outline"
-          class="sec-btn"
-          :aria-pressed="favorites.has(product.id)"
-          @click="favorites.toggle(product.id)"
-        >
-          <BaseIcon name="heart" :size="17" :filled="favorites.has(product.id)" />
-          <span>{{ favorites.has(product.id) ? 'Favoride' : 'Favorile' }}</span>
-        </BaseButton>
-        <BaseButton variant="outline" class="sec-btn" @click="shareListing">
-          <BaseIcon name="share" :size="17" />
-          <span>Paylaş</span>
-        </BaseButton>
-      </div>
+      <NuxtLink :to="`/satici/${product.seller.id}`" class="profile-btn">
+        <span>Satıcı Profili</span>
+        <BaseIcon name="chevron-right" :size="16" />
+      </NuxtLink>
     </section>
 
-    <section id="satici" class="box anchor-box">
-      <SellerCard :seller="product.seller" />
-    </section>
+    <NuxtLink to="/iade" class="policy-link">
+      <BaseIcon name="shield" :size="15" />
+      <span>İade ve Geri Ödeme Politikası</span>
+    </NuxtLink>
   </aside>
 </template>
 
 <style scoped>
 .purchase-col {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .box {
@@ -126,59 +112,10 @@ async function shareListing() {
   background: var(--surface);
 }
 
-.anchor-box {
+.seller-action-box {
+  display: grid;
+  gap: 12px;
   scroll-margin-top: 84px;
-}
-
-.action-box {
-  display: grid;
-  gap: 14px;
-}
-
-.price-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.purchase {
-  display: grid;
-  gap: 10px;
-}
-
-.payment-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: var(--radius-small);
-  background: var(--success-soft);
-  color: var(--success);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.direct-payment {
-  display: grid;
-  gap: 8px;
-  padding: 12px 14px;
-  border-radius: var(--radius-small);
-  background: var(--field);
-}
-
-.direct-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.direct-text {
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .secondary {
@@ -190,6 +127,77 @@ async function shareListing() {
 .secondary .sec-btn {
   height: 38px;
   padding: 0 12px;
-  font-size: 14px;
+  font-size: 13.5px;
+}
+
+.secondary .fav-btn {
+  border-color: var(--primary-dark);
+  color: var(--primary-dark);
+}
+
+.secondary .fav-btn.active {
+  background: var(--primary-soft);
+}
+
+.purchase {
+  display: grid;
+  gap: 8px;
+}
+
+.direct-payment {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  background: var(--field);
+}
+
+.direct-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.direct-text {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: filter 0.15s;
+}
+
+.profile-btn:hover {
+  filter: brightness(0.96);
+}
+
+.policy-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.policy-link:hover {
+  color: var(--primary-dark);
 }
 </style>

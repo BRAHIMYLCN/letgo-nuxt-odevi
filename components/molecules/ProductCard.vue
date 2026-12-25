@@ -25,7 +25,7 @@ const tags = computed(() => [
       <div class="flags">
         <BaseBadge v-if="isMember" tone="plus">{{ SELLER_LABELS[product.seller.kind] }}</BaseBadge>
         <BaseBadge v-if="product.featured" tone="featured">
-          <BaseIcon name="bolt" :size="12" filled /> Öne çıkan
+          <BaseIcon name="bolt" :size="11" filled /> Öne Çıkan
         </BaseBadge>
         <BaseBadge v-if="discount" tone="discount">%{{ discount }} indirim</BaseBadge>
       </div>
@@ -41,17 +41,19 @@ const tags = computed(() => [
           :label="`${product.title}, hızlı önizleme`"
           @click="$emit('quickView')"
         >
-          <BaseIcon name="eye" :size="17" />
+          <BaseIcon name="eye" :size="16" />
         </IconButton>
       </div>
     </div>
+
     <!-- Güvence yoksa da yeri kalır, yan yana kartların başlıkları aynı hizada durur -->
     <p class="payment" :class="product.payment">
       <template v-if="product.payment">
-        <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="14" />
+        <BaseIcon :name="product.payment === 'guvenli' ? 'shield' : 'card'" :size="13" />
         {{ PAYMENT_LABELS[product.payment] }}
       </template>
     </p>
+
     <div class="card-body">
       <h3 class="name">
         <NuxtLink :to="`/urun/${product.slug}`">{{ product.title }}</NuxtLink>
@@ -62,7 +64,7 @@ const tags = computed(() => [
       <p class="place">{{ product.district }}, {{ product.city }}</p>
       <div class="bottom">
         <PriceTag :price="product.price" :old-price="product.oldPrice" />
-        <BaseBadge v-if="product.installments" tone="info">{{ product.installments }} taksit</BaseBadge>
+        <BaseBadge v-if="product.installments" tone="info">{{ product.installments }} Taksit</BaseBadge>
       </div>
     </div>
   </article>
@@ -78,15 +80,16 @@ const tags = computed(() => [
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.18s, transform 0.18s;
 }
 
-/* Renk geçişli çerçeve: içi beyaz, yalnız 1px'lik kenardan alttaki renk görünür */
+/* Plus ve kurumsal kartlarda gerçek letgo'daki pastel çerçeve vurgusu */
 .member {
   border-color: transparent;
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,
     var(--plus) border-box;
+  box-shadow: inset 0 -2px 0 rgb(139 92 246 / 26%);
 }
 
 .card:hover {
@@ -105,15 +108,18 @@ const tags = computed(() => [
 
 .flags {
   position: absolute;
-  top: 10px;
-  left: 0;
-  display: grid;
-  justify-items: start;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-wrap: wrap;
   gap: 4px;
+  max-width: calc(100% - 54px);
 }
 
 .flags > * {
-  border-radius: 0 999px 999px 0;
+  padding: 2px 8px;
+  font-size: 11px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
 }
 
 /* Kartı kaplayan linkin üstünde durur, yoksa tıklama ilana gider */
@@ -127,17 +133,32 @@ const tags = computed(() => [
 }
 
 .card-actions .action-btn {
-  width: 36px;
-  height: 36px;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 16%);
 }
 
 .card-actions .preview-btn {
   color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.card:hover .preview-btn,
+.card:focus-within .preview-btn,
+.preview-btn:focus-visible {
+  opacity: 1;
 }
 
 .card-actions .preview-btn:hover {
   color: var(--primary-dark);
+}
+
+/* Dokunmatik cihazlarda hızlı önizleme düğmesi her zaman görünür */
+@media (hover: none) {
+  .card-actions .preview-btn {
+    opacity: 1;
+  }
 }
 
 .payment {
@@ -146,9 +167,9 @@ const tags = computed(() => [
   gap: 6px;
   height: 26px;
   overflow: hidden;
-  padding-inline: 12px;
-  font-size: 12px;
-  font-weight: 500;
+  padding-inline: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -162,22 +183,23 @@ const tags = computed(() => [
 }
 
 .kartla {
-  background: var(--info-soft);
-  color: var(--info);
+  background: var(--cyan-soft);
+  color: var(--cyan-text);
 }
 
 .card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   padding: 10px 12px 12px;
 }
 
 .name {
   overflow: hidden;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -194,15 +216,22 @@ const tags = computed(() => [
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  height: 23px;
+  height: 22px;
   overflow: hidden;
+}
+
+.tags :deep(.badge) {
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .place {
   overflow: hidden;
+  margin-top: 2px;
   color: var(--muted);
   font-size: 12px;
-  text-align: right;
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -212,7 +241,14 @@ const tags = computed(() => [
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 6px;
   margin-top: auto;
+  padding-top: 4px;
+}
+
+.bottom :deep(.price) {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
 }
 </style>

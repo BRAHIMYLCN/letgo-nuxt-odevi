@@ -27,7 +27,12 @@ function onFocusOut(event: FocusEvent) {
     @keydown.esc="open = false"
   >
     <IconButton type="submit" class="submit" label="Ara"><BaseIcon name="search" /></IconButton>
-    <BaseInput v-model="model" type="search" label="İlan ara" placeholder="Ne aramıştın?" />
+    <BaseInput
+      v-model="model"
+      type="search"
+      label="İlan ara"
+      placeholder="İlan, marka, kategori, satıcı ara"
+    />
 
     <ul v-if="open && suggestions.length" class="suggestions" aria-label="Öneriler">
       <li v-for="text in suggestions" :key="text">

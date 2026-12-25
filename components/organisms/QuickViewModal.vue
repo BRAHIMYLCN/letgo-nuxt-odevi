@@ -259,7 +259,7 @@ function showCart() {
   font-size: 13px;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
     padding: 16px;

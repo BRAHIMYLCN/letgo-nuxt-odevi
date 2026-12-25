@@ -1,29 +1,36 @@
 /* Tasarım değişkenleri: renk, köşe ve gölge tek yerden değişir */
 :root {
   --primary: #ff3f55;
+  /* Beyaz metinli kırmızı düğmelerde WCAG AA (≥ 4.5:1) kontrastı sağlayan mercan-kırmızı */
+  --primary-btn: #d6243b;
   /* Beyaz zeminde küçük yazı için okunur kırmızı */
-  --primary-dark: #d11f37;
+  --primary-dark: #c91d33;
   --primary-soft: #ffecee;
   --accent: #ffc93c;
-  --text: #2c2c2c;
-  --muted: #696969;
-  --line: #ebebeb;
-  --field: #f4f4f4;
+  --text: #1c1e21;
+  --muted: #656b76;
+  --line: #e6e8ec;
+  --field: #f2f4f7;
   --surface: #fff;
-  --page: #fff;
-  --success: #14804a;
-  --success-soft: #e2f6ea;
-  --info: #0a5c96;
-  --info-soft: #e4f3fd;
+  --page: #f7f8fa;
+  --success: #147a46;
+  --success-soft: #e6f7ee;
+  --info: #0c5996;
+  --info-soft: #e8f3fe;
+  --cyan-soft: #eaf8fc;
+  --cyan-text: #0a6882;
+  --hero-navy: #0e1c2f;
+  --gallery-bg: #3b3c3f;
   /* Plus ve kurumsal satıcıların rozeti, kart çerçevesi ve ana sayfa şeridi */
-  --plus: linear-gradient(90deg, #c9f1fb, #dcd6ff, #ffd9ea);
+  --plus: linear-gradient(95deg, #e7ecff 0%, #ede6ff 52%, #fde7f3 100%);
   --plus-text: #27318f;
-  --radius: 10px;
+  --plus-btn: #1558d6;
+  --radius: 12px;
   --radius-small: 8px;
-  --shadow: 0 10px 26px rgb(0 0 0 / 12%);
-  --container: 1332px;
-  /* İlan kartının fotoğrafı; geniş kart da aynı boyda kalır */
-  --card-photo: 210px;
+  --shadow: 0 8px 24px rgb(15 23 42 / 9%);
+  --container: 1288px;
+  /* İlan kartının fotoğrafı; kareye yakın dengeli oran */
+  --card-photo: 220px;
 }
 
 *,
