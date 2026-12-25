@@ -84,7 +84,7 @@ Bu projedeki tüm görseller eğitim amaçlıdır. İlk 13 ilanın `.webp` foto�
 | Muhabbet Kuşu Kafesi | `kus-kafesi.webp` | Aro Salar | CC BY-SA 4.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:A_Common_Myna_in_Cage.jpg) |
 | Otomatik Mama Kabı | `otomatik-mama-kabi.webp` | Giraldillo | CC BY-SA 4.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:Futterautomat_mit_RFID_-_pet_feeder,_cat_feeder,_RFID_controlled.JPG) |
 | Kedi Oyuncak Seti | `kedi-oyuncak.webp` | Jerry | CC BY-SA 2.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:2020-04-14_%E2%80%94_Cat_playing_with_ball_chaser_toy.jpg) |
-| Bianchi Şehir Bisikleti | `bianchi-sehir.webp` | Ralf Roletschek (talk) - Infos über Fahrräder auf fahrradmonteur.deWiki-Technologie für Sc | CC BY-SA 3.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:12-06-05-innsbruck-by-ralfr-262.jpg) |
+| Bianchi Şehir Bisikleti | `bianchi-sehir.webp` | Ralf Roletschek | CC BY-SA 3.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:12-06-05-innsbruck-by-ralfr-262.jpg) |
 | Katlanır Koşu Bandı | `kosu-bandi.webp` | Shixart1985 | CC BY 2.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:A_woman_is_focused_on_starting_her_cardio_workout_on_a_treadmill_at_a_gym.jpg) |
 | Ayarlanabilir Dambıl Seti 20 kg | `dambil-seti.webp` | User:Dajo767 | Public domain | [Kaynak](https://commons.wikimedia.org/wiki/File:A_pair_of_dumbbells.jpeg) |
 | Quechua 3 Kişilik Kamp Çadırı | `kamp-cadiri.webp` | Bodhisattwa | CC BY-SA 4.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:A_Quechua_Arpenaz_2_XL_tent_pitched_near_Varshe_Trekkers_hut.jpg) |
@@ -93,6 +93,33 @@ Bu projedeki tüm görseller eğitim amaçlıdır. İlk 13 ilanın `.webp` foto�
 | Tenis Raketi | `tenis-raketi.webp` | Tenishistory | CC BY-SA 4.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:Grinta_100_tshirt.jpg) |
 | Kaykay | `kaykay.webp` | Elwing.co | CC BY-SA 4.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:03A7678-severe-noise.jpg) |
 | Pilates Matı ve Bant Seti | `pilates-mati.webp` | GAlexandrova | CC BY-SA 4.0 | [Kaynak](https://commons.wikimedia.org/wiki/File:014Aa._%D0%A7%D0%B5%D1%85%D0%BE%D0%BB_%D0%B8%D0%B7_%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B8%D0%BB%D1%8F_%D0%B4%D0%BB%D1%8F_%D0%BA%D0%BE%D0%B2%D1%80%D0%B8%D0%BA%D0%B0_(2).jpg) |
+
+## İlk Kurulumdaki Fotoğraflar (13 İlan, 19 Dosya — Kaynak/Lisans Doğrulanacak)
+Aşağıdaki dosyalar projenin ilk kurulumundan devralındı; yazar ve lisans satırları teslim öncesi öğrenci tarafından doğrulanacaktır:
+
+| İlan | Dosya(lar) | Durum |
+| --- | --- | --- |
+| Mercedes-Benz G63 AMG | `g63-1.webp`, `g63-2.webp` | Kaynak/lisans doğrulanacak |
+| iPhone 16 Pro Max | `iphone-16-pro-max.webp` | Kaynak/lisans doğrulanacak |
+| Samsung Galaxy S25 FE | `s25-fe-1.webp`, `s25-fe-2.webp`, `s25-fe-3.webp`, `s25-fe-4.webp` | Kaynak/lisans doğrulanacak |
+| Asus ROG Strix G16 | `asus-rog-1.webp`, `asus-rog-2.webp` | Kaynak/lisans doğrulanacak |
+| MacBook Pro 16" | `macbook-pro.webp` | Kaynak/lisans doğrulanacak |
+| PlayStation 5 Pro | `ps5.webp` | Kaynak/lisans doğrulanacak |
+| L Koltuk Takımı | `l-koltuk.webp` | Kaynak/lisans doğrulanacak |
+| Modern Salon Takımı | `salon-1.webp` | Kaynak/lisans doğrulanacak |
+| İskandinav Oturma Grubu | `salon-2.webp` | Kaynak/lisans doğrulanacak |
+| Arçelik Hamur Yoğurma Makinesi | `hamur-makinesi.webp` | Kaynak/lisans doğrulanacak |
+| Philips Saç Kurutma Makinesi | `fon-1.webp`, `fon-2.webp` | Kaynak/lisans doğrulanacak |
+| Travel Sistem Bebek Arabası | `bebek-arabasi.webp` | Kaynak/lisans doğrulanacak |
+| Bianchi Dağ Bisikleti | `bisiklet.webp` | Kaynak/lisans doğrulanacak |
+
+## Benzer Model Notu (Temsili Serbest Lisanslı Görsel)
+Hocanın mesajına göre ürün tipine uygun benzer fotoğraf kullanılabilir; aşağıdaki 5 ilanda kaynak dosya adı farklı model/marka temsilidir:
+- `galaxy-a55.webp` (Samsung Galaxy A54 5G görseli)
+- `iphone-kilif.webp` (Motorola G62 şeffaf kılıf görseli)
+- `yamaha-wr250f.webp` (Yamaha WR450F cross görseli)
+- `mama-sandalyesi.webp` (Stokke Tripp Trapp mama sandalyesi görseli)
+- `kopek-mamasi.webp` (Beneful/Pedigree köpek maması görseli)
 
 ## Kategori Görselleri
 - `motosiklet`: `yamaha-mt-07.webp`
